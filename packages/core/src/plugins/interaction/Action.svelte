@@ -1,12 +1,14 @@
 <script>
     import {getContext, onMount} from 'svelte';
     import {
-        addDay, addDuration, ancestor, assign, cloneDate, cloneEvent, copyTime, createDuration, datesEqual,
-        getElementWithPayload, getPayload, isFunction, isRtl, listen, max, min, noop, rect, resolveOffset, runAll,
-        setMidnight, setOffset, subtractDay, subtractDuration, toEventWithLocalDates, toISOString, toLocalDate,
+        addDuration, ancestor, assign, cloneDate, cloneEvent, createDuration, getElementWithPayload, getPayload,
+        isFunction, listen, noop, resolveOffset, runAll, setOffset, toEventWithLocalDates, toISOString, toLocalDate,
         toViewWithLocalDates
     } from '#lib';
-    import {animate, limit, eventDraggable} from './lib';
+    import {
+        animate, copyEventData, createSelectEvent, distance, dragCandidate, eventDraggable, getViewport, limit,
+        prepareResize, resizeCandidate, scrollNearEdges, selectCandidate
+    } from './lib';
 
     let mainState = getContext('state');
     let {events, iEvents, features, view, mainEl, offset, options: {dateClick, dragConstraint, dragScroll, editable,
@@ -82,8 +84,6 @@
             ) : ACTION_NO_ACTION;
 
             if (complexAction()) {
-                let {zeroDuration} = chunk;
-
                 event = chunk.event;
 
                 common(jsEvent, snap);
@@ -94,55 +94,9 @@
 
                 iClass = axis === 'x' ? 'resizingX' : 'resizingY';
 
-                // Calculate the limits for resize
-                if (resizingStart()) {
-                    minResize = cloneDate(event.end);
-                    if (allDay) {
-                        copyTime(minResize, event.start);
-                        if (minResize >= event.end) {
-                            subtractDay(minResize);
-                        }
-                    } else {
-                        subtractDuration(minResize, snapDuration);
-                        if (minResize < event.start) {
-                            minResize = event.start;
-                        }
-                    }
-                    // Correct the date in case the start of the event falls on a hidden day.
-                    // In all-day grids the date must point to the day cell the event starts in
-                    date = allDay ? setMidnight(cloneDate(event.start)) : event.start;
-                } else {
-                    minResize = cloneDate(event.start);
-                    if (allDay) {
-                        copyTime(minResize, event.end);
-                        if (minResize <= event.start && !zeroDuration) {
-                            addDay(minResize);
-                        }
-                    } else {
-                        addDuration(minResize, snapDuration);
-                        if (minResize > event.end) {
-                            minResize = event.end;
-                        }
-                    }
-                    // Correct the date in case the end of the event falls on a hidden day.
-                    // In all-day grids the date must point to the last day cell the event occupies
-                    if (allDay) {
-                        date = setMidnight(cloneDate(event.end));
-                        if (!zeroDuration && datesEqual(date, event.end)) {
-                            subtractDay(date);
-                        }
-                    } else {
-                        date = event.end;
-                        if (!zeroDuration) {
-                            date = subtractDuration(cloneDate(date), snapDuration);
-                        }
-                    }
-
-                    // Handle zero-duration events
-                    if (zeroDuration && !allDay) {
-                        extraDuration = snapDuration;
-                    }
-                }
+                ({date, minResize, extraDuration} = prepareResize(
+                    event, resizingStart(), allDay, chunk.zeroDuration, snapDuration
+                ));
 
                 if (forceDate) {
                     // Force date in popup
@@ -199,7 +153,7 @@
 
         allDaySlot = mainEl !== ancestor(dayEl, 3);
         gridEl = ancestor(dayEl, 1);
-        calcViewport();
+        viewport = getViewport(mainEl, gridEl, allDaySlot);
 
         if (jsEvent.pointerType !== 'mouse') {
             // For touch devices init long press delay
@@ -215,14 +169,14 @@
     function move(jsEvent) {
         if (
             interacting ||
-            jsEvent && jsEvent.pointerType === 'mouse' && distance() >= (selecting() ? selectMinDistance : eventDragMinDistance)
+            jsEvent && jsEvent.pointerType === 'mouse' && distance(fromX, fromY, toX, toY) >= (selecting() ? selectMinDistance : eventDragMinDistance)
         ) {
             interacting = true;
             unselect(jsEvent);
 
             if (!iEvent) {
                 if (selecting()) {
-                    createIEventSelect();
+                    iEvent = createSelectEvent(event, selectBackgroundColor);
                 } else {
                     createIEvent(jsEvent, resizing() ? eventResizeStart : eventDragStart);
                 }
@@ -234,50 +188,24 @@
                 ({allDay: newAllDay, date: newDate, resource: newResource} = payload);
 
                 if (newAllDay === allDay) {
-                    let candidate = copyIEventData({}, iEvent);
-                    let constraintFn = resizeConstraint;
+                    let candidate, constraintFn;
                     delta = createDuration((newDate - date) / 1000);
-                    if (resizingStart()) {
-                        // Resizing start
-                        candidate.start = addDuration(cloneDate(event.start), delta);
-                        if (candidate.start > minResize) {
-                            candidate.start = minResize;
-                            delta = createDuration((minResize - event.start) / 1000);
-                        }
+                    if (selecting()) {
+                        candidate = selectCandidate(iEvent, event, delta, selectStep);
+                        constraintFn = selectConstraint;
+                    } else if (dragging()) {
+                        candidate = dragCandidate(iEvent, event, delta, resource, newResource);
+                        constraintFn = dragConstraint;
                     } else {
-                        candidate.end = addDuration(cloneDate(event.end), delta);
-                        if (extraDuration) {
-                            addDuration(candidate.end, extraDuration);
-                        }
-                        if (resizing()) {
-                            // Resizing end
-                            if (candidate.end < minResize) {
-                                candidate.end = minResize;
-                                delta = createDuration((minResize - event.end) / 1000);
-                            }
-                        } else if (selecting()) {
-                            // Selecting
-                            if (candidate.end < event.end) {
-                                candidate.start = subtractDuration(candidate.end, selectStep);
-                                candidate.end = event.end;
-                            } else {
-                                candidate.start = event.start;
-                            }
-                            constraintFn = selectConstraint;
-                        } else {
-                            // Dragging
-                            candidate.start = addDuration(cloneDate(event.start), delta);
-                            if (resource) {
-                                candidate.resourceIds = event.resourceIds.filter(id => id !== resource.id);
-                                candidate.resourceIds.push(newResource.id);
-                            }
-                            constraintFn = dragConstraint;
-                        }
+                        [candidate, delta] = resizeCandidate(
+                            iEvent, event, delta, resizingStart(), minResize, extraDuration
+                        );
+                        constraintFn = resizeConstraint;
                     }
                     // Check constraint
                     refused = false;
                     if (constraintFn !== undefined) {
-                        candidate = copyIEventData(cloneEvent(event), candidate);
+                        candidate = copyEventData(cloneEvent(event), candidate);
                         refused = constraintFn(
                             selecting()
                                 ? createSelectCallbackInfo(candidate, jsEvent)
@@ -295,30 +223,9 @@
         }
 
         if (dragScroll) {
-            let thresholdY = 24;
-            let thresholdX = 24;
             animate(() => {
                 if (viewport) {
-                    if (!allDaySlot) {
-                        if (toY < viewport.top + thresholdY) {
-                            mainEl.scrollTop += max(-8, (toY - viewport.top - thresholdY) / 3);
-                        }
-                        if (toY > viewport.bottom - thresholdY) {
-                            mainEl.scrollTop += min(8, (toY - viewport.bottom + thresholdY) / 3);
-                        }
-                    }
-                    if (toX < viewport.left + thresholdX) {
-                        mainEl.scrollLeft += max(-8, (toX - viewport.left - thresholdX) / 3);
-                    }
-                    if (toX > viewport.right - thresholdX) {
-                        mainEl.scrollLeft += min(8, (toX - viewport.right + thresholdX) / 3);
-                    }
-                    if (toY < thresholdY) {
-                        window.scrollBy(0, max(-8, (toY - thresholdY) / 3));
-                    }
-                    if (toY > window.innerHeight - thresholdY) {
-                        window.scrollBy(0, min(8, (toY - window.innerHeight + thresholdY) / 3));
-                    }
+                    scrollNearEdges(mainEl, viewport, toX, toY, allDaySlot);
                 }
             });
         }
@@ -326,7 +233,7 @@
 
     export function handleScroll() {
         if (complexAction()) {
-            calcViewport();
+            viewport = getViewport(mainEl, gridEl, allDaySlot);
             move();
         }
     }
@@ -475,29 +382,6 @@
         return null;
     }
 
-    function calcViewport() {
-        let mainRect = rect(mainEl);
-        let gridRect = rect(gridEl);
-        let scaleX = mainRect.width / mainEl.offsetWidth;
-        let scaleY = mainRect.height / mainEl.offsetHeight;
-        let rtl = isRtl();
-        viewport = {
-            left: max(0, rtl
-                ? mainRect.right - mainEl.clientWidth * scaleX
-                : gridRect.left + mainEl.scrollLeft * scaleX
-            ),
-            right: min(document.documentElement.clientWidth, rtl
-                ? gridRect.right + mainEl.scrollLeft * scaleX
-                : mainRect.left + mainEl.clientWidth * scaleX
-            ) - 2,
-            top: max(0, gridRect.top + (!allDaySlot ? mainEl.scrollTop : 0) * scaleY),
-            bottom: min(document.documentElement.clientHeight, !allDaySlot
-                ? mainRect.top + mainEl.clientHeight * scaleY
-                : gridRect.bottom
-            ) - 2
-        };
-    }
-
     function createIEvent(jsEvent, callback) {
         if (isFunction(callback)) {
             callback({
@@ -519,35 +403,13 @@
         events.length = events.length;
     }
 
-    function createIEventSelect() {
-        iEvent = {
-            id: '{select}',
-            allDay: event.allDay,
-            start: event.start,
-            title: '',
-            display: 'preview',
-            extendedProps: {},
-            backgroundColor: selectBackgroundColor,
-            resourceIds: event.resourceIds,
-            classNames: [],
-            styles: []
-        };
-    }
-
     function destroyIEvent() {
         iEvent = undefined;
         iEvents.delete('action');
     }
 
-    function copyIEventData(target, source) {
-        target.start = source.start;
-        target.end = source.end;
-        target.resourceIds = source.resourceIds;
-        return {...target};
-    }
-
     function updateEvent(target, source) {
-        copyIEventData(target, source);
+        copyEventData(target, source);
         // The dates were moved by wall time, so the offset of the new time can differ, like after a DST change
         for (let date of [target.start, target.end]) {
             setOffset(date, resolveOffset(date, offset));
@@ -556,7 +418,7 @@
     }
 
     function updateIEvent(source) {
-        iEvent = copyIEventData(iEvent, source);
+        iEvent = copyEventData(iEvent, source);
         iEvents.set('action', iEvent);
     }
 
@@ -595,10 +457,6 @@
         });
 
         return info;
-    }
-
-    function distance() {
-        return Math.sqrt(Math.pow(toX - fromX, 2) + Math.pow(toY - fromY, 2));
     }
 
     function dragging() {

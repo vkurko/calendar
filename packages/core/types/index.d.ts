@@ -28,6 +28,7 @@ export const List: Calendar.Plugin;
 export const ResourceTimeGrid: Calendar.Plugin;
 export const ResourceTimeline: Calendar.Plugin;
 export const TimeGrid: Calendar.Plugin;
+export const Timeline: Calendar.Plugin;
 
 export const Calendar: Component<
     { plugins?: Calendar.Plugin[]; options?: Calendar.Options } & Calendar.Snippets

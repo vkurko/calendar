@@ -1,9 +1,10 @@
-import {assign, createDuration, undefinedOr} from '#lib';
+import {assign, btnTextDay, btnTextWeek, createDuration, themeView, undefinedOr} from '#lib';
+import {setExtensions} from './lib.js';
 
 /**
- * TimeGrid + ResourceTimeGrid + ResourceTimeline
+ * TimeGrid + ResourceTimeGrid + Timeline + ResourceTimeline
  */
-export function createTRROptions(options) {
+export function createSlotOptions(options) {
     if (!('scrollTime' in options)) {
         assign(options, {
             columnWidth: undefined,  // ec option
@@ -33,7 +34,7 @@ export function createTRROptions(options) {
 /**
  * TimeGrid + ResourceTimeGrid
  */
-export function createTROptions(options) {
+export function createTimeGridOptions(options) {
     if (!('allDaySlot' in options)) {
         assign(options, {
             allDayContent: undefined,
@@ -47,9 +48,42 @@ export function createTROptions(options) {
 }
 
 /**
- * TimeGrid + ResourceTimeGrid + ResourceTimeline
+ * Add the day and week views of a time grid
+ * @param options
+ * @param prefix  the view name prefix, such as 'timeGrid'
+ * @param View  the view component
+ * @param themeClass  the extra CSS classes of the views, ending with a space
  */
-export function createTRRParsers(parsers) {
+export function createTimeGridViews(options, prefix, View, themeClass = '') {
+    let component = mainState => {
+        setExtensions(mainState);
+        return View;
+    };
+    assign(options.buttonText, {
+        [`${prefix}Day`]: 'Day',
+        [`${prefix}Week`]: 'Week'
+    });
+    assign(options.views, {
+        [`${prefix}Day`]: {
+            buttonText: btnTextDay,
+            component,
+            dayHeaderFormat: {weekday: 'long'},
+            duration: {days: 1},
+            theme: themeView(`${themeClass}ec-time-grid ec-day-view`)
+        },
+        [`${prefix}Week`]: {
+            buttonText: btnTextWeek,
+            component,
+            duration: {weeks: 1},
+            theme: themeView(`${themeClass}ec-time-grid ec-week-view`)
+        }
+    });
+}
+
+/**
+ * TimeGrid + ResourceTimeGrid + Timeline + ResourceTimeline
+ */
+export function createSlotParsers(parsers) {
     if (!('scrollTime' in parsers)) {
         assign(parsers, {
             scrollTime: createDuration,

@@ -11,6 +11,9 @@
 > - resourceTimelineMonth `{months: 1}`
 > - resourceTimelineYear `{years: 1}`
 > - timeGridDay `{days: 1}`
+> - timelineDay `{days: 1}`
+> - timelineMonth `{months: 1}`
+> - timelineYear `{years: 1}`
 
 The period of time a view shows.
 

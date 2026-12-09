@@ -214,6 +214,7 @@ This package provides functions for creating and destroying the calendar, as wel
 * `ResourceTimeline`
 * `ResourceTimeGrid`
 * `TimeGrid`
+* `Timeline`
 * `Interaction` (doesn't provide a view)
 
 Then, in your JavaScript module:
@@ -252,6 +253,7 @@ This package provides the `Calendar` component, as well as plugins for various v
 * `ResourceTimeline`
 * `ResourceTimeGrid`
 * `TimeGrid`
+* `Timeline`
 * `Interaction` (doesn't provide a view)
 
 Then in your Svelte 5 component, use the calendar like this:
@@ -321,6 +323,7 @@ This package provides the `EventCalendar` component, as well as plugins for vari
 * `ResourceTimeline`
 * `ResourceTimeGrid`
 * `TimeGrid`
+* `Timeline`
 * `Interaction` (doesn't provide a view)
 
 Then in your React component, use the calendar like this:
@@ -394,6 +397,7 @@ This package provides the `EventCalendar` component, as well as plugins for vari
 * `ResourceTimeline`
 * `ResourceTimeGrid`
 * `TimeGrid`
+* `Timeline`
 * `Interaction` (doesn't provide a view)
 
 Then in your Vue component, use the calendar like this:
@@ -473,6 +477,7 @@ This package provides the `EventCalendar` component and the `EcContent` directiv
 * `ResourceTimeline`
 * `ResourceTimeGrid`
 * `TimeGrid`
+* `Timeline`
 * `Interaction` (doesn't provide a view)
 
 Then in your Angular component, use the calendar like this:
@@ -539,8 +544,8 @@ This bundle contains a version of the calendar that includes all plugins and is 
 
 The first step is to include the following lines of code in the `<head>` section of your page:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.js"></script>
 ```
 
 <details>
@@ -595,7 +600,7 @@ In Svelte, you can simply update the original `options` object.
 
 ### allDayContent
 - Type `Content` or `function`
-- Default `'all-day'`
+- Default `'All-day'`
 
 The title of the all-day row.
 
@@ -642,7 +647,7 @@ Without the row there is no place for all-day events in these views, so they are
 <details>
     <summary>Default</summary>
 
-`{collapse: 'Collapse', close: 'Close', dayGridDay: 'day', dayGridMonth: 'month', dayGridWeek: 'week', expand: 'Expand', listDay: 'day', listMonth: 'month', listWeek: 'week', listYear: 'year', resourceTimeGridDay: 'day', resourceTimeGridWeek: 'week', resourceTimelineDay: 'day', resourceTimelineMonth: 'month', resourceTimelineWeek: 'week', resourceTimelineYear: 'year', timeGridDay: 'day', timeGridWeek: 'week', today: 'today'}`
+`{collapse: 'Collapse', close: 'Close', dayGridDay: 'Day', dayGridMonth: 'Month', dayGridWeek: 'Week', expand: 'Expand', listDay: 'Day', listMonth: 'Month', listWeek: 'Week', listYear: 'Year', resourceTimeGridDay: 'Day', resourceTimeGridWeek: 'Week', resourceTimelineDay: 'Day', resourceTimelineMonth: 'Month', resourceTimelineWeek: 'Week', resourceTimelineYear: 'Year', timeGridDay: 'Day', timeGridWeek: 'Week', timelineDay: 'Day', timelineMonth: 'Month', timelineWeek: 'Week', timelineYear: 'Year', today: 'Today'}`
 > Views override the default value as follows:
 > - dayGridDay `text => ({...text, next: 'Next day', prev: 'Previous day'})`
 > - dayGridMonth `text => ({...text, next: 'Next month', prev: 'Previous month'})`
@@ -659,6 +664,10 @@ Without the row there is no place for all-day events in these views, so they are
 > - resourceTimelineYear `text => ({...text, next: 'Next year', prev: 'Previous year'})`
 > - timeGridDay `text => ({...text, next: 'Next day', prev: 'Previous day'})`
 > - timeGridWeek `text => ({...text, next: 'Next week', prev: 'Previous week'})`
+> - timelineDay `text => ({...text, next: 'Next day', prev: 'Previous day'})`
+> - timelineMonth `text => ({...text, next: 'Next month', prev: 'Previous month'})`
+> - timelineWeek `text => ({...text, next: 'Next week', prev: 'Previous week'})`
+> - timelineYear `text => ({...text, next: 'Next year', prev: 'Previous year'})`
 
 </details>
 </li>
@@ -670,7 +679,7 @@ The value is an object with the texts, or a function that receives the default t
 
 ```js
 let options = {
-    buttonText: text => ({...text, today: 'This week', dayGridMonth: 'Month'})
+    buttonText: text => ({...text, today: 'This week', listWeek: 'List'})
 };
 ```
 An object replaces the default texts completely, so it has to contain every text the calendar needs.
@@ -679,7 +688,7 @@ An object replaces the default texts completely, so it has to contain every text
 - Type `string`
 - Default `undefined`
 
-The width of the day columns in the `timeGrid` and `resourceTimeGrid` views, and in the `resourceTimeline` views whose slots are days, such as `resourceTimelineMonth`.
+The width of the day columns in the `timeGrid` and `resourceTimeGrid` views, and in the `timeline` and `resourceTimeline` views whose slots are days, such as `resourceTimelineMonth`.
 
 By default the columns share the width of the calendar. With this option each column gets the given width, and the calendar is scrolled horizontally when the columns do not fit.
 
@@ -799,7 +808,7 @@ let options = {
 
 Styles the scrollbars of the calendar, which also keeps them always visible in the browsers that [support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::-webkit-scrollbar#browser_compatibility) it.
 
-It is useful on macOS, where the scrollbars are hidden until you scroll: in a `resourceTimeline` view nothing would tell the user that the calendar can be scrolled horizontally.
+It is useful on macOS, where the scrollbars are hidden until you scroll: in a `timeline` or `resourceTimeline` view nothing would tell the user that the calendar can be scrolled horizontally.
 
 ```js
 let options = {
@@ -1086,6 +1095,9 @@ The function receives the JavaScript Date object to format.
 > - resourceTimelineMonth `{weekday: 'short', day: 'numeric'}`
 > - resourceTimelineYear `{weekday: 'short', day: 'numeric'}`
 > - timeGridDay `{weekday: 'long'}`
+> - timelineDay `{weekday: 'long'}`
+> - timelineMonth `{weekday: 'short', day: 'numeric'}`
+> - timelineYear `{weekday: 'short', day: 'numeric'}`
 
 The format of the column headings.
 
@@ -1145,6 +1157,10 @@ The function receives the JavaScript Date object to format.
 > - resourceTimelineMonth `false`
 > - resourceTimelineWeek `false`
 > - resourceTimelineYear `false`
+> - timelineDay `false`
+> - timelineMonth `false`
+> - timelineWeek `false`
+> - timelineYear `false`
 
 Shows the end time of an event next to its start time: `10:00 - 11:30` instead of `10:00`.
 
@@ -1198,6 +1214,9 @@ let options = {
 > - resourceTimelineMonth `{months: 1}`
 > - resourceTimelineYear `{years: 1}`
 > - timeGridDay `{days: 1}`
+> - timelineDay `{days: 1}`
+> - timelineMonth `{months: 1}`
+> - timelineYear `{years: 1}`
 
 The period of time a view shows.
 
@@ -1777,7 +1796,7 @@ The filter is applied again when the view changes, so the events can be differen
 - Type `integer`
 - Default `1`
 
-The vertical gap in pixels between the events that are stacked one under another: in the `dayGrid` views, in the all-day row of the `timeGrid` and `resourceTimeGrid` views, and in the `resourceTimeline` views.
+The vertical gap in pixels between the events that are stacked one under another: in the `dayGrid` views, in the all-day row of the `timeGrid` and `resourceTimeGrid` views, and in the `timeline` and `resourceTimeline` views.
 
 ```js
 let options = {
@@ -1921,7 +1940,7 @@ By default the events are ordered by their start time, and of the events that st
 - Type `boolean`
 - Default `false`
 
-Makes the `resourceTimeline` views keep the order of the events vertically, even if it takes more space.
+Makes the `timeline` and `resourceTimeline` views keep the order of the events vertically, even if it takes more space.
 
 By default the layout is compact: an event is placed into the topmost free line, so it can end up above an event that comes before it in the order, when there is free space above that one. With `true`, an event is never placed above another event that comes before it in [eventOrder](#eventorder) and overlaps it.
 
@@ -2630,7 +2649,7 @@ let options = {
     locale: 'de'
 };
 ```
-Only the dates and times follow the locale. The texts of the buttons are set with [buttonText](#buttontext), the other texts, such as `all-day` and `No events`, with the content options, and the first day of the week with [firstDay](#firstday).
+Only the dates and times follow the locale. The texts of the buttons are set with [buttonText](#buttontext), the other texts, such as `All-day` and `No events`, with the content options, and the first day of the week with [firstDay](#firstday).
 
 ### longPressDelay
 - Type `integer`
@@ -2649,7 +2668,7 @@ To set it separately for the events and for the selection, use [eventLongPressDe
 - Type `object` or `function`
 - Default `{month: 'long'}`
 
-The format of the month headings in the `resourceTimelineMonth` and `resourceTimelineYear` views.
+The format of the month headings in the `timelineMonth`, `timelineYear`, `resourceTimelineMonth` and `resourceTimelineYear` views.
 
 The value is an object with the options of the native JavaScript [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat) object, or a function that returns the formatted [Content](#content).
 
@@ -2753,7 +2772,7 @@ In Svelte, React, Vue and Angular this content can be rendered by the framework 
 - Type `boolean`
 - Default `false`
 
-Shows a line at the current time in the `timeGrid`, `resourceTimeGrid` and `resourceTimeline` views. The timeline views whose slots are days, such as `resourceTimelineMonth`, do not show it.
+Shows a line at the current time in the `timeGrid`, `resourceTimeGrid`, `timeline` and `resourceTimeline` views. The timeline views whose slots are days, such as `resourceTimelineMonth`, do not show it.
 
 ```js
 let options = {
@@ -3253,6 +3272,8 @@ let options = {
 > Views override the default value as follows:
 > - resourceTimelineMonth `{days: 1}`
 > - resourceTimelineYear `{days: 1}`
+> - timelineMonth `{days: 1}`
+> - timelineYear `{days: 1}`
 
 The length of one time slot, which is the step of the time grid.
 
@@ -3312,7 +3333,7 @@ The function receives the JavaScript Date object to format.
 - Type `string`, `integer` or `object`
 - Default `undefined`
 
-How often the time slots are labeled in the `timeGrid`, `resourceTimeGrid` and `resourceTimeline` views.
+How often the time slots are labeled in the `timeGrid`, `resourceTimeGrid`, `timeline` and `resourceTimeline` views.
 
 The value is anything that can be [parsed into a Duration](#parsing-duration-from-input-values) object.
 
@@ -3359,7 +3380,7 @@ let options = {
 - Type `integer`
 - Default `32`
 
-The width of a time slot in pixels in the `resourceTimeline` views.
+The width of a time slot in pixels in the `timeline` and `resourceTimeline` views.
 
 ```js
 let options = {
@@ -3407,6 +3428,10 @@ let options = {
 > - resourceTimelineYear `theme => ({...theme, view: 'ec-resource ec-timeline ec-year-view'})`
 > - timeGridDay `theme => ({...theme, view: 'ec-time-grid ec-day-view'})`
 > - timeGridWeek `theme => ({...theme, view: 'ec-time-grid ec-week-view'})`
+> - timelineDay `theme => ({...theme, view: 'ec-timeline ec-day-view'})`
+> - timelineMonth `theme => ({...theme, view: 'ec-timeline ec-month-view'})`
+> - timelineWeek `theme => ({...theme, view: 'ec-timeline ec-week-view'})`
+> - timelineYear `theme => ({...theme, view: 'ec-timeline ec-year-view'})`
 </details>
 </li>
 </ul>
@@ -3474,6 +3499,9 @@ let options = {
 > - resourceTimelineMonth `{year: 'numeric', month: 'long'}`
 > - resourceTimelineYear `{year: 'numeric'}`
 > - timeGridDay `{year: 'numeric', month: 'long', day: 'numeric'}`
+> - timelineDay `{year: 'numeric', month: 'long', day: 'numeric'}`
+> - timelineMonth `{year: 'numeric', month: 'long'}`
+> - timelineYear `{year: 'numeric'}`
 
 The format of the title in the toolbar, which is the period the calendar shows.
 
@@ -3644,6 +3672,10 @@ The following views are available, each provided by the plugin of the same name:
 - `'resourceTimelineYear'`
 - `'timeGridDay'`
 - `'timeGridWeek'`
+- `'timelineDay'`
+- `'timelineWeek'`
+- `'timelineMonth'`
+- `'timelineYear'`
 
 As well as the views of your own that are defined in [views](#views).
 
@@ -3737,7 +3769,7 @@ In Svelte, React, Vue and Angular this content can be rendered by the framework 
 - Type `boolean`
 - Default `false`
 
-Shows the numbers of the weeks in the `dayGrid` and `resourceTimeline` views. A timeline of exactly one week does not show it.
+Shows the numbers of the weeks in the `dayGrid`, `timeline` and `resourceTimeline` views. A timeline of exactly one week does not show it.
 
 ```js
 let options = {
@@ -3908,7 +3940,7 @@ Returns the [View](#view-object) object for the current view.
   - `date` `Date`, `string` or `undefined` This value can be either a JavaScript Date object, or an ISO8601 date string like `'2026-12-31'`. `undefined` means today in the calendar's [timeZone](#timezone)
 - Return value `EventCalendar` The calendar instance for chaining
 
-Moves the current calendar date to the given date and, in views with horizontal scrolling (`resourceTimeline` views and `resourceTimeGrid` views with [datesAboveResources](#datesaboveresources) enabled), additionally scrolls the view to make this date visible.
+Moves the current calendar date to the given date and, in views with horizontal scrolling (`timeline` and `resourceTimeline` views, and `resourceTimeGrid` views with [datesAboveResources](#datesaboveresources) enabled), additionally scrolls the view to make this date visible.
 
 Unlike `setOption('date', date)`, which scrolls the view to today whenever today is inside the new visible period, this method always scrolls to the given date.
 
@@ -4054,7 +4086,7 @@ In addition, in your callback functions, you may get the `'ghost'`, `'preview'` 
 
 The layout group the event belongs to
 
-Events of the same layout group within a resource row are laid out as a unit, at the place of the first of them in `eventOrder`: they take a rectangle from the start of the first one to the end of the last one, and no other event is placed inside it. Within the group, events are laid out among themselves the same way as the groups are laid out in the row, depending on [eventOrderStrict](#eventorderstrict). Only applies in `resourceTimeline` views
+Events of the same layout group within a row (a resource row in `resourceTimeline` views) are laid out as a unit, at the place of the first of them in `eventOrder`: they take a rectangle from the start of the first one to the end of the last one, and no other event is placed inside it. Within the group, events are laid out among themselves the same way as the groups are laid out in the row, depending on [eventOrderStrict](#eventorderstrict). Only applies in `timeline` and `resourceTimeline` views
 </td>
 </tr>
 <tr>
@@ -4225,7 +4257,7 @@ In month-based views such as `dayGridMonth` or `resourceTimelineMonth`, backgrou
 </td>
 <td>
 
-`string` or `number` The layout group the event belongs to. Events of the same layout group within a resource row are laid out as a unit, at the place of the first of them in `eventOrder`: they take a rectangle from the start of the first one to the end of the last one, and no other event is placed inside it. Within the group, events are laid out among themselves the same way as the groups are laid out in the row, depending on [eventOrderStrict](#eventorderstrict). Only applies in `resourceTimeline` views
+`string` or `number` The layout group the event belongs to. Events of the same layout group within a row (a resource row in `resourceTimeline` views) are laid out as a unit, at the place of the first of them in `eventOrder`: they take a rectangle from the start of the first one to the end of the last one, and no other event is placed inside it. Within the group, events are laid out among themselves the same way as the groups are laid out in the row, depending on [eventOrderStrict](#eventorderstrict). Only applies in `timeline` and `resourceTimeline` views
 </td>
 </tr>
 <tr>

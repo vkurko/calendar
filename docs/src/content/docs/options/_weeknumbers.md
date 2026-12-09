@@ -1,7 +1,7 @@
 - Type `boolean`
 - Default `false`
 
-Shows the numbers of the weeks in the `dayGrid` and `resourceTimeline` views. A timeline of exactly one week does not show it.
+Shows the numbers of the weeks in the `dayGrid`, `timeline` and `resourceTimeline` views. A timeline of exactly one week does not show it.
 
 ```js
 let options = {

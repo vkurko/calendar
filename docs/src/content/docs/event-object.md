@@ -106,7 +106,7 @@ In addition, in your callback functions, you may get the `'ghost'`, `'preview'` 
 
 The layout group the event belongs to
 
-Events of the same layout group within a resource row are laid out as a unit, at the place of the first of them in `eventOrder`: they take a rectangle from the start of the first one to the end of the last one, and no other event is placed inside it. Within the group, events are laid out among themselves the same way as the groups are laid out in the row, depending on [eventOrderStrict](../options/eventorderstrict/). Only applies in `resourceTimeline` views
+Events of the same layout group within a row (a resource row in `resourceTimeline` views) are laid out as a unit, at the place of the first of them in `eventOrder`: they take a rectangle from the start of the first one to the end of the last one, and no other event is placed inside it. Within the group, events are laid out among themselves the same way as the groups are laid out in the row, depending on [eventOrderStrict](../options/eventorderstrict/). Only applies in `timeline` and `resourceTimeline` views
 </td>
 </tr>
 <tr>
@@ -277,7 +277,7 @@ In month-based views such as `dayGridMonth` or `resourceTimelineMonth`, backgrou
 </td>
 <td>
 
-`string` or `number` The layout group the event belongs to. Events of the same layout group within a resource row are laid out as a unit, at the place of the first of them in `eventOrder`: they take a rectangle from the start of the first one to the end of the last one, and no other event is placed inside it. Within the group, events are laid out among themselves the same way as the groups are laid out in the row, depending on [eventOrderStrict](../options/eventorderstrict/). Only applies in `resourceTimeline` views
+`string` or `number` The layout group the event belongs to. Events of the same layout group within a row (a resource row in `resourceTimeline` views) are laid out as a unit, at the place of the first of them in `eventOrder`: they take a rectangle from the start of the first one to the end of the last one, and no other event is placed inside it. Within the group, events are laid out among themselves the same way as the groups are laid out in the row, depending on [eventOrderStrict](../options/eventorderstrict/). Only applies in `timeline` and `resourceTimeline` views
 </td>
 </tr>
 <tr>

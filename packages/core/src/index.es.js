@@ -21,5 +21,6 @@ export {
     List,
     ResourceTimeGrid,
     ResourceTimeline,
-    TimeGrid
+    TimeGrid,
+    Timeline
 } from './index.svelte.js';

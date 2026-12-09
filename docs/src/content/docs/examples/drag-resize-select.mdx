@@ -2,7 +2,7 @@
 title: "Drag, resize and select"
 description: "Everything at once: drag an event to another time, pull its edge to resize it, and drag over the empty slots to create a new one."
 sidebar:
-  order: 12
+  order: 13
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -30,7 +30,11 @@ const ec = createCalendar(document.getElementById('ec'), [TimeGrid, Interaction]
     selectable: true,
     scrollTime: '08:00',
     events,
+    eventClick: ({event}) => console.log('eventClick', event.title),
+    dateClick: ({date}) => console.log('dateClick', date),
+    eventDragStart: ({event}) => console.log('eventDragStart', event.title),
     eventDrop: ({event}) => console.log('eventDrop', event.title, '→', event.start),
+    eventResizeStart: ({event}) => console.log('eventResizeStart', event.title),
     eventResize: ({event}) => console.log('eventResize', event.title, event.start, '–', event.end),
     select: ({start, end, allDay}) => {
         console.log('select', start, '–', end);
@@ -55,7 +59,11 @@ const ec = createCalendar(document.getElementById('ec'), [TimeGrid, Interaction]
         selectable: true,
         scrollTime: '08:00',
         events,
+        eventClick: ({event}) => console.log('eventClick', event.title),
+        dateClick: ({date}) => console.log('dateClick', date),
+        eventDragStart: ({event}) => console.log('eventDragStart', event.title),
         eventDrop: ({event}) => console.log('eventDrop', event.title, '→', event.start),
+        eventResizeStart: ({event}) => console.log('eventResizeStart', event.title),
         eventResize: ({event}) => console.log('eventResize', event.title, event.start, '–', event.end),
         select: ({start, end, allDay}) => {
             console.log('select', start, '–', end);
@@ -87,7 +95,11 @@ export default function App() {
         selectable: true,
         scrollTime: '08:00',
         events,
+        eventClick: ({event}) => console.log('eventClick', event.title),
+        dateClick: ({date}) => console.log('dateClick', date),
+        eventDragStart: ({event}) => console.log('eventDragStart', event.title),
         eventDrop: ({event}) => console.log('eventDrop', event.title, '→', event.start),
+        eventResizeStart: ({event}) => console.log('eventResizeStart', event.title),
         eventResize: ({event}) => console.log('eventResize', event.title, event.start, '–', event.end),
         select: ({start, end, allDay}) => {
             console.log('select', start, '–', end);
@@ -124,7 +136,11 @@ const options = {
     selectable: true,
     scrollTime: '08:00',
     events,
+    eventClick: ({event}) => console.log('eventClick', event.title),
+    dateClick: ({date}) => console.log('dateClick', date),
+    eventDragStart: ({event}) => console.log('eventDragStart', event.title),
     eventDrop: ({event}) => console.log('eventDrop', event.title, '→', event.start),
+    eventResizeStart: ({event}) => console.log('eventResizeStart', event.title),
     eventResize: ({event}) => console.log('eventResize', event.title, event.start, '–', event.end),
     select: ({start, end, allDay}) => {
         console.log('select', start, '–', end);
@@ -162,7 +178,11 @@ export class App {
         selectable: true,
         scrollTime: '08:00',
         events,
+        eventClick: ({event}) => console.log('eventClick', event.title),
+        dateClick: ({date}) => console.log('dateClick', date),
+        eventDragStart: ({event}) => console.log('eventDragStart', event.title),
         eventDrop: ({event}) => console.log('eventDrop', event.title, '→', event.start),
+        eventResizeStart: ({event}) => console.log('eventResizeStart', event.title),
         eventResize: ({event}) => console.log('eventResize', event.title, event.start, '–', event.end),
         select: ({start, end, allDay}) => {
             console.log('select', start, '–', end);
@@ -177,8 +197,8 @@ export class App {
 <TabItem label="CDN">
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.js"></script>
 
 <div id="ec"></div>
 
@@ -191,7 +211,11 @@ export class App {
         selectable: true,
         scrollTime: '08:00',
         events,
+        eventClick: ({event}) => console.log('eventClick', event.title),
+        dateClick: ({date}) => console.log('dateClick', date),
+        eventDragStart: ({event}) => console.log('eventDragStart', event.title),
         eventDrop: ({event}) => console.log('eventDrop', event.title, '→', event.start),
+        eventResizeStart: ({event}) => console.log('eventResizeStart', event.title),
         eventResize: ({event}) => console.log('eventResize', event.title, event.start, '–', event.end),
         select: ({start, end, allDay}) => {
             console.log('select', start, '–', end);
@@ -207,9 +231,13 @@ export class App {
 
 ## Options used
 
+- [dateClick](../../options/dateclick/)
 - [editable](../../options/editable/)
+- [eventClick](../../options/eventclick/)
+- [eventDragStart](../../options/eventdragstart/)
 - [eventDrop](../../options/eventdrop/)
 - [eventResize](../../options/eventresize/)
+- [eventResizeStart](../../options/eventresizestart/)
 - [events](../../options/events/)
 - [scrollTime](../../options/scrolltime/)
 - [select](../../options/select/)

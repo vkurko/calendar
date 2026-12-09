@@ -2,7 +2,7 @@
 title: "Switching views"
 description: "The names of the views in the toolbar become the buttons that switch between them."
 sidebar:
-  order: 11
+  order: 12
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -32,10 +32,8 @@ const ec = createCalendar(document.getElementById('ec'), [DayGrid, TimeGrid, Lis
         center: '',
         end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek today prev,next'
     },
-    // The texts of the buttons
-    buttonText: text => ({
-        ...text, today: 'Today', dayGridMonth: 'Month', timeGridWeek: 'Week', timeGridDay: 'Day', listWeek: 'List'
-    }),
+    // The list of the week would be one more “Week” button otherwise
+    buttonText: text => ({...text, listWeek: 'List'}),
     scrollTime: '08:00',
     events
 });
@@ -57,10 +55,8 @@ const ec = createCalendar(document.getElementById('ec'), [DayGrid, TimeGrid, Lis
             center: '',
             end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek today prev,next'
         },
-        // The texts of the buttons
-        buttonText: text => ({
-            ...text, today: 'Today', dayGridMonth: 'Month', timeGridWeek: 'Week', timeGridDay: 'Day', listWeek: 'List'
-        }),
+        // The list of the week would be one more “Week” button otherwise
+        buttonText: text => ({...text, listWeek: 'List'}),
         scrollTime: '08:00',
         events
     });
@@ -88,10 +84,8 @@ export default function App() {
             center: '',
             end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek today prev,next'
         },
-        // The texts of the buttons
-        buttonText: text => ({
-            ...text, today: 'Today', dayGridMonth: 'Month', timeGridWeek: 'Week', timeGridDay: 'Day', listWeek: 'List'
-        }),
+        // The list of the week would be one more “Week” button otherwise
+        buttonText: text => ({...text, listWeek: 'List'}),
         scrollTime: '08:00',
         events
     };
@@ -123,10 +117,8 @@ const options = {
         center: '',
         end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek today prev,next'
     },
-    // The texts of the buttons
-    buttonText: text => ({
-        ...text, today: 'Today', dayGridMonth: 'Month', timeGridWeek: 'Week', timeGridDay: 'Day', listWeek: 'List'
-    }),
+    // The list of the week would be one more “Week” button otherwise
+    buttonText: text => ({...text, listWeek: 'List'}),
     scrollTime: '08:00',
     events
 };
@@ -161,10 +153,8 @@ export class App {
             center: '',
             end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek today prev,next'
         },
-        // The texts of the buttons
-        buttonText: text => ({
-            ...text, today: 'Today', dayGridMonth: 'Month', timeGridWeek: 'Week', timeGridDay: 'Day', listWeek: 'List'
-        }),
+        // The list of the week would be one more “Week” button otherwise
+        buttonText: text => ({...text, listWeek: 'List'}),
         scrollTime: '08:00',
         events
     };
@@ -175,8 +165,8 @@ export class App {
 <TabItem label="CDN">
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.js"></script>
 
 <div id="ec"></div>
 
@@ -191,10 +181,8 @@ export class App {
             center: '',
             end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek today prev,next'
         },
-        // The texts of the buttons
-        buttonText: text => ({
-            ...text, today: 'Today', dayGridMonth: 'Month', timeGridWeek: 'Week', timeGridDay: 'Day', listWeek: 'List'
-        }),
+        // The list of the week would be one more “Week” button otherwise
+        buttonText: text => ({...text, listWeek: 'List'}),
         scrollTime: '08:00',
         events
     });

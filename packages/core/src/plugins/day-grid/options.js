@@ -1,9 +1,9 @@
 import {assign} from '#lib';
 
 /**
- * DayGrid + ResourceTimeline
+ * DayGrid + Timeline + ResourceTimeline
  */
-export function createDROptions(options) {
+export function createWeekNumberOptions(options) {
     if (!('weekNumbers' in options)) {
         assign(options, {
             weekNumbers: false,

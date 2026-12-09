@@ -1,12 +1,12 @@
 ---
 title: "eventOrderStrict"
-description: "Makes the resourceTimeline views keep the order of the events vertically, even if it takes more space."
+description: "Makes the timeline and resourceTimeline views keep the order of the events vertically, even if it takes more space."
 ---
 
 - Type `boolean`
 - Default `false`
 
-Makes the `resourceTimeline` views keep the order of the events vertically, even if it takes more space.
+Makes the `timeline` and `resourceTimeline` views keep the order of the events vertically, even if it takes more space.
 
 By default the layout is compact: an event is placed into the topmost free line, so it can end up above an event that comes before it in the order, when there is free space above that one. With `true`, an event is never placed above another event that comes before it in [eventOrder](../eventorder/) and overlaps it.
 

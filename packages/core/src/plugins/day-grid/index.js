@@ -1,10 +1,10 @@
 import {assign, btnTextDay, btnTextMonth, btnTextWeek, nextClosestDay, prevClosestDay, themeView} from '#lib';
-import {createDROptions} from './options.js';
+import {createWeekNumberOptions} from './options.js';
 import View from './View.svelte';
 
 export default {
     createOptions(options) {
-        createDROptions(options);
+        createWeekNumberOptions(options);
         assign(options, {
             dayMaxEvents: false,
             dayCellFormat: {day: 'numeric'},
@@ -14,9 +14,9 @@ export default {
             view: 'dayGridMonth'
         });
         assign(options.buttonText, {
-            dayGridDay: 'day',
-            dayGridMonth: 'month',
-            dayGridWeek: 'week',
+            dayGridDay: 'Day',
+            dayGridMonth: 'Month',
+            dayGridWeek: 'Week',
             close: 'Close'
         });
         assign(options.theme, {

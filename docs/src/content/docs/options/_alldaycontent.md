@@ -1,5 +1,5 @@
 - Type `Content` or `function`
-- Default `'all-day'`
+- Default `'All-day'`
 
 The title of the all-day row.
 

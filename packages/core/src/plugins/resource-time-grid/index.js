@@ -1,46 +1,19 @@
-import {assign, btnTextDay, btnTextWeek, themeView} from '#lib';
-import {setExtensions} from '../time-grid/lib.js';
-import {createTROptions, createTRROptions, createTRRParsers} from '../time-grid/options.js';
-import {createRROptions} from './options.js';
+import {createTimeGridOptions, createSlotOptions, createSlotParsers, createTimeGridViews} from '../time-grid/options.js';
+import {createResourceOptions} from './options.js';
 import View from './View.svelte';
 
 export default {
     createOptions(options) {
-        createTROptions(options);
-        createTRROptions(options);
-        createRROptions(options);
-        assign(options, {
-            datesAboveResources: false,
-            // Common options
-            view: 'resourceTimeGridWeek'
-        });
-        assign(options.buttonText, {
-            resourceTimeGridDay: 'day',
-            resourceTimeGridWeek: 'week'
-        });
-        assign(options.views, {
-            resourceTimeGridDay: {
-                buttonText: btnTextDay,
-                component: initViewComponent,
-                dayHeaderFormat: {weekday: 'long'},
-                duration: {days: 1},
-                theme: themeView('ec-resource ec-time-grid ec-day-view')
-            },
-            resourceTimeGridWeek: {
-                buttonText: btnTextWeek,
-                component: initViewComponent,
-                duration: {weeks: 1},
-                theme: themeView('ec-resource ec-time-grid ec-week-view')
-            }
-        });
+        createTimeGridOptions(options);
+        createSlotOptions(options);
+        createResourceOptions(options);
+        options.datesAboveResources = false;
+        // Common options
+        options.view = 'resourceTimeGridWeek';
+        createTimeGridViews(options, 'resourceTimeGrid', View, 'ec-resource ');
     },
 
     createParsers(parsers) {
-        createTRRParsers(parsers);
+        createSlotParsers(parsers);
     }
-}
-
-function initViewComponent(mainState) {
-    setExtensions(mainState);
-    return View;
 }

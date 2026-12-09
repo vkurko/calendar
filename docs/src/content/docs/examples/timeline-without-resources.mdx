@@ -1,0 +1,144 @@
+---
+title: "Timeline without resources"
+description: "Time running horizontally and all the events stacked in a single area, with no resources — a roadmap or an overview of a period."
+sidebar:
+  order: 9
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+import Example from '../../../components/Example.svelte';
+
+Time running horizontally and all the events stacked in a single area, with no resources — a roadmap or an overview of a period.
+
+<Example client:only="svelte" slug="timeline-without-resources" />
+
+## Code
+
+<Tabs syncKey="framework">
+<TabItem label="Vanilla JS">
+
+```js
+import {createCalendar, Timeline} from '@event-calendar/core';
+import '@event-calendar/core/index.css';
+
+const events = [/* your events */];
+
+const ec = createCalendar(document.getElementById('ec'), [Timeline], {
+    view: 'timelineMonth',
+    events
+});
+```
+
+</TabItem>
+<TabItem label="Svelte">
+
+```svelte
+<script>
+    import {Calendar, Timeline} from '@event-calendar/core';
+
+    let events = [/* your events */];
+    let options = $state({
+        view: 'timelineMonth',
+        events
+    });
+</script>
+
+<Calendar plugins={[Timeline]} {options} />
+```
+
+</TabItem>
+<TabItem label="React">
+
+```jsx
+import {EventCalendar, Timeline} from '@event-calendar/react';
+import '@event-calendar/react/index.css';
+
+const plugins = [Timeline];
+const events = [/* your events */];
+
+export default function App() {
+    const options = {
+        view: 'timelineMonth',
+        events
+    };
+
+    return (
+        <EventCalendar
+            plugins={plugins}
+            {...options}
+        />
+    );
+}
+```
+
+</TabItem>
+<TabItem label="Vue">
+
+```vue
+<script setup>
+import {EventCalendar, Timeline} from '@event-calendar/vue';
+import '@event-calendar/vue/index.css';
+
+const plugins = [Timeline];
+const events = [/* your events */];
+const options = {
+    view: 'timelineMonth',
+    events
+};
+</script>
+
+<template>
+    <EventCalendar :plugins="plugins" :options="options" />
+</template>
+```
+
+</TabItem>
+<TabItem label="Angular">
+
+```ts
+import {Component} from '@angular/core';
+import {EventCalendar, EcContent, Timeline, type Calendar} from '@event-calendar/angular';
+
+const events: Calendar.EventInput[] = [/* your events */];
+
+@Component({
+    selector: 'app-root',
+    imports: [EventCalendar, EcContent],
+    template: `<event-calendar [plugins]="plugins" [options]="options" />`
+})
+export class App {
+    plugins = [Timeline];
+    options: Calendar.Options = {
+        view: 'timelineMonth',
+        events
+    };
+}
+```
+
+</TabItem>
+<TabItem label="CDN">
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.js"></script>
+
+<div id="ec"></div>
+
+<script>
+    const events = [/* your events */];
+
+    const ec = EventCalendar.create(document.getElementById('ec'), {
+        view: 'timelineMonth',
+        events
+    });
+</script>
+```
+
+</TabItem>
+</Tabs>
+
+## Options used
+
+- [events](../../options/events/)
+- [view](../../options/view/)

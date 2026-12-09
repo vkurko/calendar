@@ -1,5 +1,5 @@
 import {untrack} from 'svelte';
-import {addDay, bgEvent, cloneDate, createAllDayChunks, datesEqual, outsideRange, prepareAllDayChunks} from '#lib';
+import {bgEvent, createAllDayChunks, createDay, prepareAllDayChunks} from '#lib';
 
 export function colsCount(mainState) {
     return () => {
@@ -27,15 +27,7 @@ export function grid(mainState, viewState) {
             let gridColumn = 1;
             let gridRow = 1;
             for (let date of viewDates) {
-                days.push({
-                    gridColumn,
-                    gridRow,
-                    resource: undefined,
-                    dayStart: date,
-                    dayEnd: addDay(cloneDate(date)),
-                    disabled: outsideRange(date, validRange),
-                    highlight: highlightedDates.some(d => datesEqual(d, date))
-                });
+                days.push(createDay(date, gridColumn, gridRow, undefined, validRange, highlightedDates));
                 if (gridColumn === colsCount) {
                     grid.push(days);
                     days = [];
@@ -64,10 +56,10 @@ export function eventChunks(mainState, viewState) {
                 for (let days of grid) {
                     if (bgEvent(event.display)) {
                         if (event.allDay) {
-                            bgChunks = bgChunks.concat(createAllDayChunks(event, days));
+                            bgChunks.push(...createAllDayChunks(event, days));
                         }
                     } else {
-                        chunks = chunks.concat(createAllDayChunks(event, days));
+                        chunks.push(...createAllDayChunks(event, days));
                     }
                 }
             }
@@ -92,7 +84,7 @@ export function iEventChunks(mainState, viewState) {
             }
             untrack(() => {
                 for (let days of grid) {
-                    iChunks = iChunks.concat(createAllDayChunks(event, days, false));
+                    iChunks.push(...createAllDayChunks(event, days, false));
                 }
             });
         }

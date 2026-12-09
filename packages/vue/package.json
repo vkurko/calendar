@@ -1,6 +1,6 @@
 {
   "name": "@event-calendar/vue",
-  "version": "5.22.0",
+  "version": "5.23.0",
   "title": "Event Calendar Vue component",
   "description": "Vue component of the full-sized drag & drop event calendar with resource & timeline views",
   "keywords": [
@@ -37,7 +37,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@event-calendar/core": "~5.22.0"
+    "@event-calendar/core": "~5.23.0"
   },
   "peerDependencies": {
     "vue": ">=3.3"

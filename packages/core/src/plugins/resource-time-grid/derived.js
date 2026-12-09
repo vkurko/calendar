@@ -1,6 +1,6 @@
 import {untrack} from 'svelte';
 import {
-    addDay, addDuration, bgEvent, cloneDate, createResources, datesEqual, eventIntersects, outsideRange, toTime, uid
+    assign, bgEvent, createDay, createResources, eventIntersects, toTime, uid
 } from '#lib';
 
 // Placeholder resource for views with no resources, created once to keep its identity stable
@@ -55,20 +55,10 @@ export function grid(mainState, viewState) {
                 for (let item1 of loop[1]) {
                     let date = datesAboveResources ? item0 : item1;
                     let resource =  datesAboveResources ? item1 : item0;
-                    days.push({
-                        gridColumn,
-                        gridRow: 1,
-                        resource,
-                        key: keys[1](item1),
-                        groupKey,
-                        start: addDuration(cloneDate(date), slotTimeLimits.min),
-                        end: addDuration(cloneDate(date), slotTimeLimits.max),
-                        dayStart: date,
-                        dayEnd: addDay(cloneDate(date)),
-                        disabled: outsideRange(date, validRange),
-                        highlight: highlightedDates.some(d => datesEqual(d, date))
-                    });
-                    ++gridColumn;
+                    days.push(assign(
+                        createDay(date, gridColumn++, 1, resource, validRange, highlightedDates, slotTimeLimits),
+                        {key: keys[1](item1), groupKey}
+                    ));
                 }
                 grid.push(days);
             }

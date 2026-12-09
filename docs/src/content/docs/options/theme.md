@@ -26,6 +26,10 @@ description: "{allDay: 'ec-all-day', active: 'ec-active', bgEvent: 'ec-bg-event'
 > - resourceTimelineYear `theme => ({...theme, view: 'ec-resource ec-timeline ec-year-view'})`
 > - timeGridDay `theme => ({...theme, view: 'ec-time-grid ec-day-view'})`
 > - timeGridWeek `theme => ({...theme, view: 'ec-time-grid ec-week-view'})`
+> - timelineDay `theme => ({...theme, view: 'ec-timeline ec-day-view'})`
+> - timelineMonth `theme => ({...theme, view: 'ec-timeline ec-month-view'})`
+> - timelineWeek `theme => ({...theme, view: 'ec-timeline ec-week-view'})`
+> - timelineYear `theme => ({...theme, view: 'ec-timeline ec-year-view'})`
 </details>
 </li>
 </ul>

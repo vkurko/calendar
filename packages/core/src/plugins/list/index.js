@@ -12,10 +12,10 @@ export default {
             view: 'listWeek'
         });
         assign(options.buttonText, {
-            listDay: 'day',
-            listWeek: 'week',
-            listMonth: 'month',
-            listYear: 'year'
+            listDay: 'Day',
+            listWeek: 'Week',
+            listMonth: 'Month',
+            listYear: 'Year'
         });
         assign(options.theme, {
             daySide: 'ec-day-side',

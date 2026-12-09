@@ -1,5 +1,11 @@
 # EventCalendar changelog
 
+## 5.23.0
+December 9, 2026
+* Added `Timeline` plugin with timeline views without resources ([699](https://github.com/vkurko/calendar/issues/699))
+* Changed the default texts of the toolbar buttons and the all-day slot to start with a capital letter
+* Fixed the start resizer being covered by the title of events without time
+
 ## 5.22.0
 November 25, 2026
 * Added React, Vue and Angular components

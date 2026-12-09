@@ -24,5 +24,9 @@ The following views are available, each provided by the plugin of the same name:
 - `'resourceTimelineYear'`
 - `'timeGridDay'`
 - `'timeGridWeek'`
+- `'timelineDay'`
+- `'timelineWeek'`
+- `'timelineMonth'`
+- `'timelineYear'`
 
 As well as the views of your own that are defined in [views](../views/).

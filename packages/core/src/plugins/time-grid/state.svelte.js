@@ -2,9 +2,9 @@ import {intl} from '#lib';
 import {slots, slotLabelPeriodicity, slotTimeLimits, grid, eventChunks, iEventChunks, snap} from './derived.js';
 
 /**
- * TimeGrid + ResourceTimeGrid + ResourceTimeline
+ * TimeGrid + ResourceTimeGrid + Timeline + ResourceTimeline
  */
-export function TRRState() {
+export function SlotState() {
     return class {
         constructor(mainState) {
             this.intlSlotLabel = $derived.by(intl(mainState, 'slotLabelFormat'));
@@ -18,7 +18,7 @@ export function TRRState() {
 /**
  * TimeGrid + ResourceTimeGrid
  */
-export function TRState(Base) {
+export function TimeGridState(Base) {
     return class extends Base {
         constructor(mainState) {
             super(mainState);
@@ -36,7 +36,7 @@ export function TRState(Base) {
     };
 }
 
-export default class ViewState extends TRState(TRRState()) {
+export default class ViewState extends TimeGridState(SlotState()) {
     constructor(mainState) {
         super(mainState);
         this.grid = $derived.by(grid(mainState, this));

@@ -10,4 +10,4 @@ let options = {
     locale: 'de'
 };
 ```
-Only the dates and times follow the locale. The texts of the buttons are set with [buttonText](../buttontext/), the other texts, such as `all-day` and `No events`, with the content options, and the first day of the week with [firstDay](../firstday/).
+Only the dates and times follow the locale. The texts of the buttons are set with [buttonText](../buttontext/), the other texts, such as `All-day` and `No events`, with the content options, and the first day of the week with [firstDay](../firstday/).

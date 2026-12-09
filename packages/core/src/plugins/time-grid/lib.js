@@ -59,7 +59,7 @@ export function groupChunks(chunks) {
 }
 
 export function createAllDayContent(allDayContent, snippet) {
-    let text = 'all-day';
+    let text = 'All-day';
     let allDay = createContent(allDayContent, () => ({text}), {html: text}, snippet);
     if (typeof allDay.content === 'string') {
         // The all-day text is rendered as HTML for backward compatibility

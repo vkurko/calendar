@@ -16,6 +16,7 @@ This package provides the `EventCalendar` component and the `EcContent` directiv
 * `ResourceTimeline`
 * `ResourceTimeGrid`
 * `TimeGrid`
+* `Timeline`
 * `Interaction` (doesn't provide a view)
 
 Then in your Angular component, use the calendar like this:

@@ -162,6 +162,8 @@
 
 .ec-resizer {
     position: absolute;
+    /* Above the title, which is sticky in some views and would cover the start resizer otherwise */
+    z-index: 1;
     user-select: none;
 
     .ec-time-grid .ec-body & {

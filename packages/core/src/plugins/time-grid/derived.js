@@ -1,7 +1,7 @@
 import {untrack} from 'svelte';
 import {
-    addDay, addDuration, bgEvent, ceil, cloneDate, createAllDayChunks, createSlots, createSlotTimeLimits,
-    datesEqual, outsideRange, prepareAllDayChunks, todayIn, toSeconds
+    bgEvent, ceil, createAllDayChunks, createDay, createSlots, createSlotTimeLimits, prepareAllDayChunks, todayIn,
+    toSeconds
 } from '#lib';
 import {createChunks, groupChunks} from './lib.js';
 
@@ -16,18 +16,7 @@ export function grid(mainState, viewState) {
         untrack(() => {
             let gridColumn = 1;
             for (let date of viewDates) {
-                days.push({
-                    gridColumn,
-                    gridRow: 1,
-                    resource: undefined,
-                    start: addDuration(cloneDate(date), slotTimeLimits.min),
-                    end: addDuration(cloneDate(date), slotTimeLimits.max),
-                    dayStart: date,
-                    dayEnd: addDay(cloneDate(date)),
-                    disabled: outsideRange(date, validRange),
-                    highlight: highlightedDates.some(d => datesEqual(d, date))
-                });
-                ++gridColumn;
+                days.push(createDay(date, gridColumn++, 1, undefined, validRange, highlightedDates, slotTimeLimits));
             }
         });
 
@@ -50,15 +39,15 @@ export function eventChunks(mainState, viewState) {
             for (let event of filteredEvents) {
                 for (let days of grid) {
                     if (bgEvent(event.display)) {
-                        bgChunks = bgChunks.concat(createChunks(event, days));
+                        bgChunks.push(...createChunks(event, days));
                         if (event.allDay) {
-                            allDayBgChunks = allDayBgChunks.concat(createAllDayChunks(event, days));
+                            allDayBgChunks.push(...createAllDayChunks(event, days));
                         }
                     } else {
                         if (event.allDay) {
-                            allDayChunks = allDayChunks.concat(createAllDayChunks(event, days));
+                            allDayChunks.push(...createAllDayChunks(event, days));
                         } else {
-                            chunks = chunks.concat(createChunks(event, days));
+                            chunks.push(...createChunks(event, days));
                         }
                     }
                 }
@@ -87,9 +76,9 @@ export function iEventChunks(mainState, viewState) {
             untrack(() => {
                 for (let days of grid) {
                     if (event.allDay) {
-                        allDayIChunks = allDayIChunks.concat(createAllDayChunks(event, days, false));
+                        allDayIChunks.push(...createAllDayChunks(event, days, false));
                     } else {
-                        iChunks = iChunks.concat(createChunks(event, days, false));
+                        iChunks.push(...createChunks(event, days, false));
                     }
                 }
             });

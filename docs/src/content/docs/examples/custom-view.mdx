@@ -2,7 +2,7 @@
 title: "Custom view"
 description: "A view of your own is a standard view with other options: here, four days instead of a week."
 sidebar:
-  order: 10
+  order: 11
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -34,7 +34,7 @@ const ec = createCalendar(document.getElementById('ec'), [TimeGrid], {
         }
     },
     // The text of the button of the new view
-    buttonText: text => ({...text, today: 'Today', timeGridFourDay: '4 days', timeGridWeek: 'Week'}),
+    buttonText: text => ({...text, timeGridFourDay: '4 days'}),
     headerToolbar: {start: 'title', center: '', end: 'timeGridFourDay,timeGridWeek today prev,next'},
     scrollTime: '08:00',
     events
@@ -59,7 +59,7 @@ const ec = createCalendar(document.getElementById('ec'), [TimeGrid], {
             }
         },
         // The text of the button of the new view
-        buttonText: text => ({...text, today: 'Today', timeGridFourDay: '4 days', timeGridWeek: 'Week'}),
+        buttonText: text => ({...text, timeGridFourDay: '4 days'}),
         headerToolbar: {start: 'title', center: '', end: 'timeGridFourDay,timeGridWeek today prev,next'},
         scrollTime: '08:00',
         events
@@ -90,7 +90,7 @@ export default function App() {
             }
         },
         // The text of the button of the new view
-        buttonText: text => ({...text, today: 'Today', timeGridFourDay: '4 days', timeGridWeek: 'Week'}),
+        buttonText: text => ({...text, timeGridFourDay: '4 days'}),
         headerToolbar: {start: 'title', center: '', end: 'timeGridFourDay,timeGridWeek today prev,next'},
         scrollTime: '08:00',
         events
@@ -125,7 +125,7 @@ const options = {
         }
     },
     // The text of the button of the new view
-    buttonText: text => ({...text, today: 'Today', timeGridFourDay: '4 days', timeGridWeek: 'Week'}),
+    buttonText: text => ({...text, timeGridFourDay: '4 days'}),
     headerToolbar: {start: 'title', center: '', end: 'timeGridFourDay,timeGridWeek today prev,next'},
     scrollTime: '08:00',
     events
@@ -163,7 +163,7 @@ export class App {
             }
         },
         // The text of the button of the new view
-        buttonText: text => ({...text, today: 'Today', timeGridFourDay: '4 days', timeGridWeek: 'Week'}),
+        buttonText: text => ({...text, timeGridFourDay: '4 days'}),
         headerToolbar: {start: 'title', center: '', end: 'timeGridFourDay,timeGridWeek today prev,next'},
         scrollTime: '08:00',
         events
@@ -175,8 +175,8 @@ export class App {
 <TabItem label="CDN">
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.js"></script>
 
 <div id="ec"></div>
 
@@ -193,7 +193,7 @@ export class App {
             }
         },
         // The text of the button of the new view
-        buttonText: text => ({...text, today: 'Today', timeGridFourDay: '4 days', timeGridWeek: 'Week'}),
+        buttonText: text => ({...text, timeGridFourDay: '4 days'}),
         headerToolbar: {start: 'title', center: '', end: 'timeGridFourDay,timeGridWeek today prev,next'},
         scrollTime: '08:00',
         events

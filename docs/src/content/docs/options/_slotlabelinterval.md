@@ -1,7 +1,7 @@
 - Type `string`, `integer` or `object`
 - Default `undefined`
 
-How often the time slots are labeled in the `timeGrid`, `resourceTimeGrid` and `resourceTimeline` views.
+How often the time slots are labeled in the `timeGrid`, `resourceTimeGrid`, `timeline` and `resourceTimeline` views.
 
 The value is anything that can be [parsed into a Duration](../../duration-object/#parsing-duration-from-input-values) object.
 

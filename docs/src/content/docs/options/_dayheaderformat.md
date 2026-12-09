@@ -8,6 +8,9 @@
 > - resourceTimelineMonth `{weekday: 'short', day: 'numeric'}`
 > - resourceTimelineYear `{weekday: 'short', day: 'numeric'}`
 > - timeGridDay `{weekday: 'long'}`
+> - timelineDay `{weekday: 'long'}`
+> - timelineMonth `{weekday: 'short', day: 'numeric'}`
+> - timelineYear `{weekday: 'short', day: 'numeric'}`
 
 The format of the column headings.
 

@@ -4,7 +4,7 @@
 <details>
     <summary>Default</summary>
 
-`{collapse: 'Collapse', close: 'Close', dayGridDay: 'day', dayGridMonth: 'month', dayGridWeek: 'week', expand: 'Expand', listDay: 'day', listMonth: 'month', listWeek: 'week', listYear: 'year', resourceTimeGridDay: 'day', resourceTimeGridWeek: 'week', resourceTimelineDay: 'day', resourceTimelineMonth: 'month', resourceTimelineWeek: 'week', resourceTimelineYear: 'year', timeGridDay: 'day', timeGridWeek: 'week', today: 'today'}`
+`{collapse: 'Collapse', close: 'Close', dayGridDay: 'Day', dayGridMonth: 'Month', dayGridWeek: 'Week', expand: 'Expand', listDay: 'Day', listMonth: 'Month', listWeek: 'Week', listYear: 'Year', resourceTimeGridDay: 'Day', resourceTimeGridWeek: 'Week', resourceTimelineDay: 'Day', resourceTimelineMonth: 'Month', resourceTimelineWeek: 'Week', resourceTimelineYear: 'Year', timeGridDay: 'Day', timeGridWeek: 'Week', timelineDay: 'Day', timelineMonth: 'Month', timelineWeek: 'Week', timelineYear: 'Year', today: 'Today'}`
 > Views override the default value as follows:
 > - dayGridDay `text => ({...text, next: 'Next day', prev: 'Previous day'})`
 > - dayGridMonth `text => ({...text, next: 'Next month', prev: 'Previous month'})`
@@ -21,6 +21,10 @@
 > - resourceTimelineYear `text => ({...text, next: 'Next year', prev: 'Previous year'})`
 > - timeGridDay `text => ({...text, next: 'Next day', prev: 'Previous day'})`
 > - timeGridWeek `text => ({...text, next: 'Next week', prev: 'Previous week'})`
+> - timelineDay `text => ({...text, next: 'Next day', prev: 'Previous day'})`
+> - timelineMonth `text => ({...text, next: 'Next month', prev: 'Previous month'})`
+> - timelineWeek `text => ({...text, next: 'Next week', prev: 'Previous week'})`
+> - timelineYear `text => ({...text, next: 'Next year', prev: 'Previous year'})`
 
 </details>
 </li>
@@ -32,7 +36,7 @@ The value is an object with the texts, or a function that receives the default t
 
 ```js
 let options = {
-    buttonText: text => ({...text, today: 'This week', dayGridMonth: 'Month'})
+    buttonText: text => ({...text, today: 'This week', listWeek: 'List'})
 };
 ```
 An object replaces the default texts completely, so it has to contain every text the calendar needs.

@@ -1,5 +1,5 @@
 <script>
-    import {Calendar, DayGrid, TimeGrid, List, ResourceTimeGrid, ResourceTimeline, Interaction} from '@event-calendar/core';
+    import {Calendar, DayGrid, TimeGrid, Timeline, List, ResourceTimeGrid, ResourceTimeline, Interaction} from '@event-calendar/core';
     import {examples} from '../examples/index.mjs';
     import {optionDemos} from '../examples/option-demos.mjs';
     import {methodDemos} from '../examples/method-demos.mjs';
@@ -7,7 +7,7 @@
         addDays, currentWeek, sampleEvents, sampleMeetings, samplePeople, sampleResources, startOfToday, time
     } from '../examples/data.mjs';
 
-    const PLUGINS = {DayGrid, TimeGrid, List, ResourceTimeGrid, ResourceTimeline, Interaction};
+    const PLUGINS = {DayGrid, TimeGrid, Timeline, List, ResourceTimeGrid, ResourceTimeline, Interaction};
 
     // Either an example by its `slug`, or the demo of an `option` where its value is switched.
     // `mini` is a preview that is not interactive, `height` is the height of the calendar.

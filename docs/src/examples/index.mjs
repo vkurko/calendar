@@ -104,6 +104,14 @@ export const examples = [
         })
     },
     {
+        slug: 'timeline-without-resources', title: 'Timeline without resources', group: 'Views', plugins: ['Timeline'],
+        description: 'Time running horizontally and all the events stacked in a single area, with no resources — a roadmap or an overview of a period.',
+        options: ({events}) => ({
+            view: 'timelineMonth',
+            events
+        })
+    },
+    {
         slug: 'nested-resources', title: 'Nested resources', group: 'Views', plugins: ['ResourceTimeline'],
         description: 'Resources can have children, the groups are collapsed and expanded with a click.',
         options: ({events}) => ({
@@ -136,7 +144,7 @@ export const examples = [
                 }
             },
             // The text of the button of the new view
-            buttonText: text => ({...text, today: 'Today', timeGridFourDay: '4 days', timeGridWeek: 'Week'}),
+            buttonText: text => ({...text, timeGridFourDay: '4 days'}),
             headerToolbar: {start: 'title', center: '', end: 'timeGridFourDay,timeGridWeek today prev,next'},
             scrollTime: '08:00',
             events
@@ -153,10 +161,8 @@ export const examples = [
                 center: '',
                 end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek today prev,next'
             },
-            // The texts of the buttons
-            buttonText: text => ({
-                ...text, today: 'Today', dayGridMonth: 'Month', timeGridWeek: 'Week', timeGridDay: 'Day', listWeek: 'List'
-            }),
+            // The list of the week would be one more “Week” button otherwise
+            buttonText: text => ({...text, listWeek: 'List'}),
             scrollTime: '08:00',
             events
         })
@@ -173,7 +179,11 @@ export const examples = [
             selectable: true,
             scrollTime: '08:00',
             events,
+            eventClick: ({event}) => log('eventClick', event.title),
+            dateClick: ({date}) => log('dateClick', date),
+            eventDragStart: ({event}) => log('eventDragStart', event.title),
             eventDrop: ({event}) => log('eventDrop', event.title, '→', event.start),
+            eventResizeStart: ({event}) => log('eventResizeStart', event.title),
             eventResize: ({event}) => log('eventResize', event.title, event.start, '–', event.end),
             select: ({start, end, allDay}) => {
                 log('select', start, '–', end);
@@ -267,6 +277,7 @@ export const examples = [
             slotWidth: 72,
             resources,
             events,
+            eventDragStart: ({event}) => log('eventDragStart', event.title),
             eventDrop: ({event, newResource}) => {
                 log('eventDrop', event.title, newResource ? '→ ' + newResource.title : '');
             }
@@ -327,7 +338,6 @@ export const examples = [
             slotHeight: 40,
             allDaySlot: false,
             nowIndicator: true,
-            buttonText: text => ({...text, today: 'Today'}),
             // The cards have their own colors
             eventBackgroundColor: 'transparent',
             // Each resource has a role and a photo in its extendedProps

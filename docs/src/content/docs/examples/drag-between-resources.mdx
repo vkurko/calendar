@@ -2,7 +2,7 @@
 title: "Drag between resources"
 description: "On the timeline an event can be moved to another resource as well as to another time."
 sidebar:
-  order: 18
+  order: 19
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -34,6 +34,7 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeline, Inte
     slotWidth: 72,
     resources,
     events,
+    eventDragStart: ({event}) => console.log('eventDragStart', event.title),
     eventDrop: ({event, newResource}) => {
         console.log('eventDrop', event.title, newResource ? '→ ' + newResource.title : '');
     }
@@ -58,6 +59,7 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeline, Inte
         slotWidth: 72,
         resources,
         events,
+        eventDragStart: ({event}) => console.log('eventDragStart', event.title),
         eventDrop: ({event, newResource}) => {
             console.log('eventDrop', event.title, newResource ? '→ ' + newResource.title : '');
         }
@@ -88,6 +90,7 @@ export default function App() {
         slotWidth: 72,
         resources,
         events,
+        eventDragStart: ({event}) => console.log('eventDragStart', event.title),
         eventDrop: ({event, newResource}) => {
             console.log('eventDrop', event.title, newResource ? '→ ' + newResource.title : '');
         }
@@ -122,6 +125,7 @@ const options = {
     slotWidth: 72,
     resources,
     events,
+    eventDragStart: ({event}) => console.log('eventDragStart', event.title),
     eventDrop: ({event, newResource}) => {
         console.log('eventDrop', event.title, newResource ? '→ ' + newResource.title : '');
     }
@@ -159,6 +163,7 @@ export class App {
         slotWidth: 72,
         resources,
         events,
+        eventDragStart: ({event}) => console.log('eventDragStart', event.title),
         eventDrop: ({event, newResource}) => {
             console.log('eventDrop', event.title, newResource ? '→ ' + newResource.title : '');
         }
@@ -170,8 +175,8 @@ export class App {
 <TabItem label="CDN">
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.js"></script>
 
 <div id="ec"></div>
 
@@ -188,6 +193,7 @@ export class App {
         slotWidth: 72,
         resources,
         events,
+        eventDragStart: ({event}) => console.log('eventDragStart', event.title),
         eventDrop: ({event, newResource}) => {
             console.log('eventDrop', event.title, newResource ? '→ ' + newResource.title : '');
         }
@@ -201,6 +207,7 @@ export class App {
 ## Options used
 
 - [editable](../../options/editable/)
+- [eventDragStart](../../options/eventdragstart/)
 - [eventDrop](../../options/eventdrop/)
 - [events](../../options/events/)
 - [resources](../../options/resources/)

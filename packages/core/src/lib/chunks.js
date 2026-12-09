@@ -1,5 +1,6 @@
-import {datesEqual} from './date.js';
+import {addDay, addDuration, cloneDate, datesEqual} from './date.js';
 import {eventIntersects} from './events.js';
+import {outsideRange} from './range.js';
 import {assign, uid} from './utils.js';
 
 /**
@@ -50,6 +51,33 @@ import {assign, uid} from './utils.js';
 /**
  * @returns {EventChunk}
  */
+/**
+ * Create a day, which is a cell of the view grid. The chunks of events are created against the days
+ * @param date
+ * @param gridColumn
+ * @param gridRow
+ * @param resource  the resource of the cell, in views that have resources
+ * @param validRange        the validRange option
+ * @param highlightedDates  the highlightedDates option
+ * @param [limits]  the slot time limits {min, max} of the day, in views that have time slots
+ */
+export function createDay(date, gridColumn, gridRow, resource, validRange, highlightedDates, limits) {
+    let day = {
+        gridColumn,
+        gridRow,
+        resource,
+        dayStart: date,
+        dayEnd: addDay(cloneDate(date)),
+        disabled: outsideRange(date, validRange),
+        highlight: highlightedDates.some(d => datesEqual(d, date))
+    };
+    if (limits) {
+        day.start = addDuration(cloneDate(date), limits.min);
+        day.end = addDuration(cloneDate(date), limits.max);
+    }
+    return day;
+}
+
 export function createEventChunk(event, start, end) {
     start = event.start > start ? event.start : start;
     end = event.end < end ? event.end : end;

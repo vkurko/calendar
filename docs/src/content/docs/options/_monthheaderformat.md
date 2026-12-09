@@ -1,7 +1,7 @@
 - Type `object` or `function`
 - Default `{month: 'long'}`
 
-The format of the month headings in the `resourceTimelineMonth` and `resourceTimelineYear` views.
+The format of the month headings in the `timelineMonth`, `timelineYear`, `resourceTimelineMonth` and `resourceTimelineYear` views.
 
 The value is an object with the options of the native JavaScript [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat) object, or a function that returns the formatted [Content](../../content/).
 

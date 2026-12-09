@@ -2,7 +2,7 @@
 title: "Your own events and resources"
 description: "A day of a team where everything is rendered in its own way: the events are cards with a type, a room and the photos of the people who take part, and the columns are headed by the members of the team."
 sidebar:
-  order: 22
+  order: 23
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -22,7 +22,6 @@ A day of a team where everything is rendered in its own way: the events are card
 import {createCalendar, ResourceTimeGrid} from '@event-calendar/core';
 import '@event-calendar/core/index.css';
 
-const today = new Date();
 const people = [/* your resources */];
 const meetings = [/* your events */];
 
@@ -34,7 +33,6 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeGrid], {
     slotHeight: 40,
     allDaySlot: false,
     nowIndicator: true,
-    buttonText: text => ({...text, today: 'Today'}),
     // The cards have their own colors
     eventBackgroundColor: 'transparent',
     // Each resource has a role and a photo in its extendedProps
@@ -72,7 +70,6 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeGrid], {
 <script>
     import {Calendar, ResourceTimeGrid} from '@event-calendar/core';
 
-    let today = new Date();
     let people = [/* your resources */];
     let meetings = [/* your events */];
     let options = $state({
@@ -83,7 +80,6 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeGrid], {
         slotHeight: 40,
         allDaySlot: false,
         nowIndicator: true,
-        buttonText: text => ({...text, today: 'Today'}),
         // The cards have their own colors
         eventBackgroundColor: 'transparent',
         // Each resource has a role and a photo in its extendedProps
@@ -124,7 +120,6 @@ import {EventCalendar, ResourceTimeGrid} from '@event-calendar/react';
 import '@event-calendar/react/index.css';
 
 const plugins = [ResourceTimeGrid];
-const today = new Date();
 const people = [/* your resources */];
 const meetings = [/* your events */];
 
@@ -137,7 +132,6 @@ export default function App() {
         slotHeight: 40,
         allDaySlot: false,
         nowIndicator: true,
-        buttonText: text => ({...text, today: 'Today'}),
         // The cards have their own colors
         eventBackgroundColor: 'transparent',
         // Each resource has a role and a photo in its extendedProps
@@ -183,7 +177,6 @@ import {EventCalendar, ResourceTimeGrid} from '@event-calendar/vue';
 import '@event-calendar/vue/index.css';
 
 const plugins = [ResourceTimeGrid];
-const today = new Date();
 const people = [/* your resources */];
 const meetings = [/* your events */];
 const options = {
@@ -194,7 +187,6 @@ const options = {
     slotHeight: 40,
     allDaySlot: false,
     nowIndicator: true,
-    buttonText: text => ({...text, today: 'Today'}),
     // The cards have their own colors
     eventBackgroundColor: 'transparent',
     // Each resource has a role and a photo in its extendedProps
@@ -237,7 +229,6 @@ const options = {
 import {Component} from '@angular/core';
 import {EventCalendar, EcContent, ResourceTimeGrid, type Calendar} from '@event-calendar/angular';
 
-const today = new Date();
 const people: Calendar.ResourceInput[] = [/* your resources */];
 const meetings: Calendar.EventInput[] = [/* your events */];
 
@@ -277,7 +268,6 @@ export class App {
         slotHeight: 40,
         allDaySlot: false,
         nowIndicator: true,
-        buttonText: text => ({...text, today: 'Today'}),
         // The cards have their own colors
         eventBackgroundColor: 'transparent',
         // Each resource has a role and a photo in its extendedProps
@@ -292,13 +282,12 @@ export class App {
 <TabItem label="CDN">
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.22.0/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.23.0/dist/event-calendar.min.js"></script>
 
 <div id="ec"></div>
 
 <script>
-    const today = new Date();
     const people = [/* your resources */];
     const meetings = [/* your events */];
 
@@ -310,7 +299,6 @@ export class App {
         slotHeight: 40,
         allDaySlot: false,
         nowIndicator: true,
-        buttonText: text => ({...text, today: 'Today'}),
         // The cards have their own colors
         eventBackgroundColor: 'transparent',
         // Each resource has a role and a photo in its extendedProps
@@ -440,7 +428,6 @@ export class App {
 ## Options used
 
 - [allDaySlot](../../options/alldayslot/)
-- [buttonText](../../options/buttontext/)
 - [eventBackgroundColor](../../options/eventbackgroundcolor/)
 - [eventContent](../../options/eventcontent/)
 - [events](../../options/events/)

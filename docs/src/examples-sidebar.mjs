@@ -12,6 +12,7 @@ export default [
             "examples/resource-week",
             "examples/timeline",
             "examples/timeline-month",
+            "examples/timeline-without-resources",
             "examples/nested-resources",
             "examples/custom-view",
             "examples/view-switcher"

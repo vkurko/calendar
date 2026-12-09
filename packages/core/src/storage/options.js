@@ -8,7 +8,7 @@ import {objectProxy} from './proxy.svelte.js';
 function createOptions(plugins) {
     let options = {
         buttonText: {
-            today: 'today',
+            today: 'Today',
         },
         customButtons: {},
         customScrollbars: false,  // ec option

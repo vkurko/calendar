@@ -310,8 +310,7 @@ export const optionDemos = {
     viewDidMount: {
         base: context => ({
             ...week(context),
-            headerToolbar: {start: 'title', center: '', end: 'dayGridMonth,timeGridWeek,timeGridDay'},
-            buttonText: text => ({...text, dayGridMonth: 'Month', timeGridWeek: 'Week', timeGridDay: 'Day'})
+            headerToolbar: {start: 'title', center: '', end: 'dayGridMonth,timeGridWeek,timeGridDay'}
         }),
         callback: true,
         note: 'Switch the view.'
@@ -321,7 +320,7 @@ export const optionDemos = {
             ...week(context),
             view: 'timeGridFourDay',
             views: {timeGridFourDay: {type: 'timeGridWeek', duration: {days: 4}}},
-            buttonText: text => ({...text, today: 'Today', timeGridFourDay: '4 days', timeGridWeek: 'Week'}),
+            buttonText: text => ({...text, timeGridFourDay: '4 days'}),
             headerToolbar: {start: 'title', center: '', end: 'timeGridFourDay,timeGridWeek today prev,next'}
         }),
         note: 'A custom view of four days next to the standard week.'

@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {layoutChunks, prepareChunks} from '../../packages/core/src/plugins/resource-timeline/lib.js';
+import {layoutChunks, prepareChunks} from '../../packages/core/src/plugins/timeline/lib.js';
 
 const HEIGHT = 20;
 const GAP = 1;

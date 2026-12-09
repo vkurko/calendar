@@ -25,12 +25,9 @@
                 center: 'title',
                 end: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek resourceTimeGridWeek,resourceTimelineWeek'
             },
+        // Four of the views are weeks, so three of them are named by what they show
         buttonText: text => ({
             ...text,
-            today: 'Today',
-            dayGridMonth: 'Month',
-            timeGridWeek: 'Week',
-            timeGridDay: 'Day',
             listWeek: 'List',
             resourceTimeGridWeek: 'Resources',
             resourceTimelineWeek: 'Timeline'

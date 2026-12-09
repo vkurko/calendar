@@ -108,12 +108,12 @@ test('setOption() without a value resets the option to its default', async ({pag
     expect((await option('slotDuration')).seconds).toBe(1800);
     expect(await option('eventContent')).toBeUndefined();
     expect((await option('theme')).event).toBe('ec-event');
-    expect((await option('buttonText')).today).toBe('today');
+    expect((await option('buttonText')).today).toBe('Today');
     expect(await option('dayMaxEvents')).toBe(false);
     expect(await option('events')).toEqual([]);
     // Without a date it is today
     await expect(page.locator('.ec-day.ec-today').first()).toBeVisible();
-    await expect(page.locator('.ec-toolbar .ec-today')).toHaveText('today');
+    await expect(page.locator('.ec-toolbar .ec-today')).toHaveText('Today');
     // The default of an option can be different in each view
     await page.evaluate(() => ec.setOption('view', 'dayGridMonth').setOption('dayHeaderFormat', {weekday: 'long'}));
     await expect(page.locator('.ec-col-head').first()).toHaveText('Sunday');

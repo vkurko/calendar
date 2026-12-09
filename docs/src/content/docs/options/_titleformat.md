@@ -9,6 +9,9 @@
 > - resourceTimelineMonth `{year: 'numeric', month: 'long'}`
 > - resourceTimelineYear `{year: 'numeric'}`
 > - timeGridDay `{year: 'numeric', month: 'long', day: 'numeric'}`
+> - timelineDay `{year: 'numeric', month: 'long', day: 'numeric'}`
+> - timelineMonth `{year: 'numeric', month: 'long'}`
+> - timelineYear `{year: 'numeric'}`
 
 The format of the title in the toolbar, which is the period the calendar shows.
 

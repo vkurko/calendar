@@ -1,7 +1,7 @@
 /**
  * ResourceTimeGrid + ResourceTimeline
  */
-export function createRROptions(options) {
+export function createResourceOptions(options) {
     if (!('resourceLabelContent' in options)) {
         options.filterResourcesWithEvents = false;
         options.resourceLabelContent = undefined;

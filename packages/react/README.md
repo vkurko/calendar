@@ -16,6 +16,7 @@ This package provides the `EventCalendar` component, as well as plugins for vari
 * `ResourceTimeline`
 * `ResourceTimeGrid`
 * `TimeGrid`
+* `Timeline`
 * `Interaction` (doesn't provide a view)
 
 Then in your React component, use the calendar like this:

@@ -1,4 +1,4 @@
-import {createCalendar, DayGrid, Interaction, List, ResourceTimeGrid, ResourceTimeline, TimeGrid} from './index.es.js';
+import {createCalendar, DayGrid, Interaction, List, ResourceTimeGrid, ResourceTimeline, TimeGrid, Timeline} from './index.es.js';
 
 export function create(target, options) {
     return createCalendar(target, [
@@ -7,7 +7,8 @@ export function create(target, options) {
         List,
         ResourceTimeGrid,
         ResourceTimeline,
-        TimeGrid
+        TimeGrid,
+        Timeline
     ], options);
 }
 
