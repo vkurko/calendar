@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EventCalendar touch selection</title>
+    <style>
+        html, body {overscroll-behavior: none;}
+        body {margin: 0; font: 14px -apple-system, sans-serif;}
+        #ec {height: 100dvh;}
+    </style>
+</head>
+<body>
+<div id="ec"></div>
+<script type="module">
+    import {createCalendar, DayGrid, Interaction, ResourceTimeline, TimeGrid} from '/packages/core/src/index.es.js';
+    import '/packages/core/src/styles/index.css';
+
+    let day = offset => {
+        let date = new Date();
+        date.setDate(date.getDate() + offset);
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    };
+    window.ec = createCalendar(document.getElementById('ec'), [DayGrid, TimeGrid, ResourceTimeline, Interaction], {
+        view: new URLSearchParams(location.search).get('view') ?? 'timeGridDay',
+        height: '100%',
+        headerToolbar: {start: 'title', center: '', end: 'timeGridDay,timeGridWeek,dayGridMonth,resourceTimelineDay'},
+        buttonText: text => ({...text, resourceTimelineDay: 'Timeline'}),
+        scrollTime: '08:00',
+        editable: true,
+        selectable: true,
+        eventResizableFromStart: true,
+        // A long press of half a second selects an event
+        longPressDelay: 500,
+        resources: [{id: 1, title: 'Room A'}, {id: 2, title: 'Room B'}],
+        events: [
+            {start: day(0) + 'T09:00', end: day(0) + 'T11:00', title: 'Meeting', resourceId: 1, color: '#0ea5e9'},
+            {start: day(0) + 'T12:00', end: day(0) + 'T13:00', title: 'Lunch', resourceId: 2, color: '#f59e0b'},
+            {start: day(0) + 'T14:00', end: day(0) + 'T16:30', title: 'Workshop', resourceId: 1, color: '#10b981'},
+            {start: day(1) + 'T10:00', end: day(1) + 'T12:00', title: 'Review', resourceId: 2, color: '#8b5cf6'},
+            {start: day(0), end: day(2), allDay: true, title: 'Conference', resourceId: 1, color: '#6366f1'}
+        ]
+    });
+</script>
+</body>
+</html>

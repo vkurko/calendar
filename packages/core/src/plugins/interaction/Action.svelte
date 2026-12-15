@@ -11,7 +11,7 @@
     } from './lib';
 
     let mainState = getContext('state');
-    let {events, iEvents, features, view, mainEl, offset, options: {dateClick, dragConstraint, dragScroll, editable,
+    let {events, iEvents, features, interaction, view, mainEl, offset, options: {dateClick, dragConstraint, dragScroll, editable,
         eventStartEditable, eventDragMinDistance, eventDragStart, eventDragStop, eventDrop,
         eventLongPressDelay, eventResizeStart, eventResizeStop, eventResize, longPressDelay, resizeConstraint,
         selectable, select: selectFn, selectBackgroundColor, selectConstraint, selectLongPressDelay, selectMinDistance,
@@ -47,6 +47,9 @@
     let margin;
     let snapDuration;  // step for timeGrid views
     let extraDuration;  // extra duration for zero duration events
+    // On a touch screen a long press selects an event: it stays selected when the finger is lifted, shows its
+    // resize handles, and is dragged and resized with no delay until something else is touched
+    let immediate;  // whether the selected event is touched, the action starts as soon as the finger moves
 
     export function draggable(event) {
         return eventDraggable(event, eventStartEditable, editable);
@@ -94,9 +97,19 @@
 
                 iClass = axis === 'x' ? 'resizingX' : 'resizingY';
 
+                // The slot the handle is taken at
+                let pointerDate = date;
+
                 ({date, minResize, extraDuration} = prepareResize(
                     event, resizingStart(), allDay, chunk.zeroDuration, snapDuration
                 ));
+
+                // The handle of a selected event sticks out of it: taken in the slot next to the event,
+                // it is resized from that slot, so that the event does not jump by a slot
+                let step = allDay ? createDuration({day: 1}) : snapDuration;
+                if (step && +pointerDate === +addDuration(cloneDate(date), step, resizingStart() ? -1 : 1)) {
+                    date = pointerDate;
+                }
 
                 if (forceDate) {
                     // Force date in popup
@@ -156,20 +169,26 @@
         viewport = getViewport(mainEl, gridEl, allDaySlot);
 
         if (jsEvent.pointerType !== 'mouse') {
-            // For touch devices init long press delay
-            timer = setTimeout(() => {
-                if (action) {
-                    interacting = true;
-                    move(jsEvent);
-                }
-            }, (selecting() ? selectLongPressDelay : eventLongPressDelay) ?? longPressDelay);
+            immediate = !selecting() && event.id === interaction.selectedId;
+            if (!immediate) {
+                // For touch devices init long press delay
+                timer = setTimeout(() => {
+                    if (action) {
+                        interacting = true;
+                        if (!selecting()) {
+                            interaction.selectedId = event.id;
+                        }
+                        move(jsEvent);
+                    }
+                }, (selecting() ? selectLongPressDelay : eventLongPressDelay) ?? longPressDelay);
+            }
         }
     }
 
     function move(jsEvent) {
         if (
             interacting ||
-            jsEvent && jsEvent.pointerType === 'mouse' && distance(fromX, fromY, toX, toY) >= (selecting() ? selectMinDistance : eventDragMinDistance)
+            jsEvent && (jsEvent.pointerType === 'mouse' || immediate) && distance(fromX, fromY, toX, toY) >= (selecting() ? selectMinDistance : eventDragMinDistance)
         ) {
             interacting = true;
             unselect(jsEvent);
@@ -243,6 +262,14 @@
             toX = jsEvent.clientX;
             toY = jsEvent.clientY;
             move(jsEvent);
+        }
+    }
+
+    // The window gets pointerdown after the event that is touched has started its action
+    function handlePointerDown(jsEvent) {
+        if (interaction.selectedId !== undefined && !(complexAction() && !selecting() && event.id === interaction.selectedId)) {
+            // Something else is touched
+            interaction.selectedId = undefined;
         }
     }
 
@@ -336,7 +363,7 @@
     }
 
     function reset() {
-        interacting = refused = false;
+        interacting = refused = immediate = false;
         action = fromX = fromY = toX = toY = event = display = date = newDate = resource = newResource = delta =
             extraDuration = allDay = minResize = selectStep = margin = gridEl = viewport = snapDuration = undefined;
         mainState.iClass = undefined;
@@ -533,6 +560,7 @@
 </script>
 
 <svelte:window
+    onpointerdown={handlePointerDown}
     onpointermove={handlePointerMove}
     onpointerup={handlePointerUp}
     onpointercancel={handlePointerCancel}

@@ -10,6 +10,8 @@ export function setIClasses(mainState) {
             let {display} = event;
             return [
                 ...classNames,
+                // The event selected with a long press on a touch screen
+                !bgEvent(display) && event.id === mainState.interaction.selectedId ? [theme.selected] : [],
                 helperEvent(display)
                     ? [theme[display]]
                     : (

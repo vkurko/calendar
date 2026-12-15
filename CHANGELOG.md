@@ -1,5 +1,9 @@
 # EventCalendar changelog
 
+## 5.24.0
+December 15, 2026
+* Added the selection of events on touch devices: after a long press, an event stays selected and can be dragged or resized without delay
+
 ## 5.23.0
 December 9, 2026
 * Added `Timeline` plugin with timeline views without resources ([699](https://github.com/vkurko/calendar/issues/699))

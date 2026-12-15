@@ -38,6 +38,7 @@ export default {
             preview: 'ec-preview',
             pointer: 'ec-pointer',
             resizer: 'ec-resizer',
+            selected: 'ec-selected',
             start: 'ec-start',
             dragging: 'ec-dragging',
             resizingY: 'ec-resizing-y',

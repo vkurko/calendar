@@ -190,6 +190,59 @@
     }
 }
 
+/* The event selected with a long press on a touch screen */
+.ec-event.ec-selected {
+    z-index: 2;
+    /* Inside the event: outside, it would be cut by the sidebar and the edges of the view */
+    outline: 2px solid var(--ec-selected-color);
+    outline-offset: -2px;
+
+    /* Resize handles: a dot in the middle of the edge and a bigger area to touch */
+    .ec-resizer {
+        max-block-size: none;
+        max-inline-size: none;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inline-size: 10px;
+            block-size: 10px;
+            box-sizing: border-box;
+            border-radius: 50%;
+            border: 2px solid var(--ec-selected-color);
+            background-color: var(--ec-bg-color);
+        }
+    }
+
+    .ec-time-grid .ec-body & .ec-resizer {
+        block-size: 16px;
+        inset-block-end: -8px;
+
+        &::after {
+            inset: 3px auto auto calc(50% - 5px);
+        }
+
+        &.ec-start {
+            inset-block: -8px auto;
+        }
+    }
+
+    .ec-day-grid & .ec-resizer,
+    .ec-all-day & .ec-resizer,
+    .ec-timeline & .ec-resizer {
+        inline-size: 16px;
+        inset-inline-end: -8px;
+
+        &::after {
+            inset: calc(50% - 5px) auto auto 3px;
+        }
+
+        &.ec-start {
+            inset-inline: -8px auto;
+        }
+    }
+}
+
 .ec-dragging, .ec-dragging * {
     cursor: pointer!important;
 }

@@ -31,6 +31,7 @@
     --ec-bg-event-color: var(--ec-color-300);
     --ec-bg-event-opacity: 0.3;
     --ec-event-col-gap: .375rem;
+    --ec-selected-color: oklch(37.1% 0 0);
 
     /* Now Indicator */
     --ec-now-indicator-color: oklch(63.7% 0.237 25.331);
@@ -49,6 +50,7 @@
         --ec-today-bg-color: var(--ec-color-200);
         --ec-highlight-color: oklch(30.2% 0.056 229.695);
         --ec-bg-event-opacity: 0.5;
+        --ec-selected-color: oklch(87% 0 0);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -63,6 +65,7 @@
             --ec-today-bg-color: var(--ec-color-200);
             --ec-highlight-color: oklch(30.2% 0.056 229.695);
             --ec-bg-event-opacity: 0.5;
+            --ec-selected-color: oklch(87% 0 0);
         }
     }
 }
