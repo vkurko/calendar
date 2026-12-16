@@ -104,6 +104,12 @@ describe('eventIntersects', () => {
             .toBe(false);
     });
 
+    it('puts an event without length in the range that starts at the same time', () => {
+        let event = createEvent({start: '2026-11-03T00:00:00'});
+        expect(eventIntersects(event, createDate('2026-11-03'), createDate('2026-11-04'))).toBe(true);
+        expect(eventIntersects(event, createDate('2026-11-02'), createDate('2026-11-03'))).toBe(false);
+    });
+
     it('checks the resource', () => {
         let start = createDate('2026-11-03'), end = createDate('2026-11-04');
         expect(eventIntersects(event, start, end, {id: 'r1'})).toBe(true);

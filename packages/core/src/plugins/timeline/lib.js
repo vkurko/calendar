@@ -46,7 +46,7 @@ export function createChunks(event, days, monthView, withId = true) {
     let width = 0;
     for (let i = firstDayIndex(event, days); i < days.length; ++i) {
         let {gridColumn: column, gridRow: row, resource: dayResource, dayStart, dayEnd, start, end, disabled} = days[i];
-        if (dayStart >= event.end) {
+        if (dayStart >= event.end && dayStart > event.start) {
             // Days are ordered, so no day after this one can intersect either
             break;
         }

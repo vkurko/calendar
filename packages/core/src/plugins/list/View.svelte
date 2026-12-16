@@ -1,6 +1,8 @@
 <script>
     import {getContext, setContext} from 'svelte';
-    import {addDay, cloneDate, contentFrom, createContent, bgEvent, isFunction, toViewWithLocalDates, empty} from '#lib';
+    import {
+        addDay, cloneDate, contentFrom, createContent, bgEvent, eventIntersects, isFunction, toViewWithLocalDates, empty
+    } from '#lib';
     import ViewState from './state.svelte.js';
     import Day from './Day.svelte';
 
@@ -16,7 +18,7 @@
             let start = viewDates[0];
             let end = addDay(cloneDate(viewDates.at(-1)));
             for (let event of filteredEvents) {
-                if (!bgEvent(event.display) && event.start < end && event.end > start) {
+                if (!bgEvent(event.display) && eventIntersects(event, start, end)) {
                     noEvents = false;
                     break;
                 }
