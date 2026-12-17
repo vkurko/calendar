@@ -1,5 +1,9 @@
 # EventCalendar changelog
 
+## 5.24.1
+December 17, 2026
+* Fixed events without end not being shown when they start at the beginning of a day or at `slotMinTime` ([700](https://github.com/vkurko/calendar/pull/700))
+
 ## 5.24.0
 December 15, 2026
 * Added the selection of events on touch devices: after a long press, an event stays selected and can be dragged or resized without delay

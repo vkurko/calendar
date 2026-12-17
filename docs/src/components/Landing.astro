@@ -10,6 +10,11 @@ const featured = ['month-view', 'timeline-month', 'resource-week', 'select-to-cr
     .map(slug => examples.find(example => example.slug === slug));
 const short = text => text.replace(/`/g, '').split(/(?<=\.)\s/)[0];
 
+// GitHub Sponsors, the tier with a place on this page: login and id of the GitHub account
+const sponsors = [
+    {login: 'ekwi-tech', id: 146312349},
+];
+
 const usage = {
     'Vanilla JS': ['js', `import {createCalendar, TimeGrid} from '@event-calendar/core';
 import '@event-calendar/core/index.css';
@@ -185,5 +190,20 @@ import '@event-calendar/vue/index.css';
             <a class="landing-button primary" href={base + 'usage/'}>Get started</a>
             <a class="landing-button" href={base + 'options/'}>Browse the options</a>
         </div>
+    </section>
+
+    <section class="landing-sponsors">
+        <span class="landing-eyebrow">Sponsors</span>
+        <ul>
+            {sponsors.map(({login, id}) => (
+                <li>
+                    <a href={`https://github.com/${login}`}>
+                        <img src={`https://avatars.githubusercontent.com/u/${id}?s=128&v=4`} alt="" width="64" height="64" loading="lazy" />
+                        {login}
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <a class="landing-sponsors-join" href="https://github.com/sponsors/vkurko?metadata_project=calendar">Become a sponsor</a>
     </section>
 </div>

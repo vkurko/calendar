@@ -26,6 +26,39 @@ for (let [view, plugin] of VIEWS) {
     });
 }
 
+for (let [view, plugin] of [...VIEWS, ['resourceTimelineMonth', 'ResourceTimeline']]) {
+    test(`${view} renders an event without end at the start of the day`, async ({page}) => {
+        await openPage(page);
+        await page.evaluate(([view, plugin]) => {
+            let {createCalendar} = EventCalendar;
+            createCalendar(document.getElementById('ec'), [EventCalendar[plugin]], {
+                view,
+                date: '2026-10-08',
+                resources: [{id: 1, title: 'Resource A'}],
+                events: [{start: '2026-10-08T00:00:00', title: 'Deadline', resourceId: 1}]
+            });
+        }, [view, plugin]);
+
+        await expect(page.locator('.ec-event')).toHaveText(/Deadline/);
+    });
+}
+
+test('flexibleSlotTimeLimits makes room for an event without end at midnight', async ({page}) => {
+    await openPage(page);
+    await page.evaluate(() => {
+        let {createCalendar, TimeGrid} = EventCalendar;
+        createCalendar(document.getElementById('ec'), [TimeGrid], {
+            view: 'timeGridDay',
+            date: '2026-10-08',
+            slotMinTime: '08:00',
+            flexibleSlotTimeLimits: true,
+            events: [{start: '2026-10-08T00:00:00', title: 'Deadline'}]
+        });
+    });
+
+    await expect(page.locator('.ec-event')).toHaveText(/Deadline/);
+});
+
 test('renders with empty toolbar sections', async ({page}) => {
     await openPage(page);
     await page.evaluate(() => {

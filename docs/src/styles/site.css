@@ -466,6 +466,41 @@ html:has(.landing) {
         radial-gradient(30rem 14rem at 50% 0, color-mix(in srgb, #6366f1 22%, transparent), transparent 70%),
         var(--site-card);
 }
+.landing-sponsors {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    text-align: center;
+}
+.landing-sponsors ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.landing-sponsors li a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    text-decoration: none;
+}
+.landing-sponsors img {
+    border-radius: 0.75rem;
+}
+.landing-sponsors-join {
+    color: var(--sl-color-gray-3);
+    font-size: 0.9rem;
+}
+.landing-sponsors a:hover {
+    color: var(--sl-color-text-accent);
+}
 @media (max-width: 50rem) {
     .landing-feature,
     .landing-feature.reverse,

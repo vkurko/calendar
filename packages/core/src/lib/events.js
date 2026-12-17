@@ -145,7 +145,8 @@ export function runReposition(refs, data) {
 }
 
 /**
- * Check whether the event intersects with the given date range and resource
+ * Check whether the event intersects with the given date range and resource.
+ * An event with no length belongs to the range that starts at the same time
  * @param event
  * @param start
  * @param end
@@ -153,7 +154,8 @@ export function runReposition(refs, data) {
  * @return boolean
  */
 export function eventIntersects(event, start, end, resource = undefined) {
-    return (!resource || event.resourceIds.includes(resource.id)) && event.start < end && event.end > start;
+    return (!resource || event.resourceIds.includes(resource.id)) &&
+        event.start < end && (event.end > start || datesEqual(event.start, event.end, start));
 
 }
 

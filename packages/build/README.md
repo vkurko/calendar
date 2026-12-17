@@ -25,7 +25,7 @@ Inspired by [FullCalendar](https://fullcalendar.io/), it implements similar opti
 </td>
 <td>
 
-:heavy_plus_sign: [Get on the list](https://github.com/sponsors/vkurko)
+:heavy_plus_sign: [Get on the list](https://github.com/sponsors/vkurko?metadata_project=calendar)
 </td>
 </tr>
 </table>
@@ -544,8 +544,8 @@ This bundle contains a version of the calendar that includes all plugins and is 
 
 The first step is to include the following lines of code in the `<head>` section of your page:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.0/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.0/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.1/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.1/dist/event-calendar.min.js"></script>
 ```
 
 <details>
