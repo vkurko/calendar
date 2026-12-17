@@ -1,8 +1,8 @@
 <script>
     import {getContext} from 'svelte';
     import {
-        contentFrom, createContent, createWeekNumberContent, getWeekNumber, keyEnter, toISOString, stopPropagation,
-        toTime
+        contentFrom, createContent, createWeekNumberContent, getWeekNumber, getWeekNumberDay, keyEnter, toISOString,
+        stopPropagation, toTime
     } from '#lib';
     import {BaseDay} from '#components';
 
@@ -11,7 +11,7 @@
     let mainState = getContext('state');
     let viewState = getContext('view-state');
 
-    let {features, snippets, options: {date, firstDay, moreLinkContent, theme, weekNumbers, weekNumberContent}} = $derived(mainState);
+    let {features, snippets, options: {date, firstDay, hiddenDays, moreLinkContent, theme, weekNumbers, weekNumberContent}} = $derived(mainState);
     let {hiddenChunks, intlDayCell} = $derived(viewState);
 
     let {dayStart, disabled, highlight} = $derived(day);
@@ -19,7 +19,7 @@
     let classes = $derived(classNames => [...classNames, otherMonth && theme.otherMonth]);
 
     // Week numbers
-    let showWeekNumber = $derived(weekNumbers && dayStart.getUTCDay() === (firstDay ? 1 : 0));
+    let showWeekNumber = $derived(weekNumbers && dayStart.getUTCDay() === getWeekNumberDay(firstDay, hiddenDays));
     let weekNumber = $derived(showWeekNumber
         ? createWeekNumberContent(
             getWeekNumber(dayStart, firstDay), dayStart, weekNumberContent, snippets.weekNumberContent

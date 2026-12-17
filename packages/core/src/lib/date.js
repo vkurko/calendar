@@ -199,6 +199,18 @@ export function getWeekNumber(date, firstDay) {
     return Math.ceil((((date - yearStart) / 1000 / DAY_IN_SECONDS) + 1) / 7);
 }
 
+/**
+ * Get the day of the week on which the week number is shown: the first day of the week in the numbering system
+ * of getWeekNumber(), or the next day that is not hidden
+ */
+export function getWeekNumberDay(firstDay, hiddenDays) {
+    let day = firstDay ? 1 : 0;
+    for (let i = 1; i < 7 && hiddenDays.includes(day); ++i) {
+        day = (day + 1) % 7;
+    }
+    return day;
+}
+
 export function createWeekNumberContent(week, date, weekNumberContent, snippet) {
     return createContent(
         weekNumberContent,

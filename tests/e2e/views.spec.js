@@ -59,6 +59,28 @@ test('flexibleSlotTimeLimits makes room for an event without end at midnight', a
     await expect(page.locator('.ec-event')).toHaveText(/Deadline/);
 });
 
+for (let [view, firstDay, hiddenDays, weeks] of [
+    ['dayGridMonth', 0, [0, 6], ['W40', 'W41', 'W42', 'W43', 'W44']],
+    ['dayGridMonth', 1, [1], ['W40', 'W41', 'W42', 'W43', 'W44']],
+    ['dayGridWeek', 0, [0, 6], ['W41']]
+]) {
+    test(`${view} shows week numbers when the first day of the week is hidden (firstDay ${firstDay}, hiddenDays ${hiddenDays})`, async ({page}) => {
+        await openPage(page);
+        await page.evaluate(([view, firstDay, hiddenDays]) => {
+            let {createCalendar, DayGrid} = EventCalendar;
+            createCalendar(document.getElementById('ec'), [DayGrid], {
+                view,
+                date: '2026-10-08',
+                firstDay,
+                hiddenDays,
+                weekNumbers: true
+            });
+        }, [view, firstDay, hiddenDays]);
+
+        await expect(page.locator('.ec-week-number')).toHaveText(weeks);
+    });
+}
+
 test('renders with empty toolbar sections', async ({page}) => {
     await openPage(page);
     await page.evaluate(() => {
