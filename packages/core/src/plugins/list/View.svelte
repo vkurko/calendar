@@ -1,7 +1,8 @@
 <script>
     import {getContext, setContext} from 'svelte';
     import {
-        addDay, cloneDate, contentFrom, createContent, bgEvent, eventIntersects, isFunction, toViewWithLocalDates, empty
+        addDay, cloneDate, contentFrom, createContent, bgEvent, eventIntersects, isFunction, outsideRange,
+        toViewWithLocalDates
     } from '#lib';
     import ViewState from './state.svelte.js';
     import Day from './Day.svelte';
@@ -10,21 +11,22 @@
     let viewState = new ViewState(mainState);
     setContext('view-state', viewState);
 
-    let {filteredEvents, snippets, view, viewDates, options: {noEventsClick, noEventsContent, theme}} = $derived(mainState);
+    let {filteredEvents, snippets, view, viewDates, options: {noEventsClick, noEventsContent, theme, validRange}} = $derived(mainState);
 
+    // Only the days that list events count, see Day.svelte: hidden days are not in viewDates,
+    // and the days outside validRange show no events
     let noEvents = $derived.by(() => {
-        let noEvents = true;
-        if (!empty(viewDates)) {
-            let start = viewDates[0];
-            let end = addDay(cloneDate(viewDates.at(-1)));
-            for (let event of filteredEvents) {
-                if (!bgEvent(event.display) && eventIntersects(event, start, end)) {
-                    noEvents = false;
-                    break;
+        for (let date of viewDates) {
+            if (!outsideRange(date, validRange)) {
+                let end = addDay(cloneDate(date));
+                for (let event of filteredEvents) {
+                    if (!bgEvent(event.display) && eventIntersects(event, date, end)) {
+                        return false;
+                    }
                 }
             }
         }
-        return noEvents;
+        return true;
     });
 
     let content = $derived(createContent(

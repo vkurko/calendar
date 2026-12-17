@@ -234,3 +234,40 @@ test('filterEventsWithResources works with the resources loaded by a function', 
     await expect(page.locator('.ec-event')).toHaveCount(1);
     await expect(page.locator('.ec-event-title')).toHaveText('Shown');
 });
+
+for (let [view, options, events] of [
+    // The only event is on a Saturday, which is hidden
+    ['listMonth', {hiddenDays: [0, 6]}, [{start: '2026-10-10T10:00:00', end: '2026-10-10T12:00:00', title: 'Event'}]],
+    // The only event is on a Monday, which is before validRange
+    ['listWeek', {validRange: {start: '2026-10-07'}}, [{start: '2026-10-05T10:00:00', end: '2026-10-05T12:00:00', title: 'Event'}]]
+]) {
+    test(`${view} shows noEventsContent when no event is on a day it lists (${Object.keys(options)})`, async ({page}) => {
+        await openPage(page);
+        await page.evaluate(([view, options, events]) => {
+            let {createCalendar, List} = EventCalendar;
+            createCalendar(document.getElementById('ec'), [List], {view, date: '2026-10-08', ...options, events});
+        }, [view, options, events]);
+
+        await expect(page.locator('.ec-no-events')).toHaveText('No events');
+    });
+}
+
+test('listMonth with hidden days lists the events of the days it shows', async ({page}) => {
+    await openPage(page);
+    await page.evaluate(() => {
+        let {createCalendar, List} = EventCalendar;
+        createCalendar(document.getElementById('ec'), [List], {
+            view: 'listMonth',
+            date: '2026-10-08',
+            hiddenDays: [0, 6],
+            events: [
+                {start: '2026-10-10T10:00:00', end: '2026-10-10T12:00:00', title: 'Saturday'},
+                // From Friday to Monday, through the hidden weekend
+                {start: '2026-10-09T18:00:00', end: '2026-10-12T09:00:00', title: 'Weekend'}
+            ]
+        });
+    });
+
+    await expect(page.locator('.ec-event-title')).toHaveText(['Weekend', 'Weekend']);
+    await expect(page.locator('.ec-no-events')).toHaveCount(0);
+});
