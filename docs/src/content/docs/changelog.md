@@ -3,6 +3,15 @@ title: "Changelog"
 description: "EventCalendar release history."
 ---
 
+## 5.24.2
+December 18, 2026
+* Fixed week numbers not being shown when the first day of the week is hidden ([701](https://github.com/vkurko/calendar/pull/701))
+* Fixed `noEventsContent` not being shown when all events are on hidden days or outside `validRange` ([702](https://github.com/vkurko/calendar/pull/702))
+
+## 5.24.1
+December 17, 2026
+* Fixed events without end not being shown when they start at the beginning of a day or at `slotMinTime` ([700](https://github.com/vkurko/calendar/pull/700))
+
 ## 5.24.0
 December 15, 2026
 * Added the selection of events on touch devices: after a long press, an event stays selected and can be dragged or resized without delay

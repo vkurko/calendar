@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {
-    addDuration, convertOffset, createDate, createDuration, getOffset, getWeekNumber, nextDate, noTimePart,
-    nowIn, parseOffset, parseTimeZoneOffset, prevDate, resolveOffset, toISOString, toLocalDate
+    addDuration, convertOffset, createDate, createDuration, getOffset, getWeekNumber, getWeekNumberDay, nextDate,
+    noTimePart, nowIn, parseOffset, parseTimeZoneOffset, prevDate, resolveOffset, toISOString, toLocalDate
 } from '../../packages/core/src/lib/date.js';
 import {isTimeZoneName, zoneOffset, zoneWallOffset} from '../../packages/core/src/lib/time-zone.js';
 
@@ -355,5 +355,21 @@ describe('getWeekNumber', () => {
     it('uses western weeks when the week starts on Sunday', () => {
         expect(getWeekNumber(createDate('2026-01-01'), 0)).toBe(1);
         expect(getWeekNumber(createDate('2026-12-27'), 0)).toBe(1);
+    });
+});
+
+describe('getWeekNumberDay', () => {
+    it('is the first day of the week in the numbering system', () => {
+        expect(getWeekNumberDay(0, [])).toBe(0);
+        expect(getWeekNumberDay(1, [])).toBe(1);
+        expect(getWeekNumberDay(6, [])).toBe(1);
+        expect(getWeekNumberDay(1, [0, 6])).toBe(1);
+    });
+
+    it('moves to the next day that is not hidden', () => {
+        expect(getWeekNumberDay(0, [0, 6])).toBe(1);
+        expect(getWeekNumberDay(0, [0])).toBe(1);
+        expect(getWeekNumberDay(1, [1])).toBe(2);
+        expect(getWeekNumberDay(6, [0, 1, 2, 6])).toBe(3);
     });
 });
