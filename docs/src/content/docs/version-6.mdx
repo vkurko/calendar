@@ -1,0 +1,126 @@
+---
+title: "Version 6"
+description: "Why EventCalendar 6 no longer uses Svelte inside, what it gives, and what changes for the users of each framework."
+---
+
+import Version6Demo from '../../components/Version6Demo.astro';
+
+Version 6 is in beta. Inside, the calendar is no longer built with Svelte: it runs on [lowrender](https://vkurko.github.io/lowrender/), a small runtime written for it. The options, the methods and the look of the calendar are the same.
+
+For those who use the calendar from plain JavaScript, React, Vue or Angular, nothing changes except that the calendar is smaller and faster. For those who use it from Svelte, there are a few changes, described [below](#svelte).
+
+Version 5 stays the stable version. It is the one installed from npm by default, and it continues to be supported.
+
+## Demo
+
+The calendar below is version 6 as it is published: the standalone bundle of the beta, loaded from the CDN.
+
+<Version6Demo />
+
+## Why
+
+Two things have been the principles of this library from the first version: a small bundle and a fast calendar.
+
+Svelte served both of them well for years. It let a calendar of this size be written by one person, with components that are pleasant to read and a compiler that takes care of the updates. This library would not exist in its present form without it, and that is said with gratitude.
+
+Two things have changed since then.
+
+**The bundle started to grow, and not because of the calendar.** The code of the calendar in the standalone bundle has stayed at about 27 KB (here and below JavaScript, brotli compressed). The part that Svelte adds to it has grown from 9 KB with Svelte 5.35 to 16 KB with Svelte 5.61, a large part of it together with the support for asynchronous rendering, which the calendar does not use. That part is the runtime of the framework. It cannot be made smaller with a setting, and it cannot be cut out, because all the code of the calendar depends on it. Staying on an old version of Svelte is not a way out either: the same calendar with 800 events in the list view is created almost three times slower with Svelte 5.35 than with Svelte 5.61.
+
+**The code is now mostly written with AI agents.** The recent pull requests and many issues come from people who work with agents, and the author writes the latest changes with an agent too. What a framework gives to a person who writes the code by hand, a template language and a compiler that hides the updates, matters much less to an agent. An agent writes plain functions that create DOM elements just as easily. What matters more to it is that the code which runs is the code which is written, with nothing in between to keep in mind when something has to be debugged.
+
+Together this led to an experiment: move the calendar to its own runtime, which holds only what the calendar needs. With an agent, writing such a runtime took days, not months. It turned out well enough to be published as a separate library, [lowrender](https://vkurko.github.io/lowrender/): signals, functions that create DOM elements, and nothing to compile. Its reactivity is the algorithm of [alien-signals](https://github.com/stackblitz/alien-signals).
+
+## What it gives
+
+The size of the standalone bundle with all plugins, JavaScript, brotli compressed:
+
+| | Version 5.24 | Version 6 |
+|---|---|---|
+| The code of the calendar | 27.2 KB | 22.4 KB |
+| The runtime | 16.4 KB (Svelte 5.61) | 3.8 KB (lowrender) |
+| Total | 43.6 KB | 26.2 KB |
+
+The speed with 800 events, in milliseconds. Each number is the time until the browser has laid out the result: the median of 24 runs in Chromium, the standalone bundles of both versions on the same computer.
+
+| Creating the calendar | Version 5.24 | Version 6 |
+|---|---|---|
+| `timeGridWeek` | 59 | 30 |
+| `dayGridMonth` | 49 | 25 |
+| `listMonth` | 31 | 21 |
+| `resourceTimelineWeek` | 60 | 26 |
+
+| `timeGridWeek` | Version 5.24 | Version 6 |
+|---|---|---|
+| Updating one event | 27 | 25 |
+| Changing the color of all events | 7.8 | 6.0 |
+| Going to an empty week | 7.0 | 3.2 |
+| Going back to the week with the events | 40 | 26 |
+| Destroying the calendar | 4.3 | 1.3 |
+
+The calendar also no longer brings Svelte into a project that does not use it.
+
+All tests of version 5 pass on version 6 without changes: 271 unit tests and 209 browser tests, which include the tests of the React, Vue and Angular components.
+
+## What changes for you
+
+### Plain JavaScript, React, Vue, Angular
+
+Nothing has to be changed in your code. The packages, the components, the options and the methods are the same.
+
+The only difference is that `destroyCalendar()` returns nothing. In version 5 it returned a promise.
+
+### Svelte
+
+In version 5 the calendar was a Svelte component itself. In version 6 the Svelte component is a thin layer around the calendar, the same as the components for React and Vue. This is where the transition is not free:
+
+- The component is in its own package, `@event-calendar/svelte`, and it is called `EventCalendar`, as in the other frameworks.
+- The styles are imported explicitly: `import '@event-calendar/svelte/index.css'`.
+- The calendar is rendered inside an element that wraps it. The `class`, `style` and `id` props are set on that element.
+- The props named after the content options, such as `eventContent`, accept snippets only. To define such content as a string, an object or a function, pass it in the `options` prop.
+- On the server the component renders only the wrapping element, and the calendar appears in the browser. Version 5 rendered an empty frame of the calendar on the server, without the days and the events, so little is lost here.
+
+There are advantages too. The options can be passed as separate props, as in React and Vue. And an update of Svelte in your project can no longer break the calendar.
+
+Before:
+
+```svelte
+<script>
+    import {Calendar, TimeGrid} from '@event-calendar/core';
+
+    let options = $state({
+        view: 'timeGridWeek',
+        events: []
+    });
+</script>
+
+<Calendar plugins={[TimeGrid]} {options} />
+```
+
+After:
+
+```svelte
+<script>
+    import {EventCalendar, TimeGrid} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
+
+    let options = $state({
+        view: 'timeGridWeek',
+        events: []
+    });
+</script>
+
+<EventCalendar plugins={[TimeGrid]} {options} />
+```
+
+## Trying the beta
+
+The packages of version 6 are published with the `beta` tag:
+
+```bash
+npm install --save-dev @event-calendar/core@beta
+```
+
+The same goes for `@event-calendar/svelte`, `@event-calendar/react`, `@event-calendar/vue`, `@event-calendar/angular` and `@event-calendar/build`.
+
+This is an experiment, and its future depends on how it works for you. If something behaves differently from version 5, please [open an issue](https://github.com/vkurko/calendar/issues). Version 5 keeps receiving fixes in the meantime.

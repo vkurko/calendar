@@ -2,6 +2,9 @@
 
 See [demo](https://vkurko.github.io/calendar/) and [changelog](CHANGELOG.md).
 
+> [!NOTE]
+> **Version 6 is in beta.** It no longer uses Svelte inside, which makes the calendar 40% smaller and up to twice as fast, while the options and methods stay the same. See [what changes in version 6](https://vkurko.github.io/calendar/version-6/) and try the demo there.
+
 Full-sized drag & drop JavaScript event calendar with resource & timeline views:
 
 * Lightweight (39kb [br](https://en.wikipedia.org/wiki/Brotli) compressed)

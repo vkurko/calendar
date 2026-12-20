@@ -19,6 +19,7 @@ export default defineConfig({
         ],
         sidebar: [
             { label: 'Getting started', slug: 'usage' },
+            { label: 'Version 6 (beta)', slug: 'version-6' },
             {
                 label: 'Examples',
                 items: ['examples', ...exampleGroups],

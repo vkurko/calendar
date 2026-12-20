@@ -1,5 +1,7 @@
 # EventCalendar changelog
 
+Version 6 is in beta. Its changes are listed in the [changelog of the v6 branch](https://github.com/vkurko/calendar/blob/v6/CHANGELOG.md), and the reasons behind it on the [Version 6](https://vkurko.github.io/calendar/version-6/) page.
+
 ## 5.24.2
 December 18, 2026
 * Fixed week numbers not being shown when the first day of the week is hidden ([701](https://github.com/vkurko/calendar/pull/701))
