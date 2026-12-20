@@ -1,5 +1,16 @@
 # EventCalendar changelog
 
+## 6.0.0-beta.1
+December 20, 2026
+
+This is a beta of the next major version. Version 5 remains the stable version and continues to be supported.
+* Rewrote the calendar without Svelte, on top of [lowrender](https://vkurko.github.io/lowrender/): the standalone bundle is 40% smaller (26kb br compressed)
+* Moved the Svelte component to the new `@event-calendar/svelte` package and renamed it from `Calendar` to `EventCalendar`
+* Added the ability to pass options to the Svelte component as separate props
+* Changed the Svelte component to require importing `@event-calendar/svelte/index.css`, to be rendered inside a wrapping element and to render nothing on the server
+* Changed the content options passed to the Svelte component as props to accept snippets only, other values are passed in the `options` prop
+* Changed `destroyCalendar()` to return nothing instead of a promise
+
 ## 5.24.2
 December 18, 2026
 * Fixed week numbers not being shown when the first day of the week is hidden ([701](https://github.com/vkurko/calendar/pull/701))

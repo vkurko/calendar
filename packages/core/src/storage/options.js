@@ -1,9 +1,8 @@
-import {untrack} from 'svelte';
+import {store, untrack} from 'lowrender';
 import {
     assign, createDate, createDateRange, createDuration, createEvents, createEventSources, createResources,
     createSource, hasOwn, isArray, isFunction, isPlainObject, keys, setMidnight, todayIn, undefinedOr
 } from '#lib';
-import {objectProxy} from './proxy.svelte.js';
 
 function createOptions(plugins) {
     let options = {
@@ -159,7 +158,7 @@ export function optionsState(plugins, userOptions) {
     let userViews = extractOption(userOptions, 'views') ?? {};
 
     // Create options state
-    let options = objectProxy({});
+    let options = store({});
     assign(options, defOptions);
     // Set initial view based on input
     if (userOptions.view) {

@@ -37,7 +37,8 @@ const ec = createCalendar(document.getElementById('ec'), [TimeGrid], {
 
 ```svelte
 <script>
-    import {Calendar, TimeGrid} from '@event-calendar/core';
+    import {EventCalendar, TimeGrid} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
     let events = [/* your events */];
     let options = $state({
@@ -48,7 +49,7 @@ const ec = createCalendar(document.getElementById('ec'), [TimeGrid], {
     });
 </script>
 
-<Calendar plugins={[TimeGrid]} {options} />
+<EventCalendar plugins={[TimeGrid]} {options} />
 ```
 
 </TabItem>

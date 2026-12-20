@@ -1,10 +1,10 @@
-import {getAbortSignal, tick, untrack} from 'svelte';
+import {store, tick, untrack} from 'lowrender';
+import {getAbortSignal} from './state.js';
 import {
     addDay, DAY_IN_SECONDS,
     assign, cloneDate, convertOffset, createEvents, createResources, datesEqual, empty, getOffset, isArray, nowIn,
     isFunction, resolveOffset, setMidnight, setOffset, todayIn, toISOString, toLocalDate, toViewWithLocalDates
 } from '#lib';
-import {arrayProxy} from './proxy.svelte.js';
 
 export function switchView(mainState) {
     return () => {
@@ -47,7 +47,7 @@ export function loadEvents(mainState, loadingInvoker) {
                     if (result !== applied || offset !== appliedOffset) {
                         applied = result;
                         appliedOffset = offset;
-                        mainState.events = arrayProxy(result);
+                        mainState.events = store(result);
                     }
                 },
                 timeZone,
@@ -78,7 +78,7 @@ export function loadResources(mainState, loadingInvoker) {
                 result => {
                     if (result !== applied) {
                         applied = result;
-                        mainState.resources = arrayProxy(result);
+                        mainState.resources = store(result);
                     }
                 },
                 timeZone,

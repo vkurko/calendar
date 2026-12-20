@@ -31,12 +31,12 @@ let options = {
 <TabItem label="Svelte">
 
 ```svelte
-<Calendar {plugins} {options}>
+<EventCalendar {plugins} {options}>
     {#snippet eventContent({event, timeText})}
         <div class="ec-event-time">{timeText}</div>
         <div class="ec-event-title">★ {event.title}</div>
     {/snippet}
-</Calendar>
+</EventCalendar>
 ```
 
 </TabItem>

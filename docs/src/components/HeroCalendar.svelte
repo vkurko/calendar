@@ -1,5 +1,5 @@
 <script>
-    import {Calendar, DayGrid, TimeGrid, List, ResourceTimeGrid, ResourceTimeline, Interaction} from '@event-calendar/core';
+    import {EventCalendar, DayGrid, TimeGrid, List, ResourceTimeGrid, ResourceTimeline, Interaction} from '@event-calendar/svelte';
 
     const DAY = 86400000;
     const today = new Date();
@@ -80,7 +80,7 @@
 </script>
 
 <div class="hero-calendar not-content" class:ec-dark={dark}>
-    <Calendar plugins={[DayGrid, TimeGrid, List, ResourceTimeGrid, ResourceTimeline, Interaction]} {options} />
+    <EventCalendar plugins={[DayGrid, TimeGrid, List, ResourceTimeGrid, ResourceTimeline, Interaction]} {options} />
 </div>
 
 <style>

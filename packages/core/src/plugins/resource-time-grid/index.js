@@ -1,6 +1,6 @@
 import {createTimeGridOptions, createSlotOptions, createSlotParsers, createTimeGridViews} from '../time-grid/options.js';
 import {createResourceOptions} from './options.js';
-import View from './View.svelte';
+import View from './View.js';
 
 export default {
     createOptions(options) {

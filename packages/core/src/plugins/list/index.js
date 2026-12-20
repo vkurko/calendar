@@ -1,5 +1,5 @@
 import {btnTextDay, btnTextWeek, btnTextMonth, btnTextYear, themeView, assign} from '#lib';
-import View from './View.svelte';
+import View from './View.js';
 
 export default {
     createOptions(options) {

@@ -21,10 +21,10 @@ npm install --save-dev @event-calendar/core
 </TabItem>
 <TabItem label="Svelte">
 
-Install the EventCalendar `core` package:
+Install the EventCalendar `svelte` package:
 
 ```bash
-npm install --save-dev @event-calendar/core
+npm install --save-dev @event-calendar/svelte
 ```
 
 </TabItem>
@@ -120,22 +120,27 @@ destroyCalendar(ec);
 </TabItem>
 <TabItem label="Svelte">
 
-Use the `Calendar` component in your Svelte 5 component:
+Use the `EventCalendar` component in your Svelte 5 component:
 
 ```svelte
 <script>
-    import {Calendar, TimeGrid} from '@event-calendar/core';
+    import {EventCalendar, TimeGrid} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
-    let options = $state({
-        view: 'timeGridWeek',
-        events: [
-            // your list of events
-        ]
-    });
+    let events = $state([
+        // your list of events
+    ]);
 </script>
 
-<Calendar plugins={[TimeGrid]} {options} />
+<EventCalendar
+    plugins={[TimeGrid]}
+    view="timeGridWeek"
+    {events}
+    eventClick={({event}) => console.log(event.id)}
+/>
 ```
+
+All options are passed as props, and the calendar is updated when they change. They can also be given as one object in the `options` prop, the options passed as separate props take precedence. The `class`, `style` and `id` props are set on the element that wraps the calendar.
 
 The calendar is destroyed gracefully when the component containing it is destroyed.
 
@@ -265,23 +270,17 @@ ec.setOption('slotDuration', '01:00');
 </TabItem>
 <TabItem label="Svelte">
 
-Simply update the original `options` object:
+Simply change the props of the component:
 
 ```svelte
 <script>
-    import {Calendar, TimeGrid} from '@event-calendar/core';
+    import {EventCalendar, TimeGrid} from '@event-calendar/svelte';
 
-    let options = $state({
-        view: 'timeGridWeek'
-    });
-
-    function updateOptions() {
-        options.slotDuration = '01:00';
-    }
+    let slotDuration = $state('00:30');
 </script>
 
-<button onclick={updateOptions}>Change slot duration</button>
-<Calendar plugins={[TimeGrid]} {options} />
+<button onclick={() => slotDuration = '01:00'}>Change slot duration</button>
+<EventCalendar plugins={[TimeGrid]} view="timeGridWeek" {slotDuration} />
 ```
 
 </TabItem>
@@ -369,17 +368,17 @@ let options = {
 Pass a snippet under the name of the option:
 
 ```svelte
-<Calendar plugins={[DayGrid]} {options}>
+<EventCalendar plugins={[DayGrid]} {options}>
     {#snippet eventContent({event, timeText})}
         <b>{timeText}</b> {event.title}
     {/snippet}
     {#snippet customButtonMyFilter()}
         <input bind:value={query}>
     {/snippet}
-</Calendar>
+</EventCalendar>
 ```
 
-A toolbar item is rendered by the snippet named `customButton` followed by the name of the item with the first letter capitalized. If both a snippet and an option with the same name are given, the snippet takes precedence.
+A toolbar item is rendered by the snippet named `customButton` followed by the name of the item with the first letter capitalized. To define the content of these options without a snippet, pass them in the `options` prop.
 
 </TabItem>
 <TabItem label="React">
@@ -471,7 +470,7 @@ ec.next();
     let ec = $state();
 </script>
 
-<Calendar bind:this={ec} {plugins} {options} />
+<EventCalendar bind:this={ec} {plugins} {options} />
 <button onclick={() => ec.next()}>Next</button>
 ```
 

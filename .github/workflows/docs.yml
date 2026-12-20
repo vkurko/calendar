@@ -6,6 +6,7 @@ on:
     paths:
       - docs/**
       - packages/core/**
+      - packages/svelte/**
       - README.md
       - CHANGELOG.md
       - package.json

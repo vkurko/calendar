@@ -31,11 +31,11 @@ let options = {
 <TabItem label="Svelte">
 
 ```svelte
-<Calendar {plugins} {options}>
+<EventCalendar {plugins} {options}>
     {#snippet dayCellContent({date})}
         <b>{date.getDate()}</b> <small>{date.toLocaleDateString('en', {weekday: 'short'})}</small>
     {/snippet}
-</Calendar>
+</EventCalendar>
 ```
 
 </TabItem>

@@ -17,7 +17,9 @@ for (let name of packages) {
     if (published(pkg, version)) {
         console.log(pkg + '@' + version + ' is already published, skipped');
     } else {
-        execSync('npm publish --access public --otp=' + otp, {cwd: dir, stdio: 'inherit'});
+        // A pre-release such as 6.0.0-beta.1 is published under its own tag, so that it does not become the latest version
+        let tag = version.includes('-') ? ' --tag ' + version.split('-')[1].split('.')[0] : '';
+        execSync('npm publish --access public' + tag + ' --otp=' + otp, {cwd: dir, stdio: 'inherit'});
     }
 }
 

@@ -44,7 +44,8 @@ const ec = createCalendar(document.getElementById('ec'), [DayGrid, TimeGrid, Lis
 
 ```svelte
 <script>
-    import {Calendar, DayGrid, TimeGrid, List} from '@event-calendar/core';
+    import {EventCalendar, DayGrid, TimeGrid, List} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
     let today = new Date();
     let events = [/* your events */];
@@ -62,7 +63,7 @@ const ec = createCalendar(document.getElementById('ec'), [DayGrid, TimeGrid, Lis
     });
 </script>
 
-<Calendar plugins={[DayGrid, TimeGrid, List]} {options} />
+<EventCalendar plugins={[DayGrid, TimeGrid, List]} {options} />
 ```
 
 </TabItem>

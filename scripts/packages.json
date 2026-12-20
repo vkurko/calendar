@@ -3,5 +3,6 @@
     "build",
     "core",
     "react",
+    "svelte",
     "vue"
 ]

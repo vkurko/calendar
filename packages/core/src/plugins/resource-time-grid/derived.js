@@ -1,4 +1,4 @@
-import {untrack} from 'svelte';
+import {untrack} from 'lowrender';
 import {
     assign, bgEvent, createDay, createResources, eventIntersects, toTime, uid
 } from '#lib';

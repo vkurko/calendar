@@ -2,9 +2,16 @@
 
 See [demo](https://vkurko.github.io/calendar/) and [changelog](CHANGELOG.md).
 
+> [!NOTE]
+> **This is version 6, which is in beta.** The calendar no longer uses Svelte inside: it is built on [lowrender](https://vkurko.github.io/lowrender/), which makes it smaller and independent of the Svelte version. The options and methods are the same. Why it was done, what it gives and what changes for the users of each framework is explained on the [Version 6](https://vkurko.github.io/calendar/version-6/) page.
+>
+> Version 5 is the stable version, it stays the default on npm and continues to be supported. Its code and documentation are in the [master branch](https://github.com/vkurko/calendar/tree/master).
+>
+> To try the beta, install the packages with the `beta` tag, for example `npm install @event-calendar/core@beta`.
+
 Full-sized drag & drop JavaScript event calendar with resource & timeline views:
 
-* Lightweight (39kb [br](https://en.wikipedia.org/wiki/Brotli) compressed)
+* Lightweight (26kb [br](https://en.wikipedia.org/wiki/Brotli) compressed)
 * Minimal DOM structure (thanks to [CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout))
 * Zero-dependency (standalone bundle)
 * Used on over 70,000 websites with [Bookly](https://wordpress.org/plugins/bookly-responsive-appointment-booking-tool/)
@@ -33,8 +40,9 @@ Inspired by [FullCalendar](https://fullcalendar.io/), it implements similar opti
 ## Table of contents
 - [Usage](#usage)
   - [JavaScript module](#javascript-module)
-  - [Svelte 5 component](#svelte-5-component)
-    - [Content snippets](#content-snippets)
+  - [Svelte component](#svelte-component)
+    - [Rendering content with snippets](#rendering-content-with-snippets)
+    - [Calling methods in Svelte](#calling-methods-in-svelte)
   - [React component](#react-component)
     - [Rendering content with React](#rendering-content-with-react)
     - [Calling methods in React](#calling-methods-in-react)
@@ -241,12 +249,12 @@ let ec = createCalendar(
 destroyCalendar(ec);
 ```
 
-### Svelte 5 component
-The first step is to install the EventCalendar `core` package:
+### Svelte component
+The first step is to install the EventCalendar `svelte` package:
 ```bash
-npm install --save-dev @event-calendar/core
+npm install --save-dev @event-calendar/svelte
 ```
-This package provides the `Calendar` component, as well as plugins for various views. You must use at least one plugin that provides a view. The following plugins are currently available:
+This package provides the `EventCalendar` component, as well as plugins for various views. You must use at least one plugin that provides a view. The following plugins are currently available:
 
 * `DayGrid`
 * `List`
@@ -259,22 +267,27 @@ This package provides the `Calendar` component, as well as plugins for various v
 Then in your Svelte 5 component, use the calendar like this:
 ```html
 <script>
-    import {Calendar, TimeGrid} from '@event-calendar/core';
+    import {EventCalendar, TimeGrid} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
-    let options = $state({
-        view: 'timeGridWeek',
-        events: [
-            // your list of events
-        ]
-    });
+    let events = $state([
+        // your list of events
+    ]);
 </script>
 
-<Calendar plugins={[TimeGrid]} {options} />
+<EventCalendar
+    plugins={[TimeGrid]}
+    view="timeGridWeek"
+    {events}
+    eventClick={({event}) => console.log(event.id)}
+/>
 ```
+All [options](#options) are passed as props, and the calendar is updated when they change. They can also be given as one object in the `options` prop, the options passed as separate props take precedence. The `class`, `style` and `id` props are set on the element that wraps the calendar.
+
 The calendar is destroyed gracefully when the component containing it is destroyed.
 
-#### Content snippets
-The options that define content can also be given as Svelte snippets:
+#### Rendering content with snippets
+The following options are given as Svelte snippets:
 
 * [allDayContent](#alldaycontent)
 * [dayCellContent](#daycellcontent)
@@ -283,33 +296,34 @@ The options that define content can also be given as Svelte snippets:
 * [noEventsContent](#noeventscontent)
 * [resourceLabelContent](#resourcelabelcontent)
 * [weekNumberContent](#weeknumbercontent)
+* the `content` property of [customButtons](#custombuttons): the snippet is named `customButton` followed by the name of the button with the first letter capitalized
 
-A snippet is passed to the `Calendar` component under the name of the option it defines:
 ```html
-<Calendar plugins={[DayGrid]} {options}>
+<EventCalendar plugins={[TimeGrid]} headerToolbar={{start: 'title', center: '', end: 'filter today prev,next'}}>
     {#snippet eventContent({event, timeText})}
-        <b>{timeText}</b> {event.title}
+        <EventBody {event} time={timeText}/>
     {/snippet}
-</Calendar>
-```
-It can also be passed as a property, which is convenient when the snippet is declared elsewhere:
-```html
-<Calendar plugins={[DayGrid]} {options} eventContent={myEventContent}/>
-```
-A snippet receives the same argument as the function form of the option and is rendered in the same place.
-
-The `content` property of [customButtons](#custombuttons) is also supported, but since custom buttons have arbitrary names, such a snippet is named `customButton` followed by the name of the button with the first letter capitalized. The button itself does not have to be listed in the `customButtons` option:
-```html
-<Calendar plugins={[ResourceTimeline]} options={{headerToolbar: {end: 'myFilter'}}}>
-    {#snippet customButtonMyFilter()}
+    {#snippet customButtonFilter()}
         <input bind:value={query}>
     {/snippet}
-</Calendar>
+</EventCalendar>
 ```
+A snippet can also be passed as a prop, which is convenient when it is declared elsewhere: `eventContent={myEventContent}`. The argument of the snippet is described in the documentation of each option, as the argument of its function.
 
-Unlike a function, a snippet is rendered by Svelte itself. It can contain components, event handlers and transitions, and it is updated reactively when the state it uses changes.
+To define the content of these options without a snippet, as a string, an object or a function, pass them in the `options` prop.
 
-If both a snippet and an option with the same name are given, the snippet takes precedence.
+#### Calling methods in Svelte
+The [methods](#methods) of the calendar are available through `bind:this`:
+```html
+<script>
+    import {EventCalendar, TimeGrid} from '@event-calendar/svelte';
+
+    let calendar = $state();
+</script>
+
+<EventCalendar bind:this={calendar} plugins={[TimeGrid]}/>
+<button onclick={() => calendar.next()}>Next</button>
+```
 
 ### React component
 The first step is to install the EventCalendar `react` package:
@@ -544,8 +558,8 @@ This bundle contains a version of the calendar that includes all plugins and is 
 
 The first step is to include the following lines of code in the `<head>` section of your page:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.2/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.2/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.1/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.1/dist/event-calendar.min.js"></script>
 ```
 
 <details>
@@ -578,23 +592,7 @@ You can modify the calendar options after initialization using the [setOption](#
 ```js
 ec.setOption('slotDuration', '01:00');
 ```
-In Svelte, you can simply update the original `options` object.
-```html
-<script>
-    import {Calendar, TimeGrid} from '@event-calendar/core';
-
-    let options = $state({
-        view: 'timeGridWeek'
-    });
-
-    function updateOptions() {
-        options.slotDuration = '01:00';
-    }
-</script>
-
-<button onclick={updateOptions}>Change slot duration</button>
-<Calendar plugins={[TimeGrid]} {options} />
-```
+In Svelte, React, Vue and Angular you simply change the props of the component.
 
 ## Options
 
@@ -625,7 +623,7 @@ The default text
 </tr>
 </table>
 
-In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#content-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
+In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#rendering-content-with-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
 
 ### allDaySlot
 - Type `boolean`
@@ -792,7 +790,7 @@ let options = {
     }
 };
 ```
-In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#content-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
+In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#rendering-content-with-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
 
 The option can also be a function that receives the default items and returns the new ones:
 
@@ -1046,7 +1044,7 @@ If the current view is a resource view, the [Resource](#resource-object) object 
 </tr>
 </table>
 
-In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#content-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
+In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#rendering-content-with-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
 
 ### dayCellFormat
 - Type `object` or `function`
@@ -1462,7 +1460,7 @@ If the function returns `undefined`, the event gets the default content, so the 
 
 The event itself does not clip its content: the default time and title are clipped by their own `ec-event-time` and `ec-event-title` classes. Use the same classes for your content, as in the example, so that it does not stick out of an event that is too small for it.
 
-In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#content-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
+In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#rendering-content-with-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
 
 ### eventDidMount
 - Type `function`
@@ -2719,7 +2717,7 @@ The default text like `+2 more`
 </tr>
 </table>
 
-In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#content-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
+In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#rendering-content-with-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
 
 ### noEventsClick
 - Type `function`
@@ -2768,7 +2766,7 @@ let options = {
     noEventsContent: {html: '<i>Nothing is planned</i>'}
 };
 ```
-In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#content-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
+In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#rendering-content-with-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
 
 ### nowIndicator
 - Type `boolean`
@@ -3050,7 +3048,7 @@ The associated [Resource](#resource-object) object
 </tr>
 </table>
 
-In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#content-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
+In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#rendering-content-with-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
 
 ### resourceLabelDidMount
 - Type `function`
@@ -3765,7 +3763,7 @@ The function receives an object with the following properties:
 </tr>
 </table>
 
-In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#content-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
+In Svelte, React, Vue and Angular this content can be rendered by the framework itself: with a [snippet](#rendering-content-with-snippets), [JSX](#rendering-content-with-react), a [slot](#rendering-content-with-slots) or a [template](#rendering-content-with-templates).
 
 ### weekNumbers
 - Type `boolean`
@@ -3783,28 +3781,7 @@ The numbering depends on [firstDay](#firstday): with `0` the [Western](https://e
 ## Methods
 Methods allow you to manipulate EventCalendar after initialization. They are accessible from the calendar instance.
 
-In Svelte, methods are available from a component instance:
-```html
-<script>
-  import {Calendar, TimeGrid} from '@event-calendar/core';
-
-  let ec = $state();
-  let options = $state({
-    view: 'timeGridWeek',
-    eventSources: [{events: function() {
-        console.log('fetching...');
-        return [];
-      }}]
-  });
-
-  function invokeMethod() {
-    ec.refetchEvents();
-  }
-</script>
-
-<button onclick={invokeMethod}>Refetch events</button>
-<Calendar bind:this={ec} plugins={[TimeGrid]} {options} />
-```
+In Svelte, React, Vue and Angular the methods are available from the component: see [Svelte](#calling-methods-in-svelte), [React](#calling-methods-in-react), [Vue](#calling-methods-in-vue) and [Angular](#calling-methods-in-angular).
 
 ### getOption( name )
 - Parameters

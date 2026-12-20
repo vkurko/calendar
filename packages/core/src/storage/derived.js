@@ -1,4 +1,4 @@
-import {tick, untrack} from 'svelte';
+import {tick, untrack} from 'lowrender';
 import {
     addDay, addDuration, cloneDate, createView, datesEqual, isFunction, prevClosestDay, setMidnight, subtractDay,
     toEventWithLocalDates, toViewWithLocalDates, parseTimeZoneOffset, isTimeZoneName

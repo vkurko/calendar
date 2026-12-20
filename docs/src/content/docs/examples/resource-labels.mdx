@@ -53,7 +53,8 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeline], {
 
 ```svelte
 <script>
-    import {Calendar, ResourceTimeline} from '@event-calendar/core';
+    import {EventCalendar, ResourceTimeline} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
     let people = [/* your resources */];
     let events = [/* your events */];
@@ -69,7 +70,7 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeline], {
     });
 </script>
 
-<Calendar plugins={[ResourceTimeline]} {options}>
+<EventCalendar plugins={[ResourceTimeline]} {options}>
     {#snippet resourceLabelContent({resource})}
         <span class="person">
             <img src={resource.extendedProps.photo} alt="">
@@ -79,7 +80,7 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeline], {
             </span>
         </span>
     {/snippet}
-</Calendar>
+</EventCalendar>
 ```
 
 </TabItem>

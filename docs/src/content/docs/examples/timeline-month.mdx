@@ -37,7 +37,8 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeline], {
 
 ```svelte
 <script>
-    import {Calendar, ResourceTimeline} from '@event-calendar/core';
+    import {EventCalendar, ResourceTimeline} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
     let resources = [/* your resources */];
     let events = [/* your events */];
@@ -48,7 +49,7 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeline], {
     });
 </script>
 
-<Calendar plugins={[ResourceTimeline]} {options} />
+<EventCalendar plugins={[ResourceTimeline]} {options} />
 ```
 
 </TabItem>

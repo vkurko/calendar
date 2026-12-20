@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>EventCalendar Svelte tests</title>
+    <style>
+        body {
+            margin: 0;
+            font: 14px sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+    import {mount, unmount} from 'svelte';
+    import App from './svelte/App.svelte';
+
+    let app = mount(App, {target: document.getElementById('app')});
+    window.destroy = () => unmount(app);
+    window.ready = true;
+</script>
+</body>
+</html>

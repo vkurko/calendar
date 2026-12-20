@@ -1,6 +1,6 @@
 import {assign, btnTextDay, btnTextMonth, btnTextWeek, nextClosestDay, prevClosestDay, themeView} from '#lib';
 import {createWeekNumberOptions} from './options.js';
-import View from './View.svelte';
+import View from './View.js';
 
 export default {
     createOptions(options) {

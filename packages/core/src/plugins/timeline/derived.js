@@ -1,4 +1,4 @@
-import {untrack} from 'svelte';
+import {untrack} from 'lowrender';
 import {
     bgEvent, createSlots, createSlotTimeLimits, empty, getWeekNumber, length, toSeconds, toTime
 } from '#lib';

@@ -1,5 +1,6 @@
 import {assign} from '#lib';
-import Auxiliary from './Auxiliary.svelte';
+import {Auxiliary} from './Auxiliary.js';
+import {Resizer} from './Resizer.js';
 
 export default {
     createOptions(options) {
@@ -50,5 +51,6 @@ export default {
 
     initState(mainState) {
         mainState.auxComponents.push(Auxiliary);
+        mainState.interaction.resizer = Resizer;
     }
 }

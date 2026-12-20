@@ -19,6 +19,7 @@ export default defineConfig({
         ],
         sidebar: [
             { label: 'Getting started', slug: 'usage' },
+            { label: 'Version 6 (beta)', slug: 'version-6' },
             {
                 label: 'Examples',
                 items: ['examples', ...exampleGroups],
@@ -44,4 +45,13 @@ export default defineConfig({
             { label: 'Changelog', slug: 'changelog' },
         ],
     }), svelte()],
+    vite: {
+        resolve: {
+            // The site renders the calendar from the source code of the packages
+            alias: [
+                {find: /^@event-calendar\/core$/, replacement: new URL('../packages/core/src/index.js', import.meta.url).pathname},
+                {find: /^@event-calendar\/svelte$/, replacement: new URL('../packages/svelte/src/index.js', import.meta.url).pathname}
+            ]
+        }
+    },
 });

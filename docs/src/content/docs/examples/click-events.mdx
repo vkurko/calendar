@@ -43,7 +43,8 @@ const ec = createCalendar(document.getElementById('ec'), [DayGrid, Interaction],
 
 ```svelte
 <script>
-    import {Calendar, DayGrid, Interaction} from '@event-calendar/core';
+    import {EventCalendar, DayGrid, Interaction} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
     let events = [/* your events */];
     let ec = $state();
@@ -61,7 +62,7 @@ const ec = createCalendar(document.getElementById('ec'), [DayGrid, Interaction],
     });
 </script>
 
-<Calendar bind:this={ec} plugins={[DayGrid, Interaction]} {options} />
+<EventCalendar bind:this={ec} plugins={[DayGrid, Interaction]} {options} />
 ```
 
 </TabItem>

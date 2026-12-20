@@ -68,7 +68,8 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeGrid], {
 
 ```svelte
 <script>
-    import {Calendar, ResourceTimeGrid} from '@event-calendar/core';
+    import {EventCalendar, ResourceTimeGrid} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
     let people = [/* your resources */];
     let meetings = [/* your events */];
@@ -89,7 +90,7 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeGrid], {
     });
 </script>
 
-<Calendar plugins={[ResourceTimeGrid]} {options}>
+<EventCalendar plugins={[ResourceTimeGrid]} {options}>
     {#snippet eventContent({event, timeText})}
         <div class={['card', event.extendedProps.type]}>
             <div class="card-title">{event.title}</div>
@@ -109,7 +110,7 @@ const ec = createCalendar(document.getElementById('ec'), [ResourceTimeGrid], {
             <small>{resource.extendedProps.role}</small>
         </div>
     {/snippet}
-</Calendar>
+</EventCalendar>
 ```
 
 </TabItem>

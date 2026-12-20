@@ -41,7 +41,8 @@ const ec = createCalendar(document.getElementById('ec'), [DayGrid], {
 
 ```svelte
 <script>
-    import {Calendar, DayGrid} from '@event-calendar/core';
+    import {EventCalendar, DayGrid} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
     let events = [/* your events */];
     let options = $state({
@@ -50,12 +51,12 @@ const ec = createCalendar(document.getElementById('ec'), [DayGrid], {
     });
 </script>
 
-<Calendar plugins={[DayGrid]} {options}>
+<EventCalendar plugins={[DayGrid]} {options}>
     {#snippet dayCellContent({date, isToday})}
         <span class="weekday">{date.toLocaleDateString('en', {weekday: 'short'})}</span>
         <span class={['number', isToday && 'today']}>{date.getDate()}</span>
     {/snippet}
-</Calendar>
+</EventCalendar>
 ```
 
 </TabItem>

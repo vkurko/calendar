@@ -1,0 +1,72 @@
+---
+// The calendar of version 6 as it is published: the standalone bundle of the beta from the CDN.
+// The rest of the site renders the calendar from the source code of its own branch
+const cdn = 'https://cdn.jsdelivr.net/npm/@event-calendar/build@beta/dist/event-calendar.min';
+---
+<link rel="stylesheet" href={`${cdn}.css`}>
+<div id="version-6-demo" class="not-content"></div>
+<script is:inline src={`${cdn}.js`}></script>
+<script is:inline>
+    (function () {
+        var el = document.getElementById('version-6-demo');
+        if (!window.EventCalendar) {
+            el.textContent = 'The demo could not be loaded from the CDN.';
+            return;
+        }
+        var DAY = 86400000;
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var weekStart = new Date(today.getTime() - today.getDay() * DAY);
+        function at(dayOffset, hour, minutes) {
+            var date = new Date(weekStart.getTime() + dayOffset * DAY);
+            date.setHours(hour, minutes || 0);
+            return date;
+        }
+        // A phone has no room for a week and for all the buttons
+        var narrow = window.innerWidth < 700;
+        EventCalendar.create(el, {
+            view: narrow ? 'timeGridDay' : 'timeGridWeek',
+            height: '600px',
+            headerToolbar: narrow
+                ? {start: 'title', center: '', end: 'prev,next timeGridDay,listWeek'}
+                : {start: 'prev,next today', center: 'title', end: 'dayGridMonth,timeGridWeek,listWeek resourceTimelineWeek'},
+            buttonText: function (text) {
+                return Object.assign({}, text, {listWeek: 'List', resourceTimelineWeek: 'Timeline'});
+            },
+            resources: [{id: 1, title: 'Room A'}, {id: 2, title: 'Room B'}, {id: 3, title: 'Room C'}],
+            nowIndicator: true,
+            editable: true,
+            selectable: true,
+            dayMaxEvents: true,
+            slotMinTime: '06:00',
+            slotMaxTime: '22:00',
+            scrollTime: '08:00',
+            events: [
+                {id: 1, start: at(1, 9), end: at(1, 11), title: 'Team stand-up', color: '#0ea5e9', resourceId: 1},
+                {id: 2, start: at(1, 13), end: at(1, 15, 30), title: 'Design review', color: '#8b5cf6', resourceId: 2},
+                {id: 3, start: at(2, 10), end: at(2, 12), title: 'Sprint planning', color: '#f59e0b', resourceId: 1},
+                {id: 4, start: at(3, 9, 30), end: at(3, 10, 30), title: 'Dentist', color: '#ef4444', resourceId: 3},
+                {id: 5, start: at(3, 14), end: at(3, 17), title: 'Deep work', color: '#10b981', resourceId: 2},
+                {id: 6, start: at(4, 11), end: at(4, 12), title: '1:1 with Ann', color: '#0ea5e9', resourceId: 1},
+                {id: 7, start: at(4, 16), end: at(4, 18), title: 'Code review', color: '#8b5cf6', resourceId: 3},
+                {id: 8, start: at(5, 12), end: at(5, 13), title: 'Lunch with Bob', color: '#f59e0b', resourceId: 2},
+                {id: 9, start: at(5, 15), end: at(5, 16, 30), title: 'Retrospective', color: '#10b981', resourceId: 1},
+                {id: 10, start: at(2, 0), end: at(5, 0), title: 'Conference week', color: '#6366f1', allDay: true, resourceId: 2},
+                {id: 11, start: at(6, 10), end: at(6, 13), title: 'Brunch & board games', color: '#ec4899', resourceId: 3}
+            ]
+        });
+        // Follow the theme of the site
+        var root = document.documentElement;
+        function update() {
+            el.classList.toggle('ec-dark', root.dataset.theme === 'dark');
+        }
+        update();
+        new MutationObserver(update).observe(root, {attributes: true, attributeFilter: ['data-theme']});
+    })();
+</script>
+
+<style>
+    #version-6-demo {
+        margin-top: 1rem;
+    }
+</style>

@@ -3,7 +3,7 @@ import {isHidden} from './lib.js';
 import {createTimelineOptions, createTimelineViews} from '../timeline/options.js';
 import {createSlotParsers} from '../time-grid/options.js';
 import {createResourceOptions} from '../resource-time-grid/options.js';
-import View from './View.svelte';
+import View from './View.js';
 
 export default {
 	createOptions(options) {

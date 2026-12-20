@@ -1,4 +1,4 @@
-import {untrack} from 'svelte';
+import {untrack} from 'lowrender';
 import {
     bgEvent, ceil, createAllDayChunks, createDay, createSlots, createSlotTimeLimits, prepareAllDayChunks, todayIn,
     toSeconds

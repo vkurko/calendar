@@ -1,4 +1,4 @@
-import {untrack} from 'svelte';
+import {untrack} from 'lowrender';
 import {isFunction} from './utils.js';
 import {cloneDate, copyTime, toLocalDate} from './date.js';
 

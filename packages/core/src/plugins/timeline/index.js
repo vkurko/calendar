@@ -1,6 +1,6 @@
 import {createTimelineOptions, createTimelineViews} from './options.js';
 import {createSlotParsers} from '../time-grid/options.js';
-import View from './View.svelte';
+import View from './View.js';
 
 export default {
     createOptions(options) {

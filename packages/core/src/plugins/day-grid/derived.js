@@ -1,4 +1,4 @@
-import {untrack} from 'svelte';
+import {untrack} from 'lowrender';
 import {bgEvent, createAllDayChunks, createDay, prepareAllDayChunks} from '#lib';
 
 export function colsCount(mainState) {

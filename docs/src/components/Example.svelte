@@ -1,5 +1,5 @@
 <script>
-    import {Calendar, DayGrid, TimeGrid, Timeline, List, ResourceTimeGrid, ResourceTimeline, Interaction} from '@event-calendar/core';
+    import {EventCalendar, DayGrid, TimeGrid, Timeline, List, ResourceTimeGrid, ResourceTimeline, Interaction} from '@event-calendar/svelte';
     import {examples} from '../examples/index.mjs';
     import {optionDemos} from '../examples/option-demos.mjs';
     import {methodDemos} from '../examples/method-demos.mjs';
@@ -169,7 +169,7 @@
     {/if}
     <div class="example-calendar">
         {#key version}
-            <Calendar bind:this={ec} plugins={example.plugins.map(name => PLUGINS[name])} {options} />
+            <EventCalendar bind:this={ec} plugins={example.plugins.map(name => PLUGINS[name])} {options} />
         {/key}
     </div>
     {#if logs && !mini}

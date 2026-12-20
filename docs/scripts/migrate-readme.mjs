@@ -142,7 +142,7 @@ function contentExamples(name) {
     const lets = args.map(a => ` let-${a}="${a}"`).join('');
     return tabs({
         'Vanilla JS': js,
-        'Svelte': code('svelte', `<Calendar {plugins} {options}>\n    {#snippet ${name}(${arg})}\n${rows(single, 8)}\n    {/snippet}\n</Calendar>`),
+        'Svelte': code('svelte', `<EventCalendar {plugins} {options}>\n    {#snippet ${name}(${arg})}\n${rows(single, 8)}\n    {/snippet}\n</EventCalendar>`),
         'React': code('jsx', body.includes('\n')
             ? `<EventCalendar\n    plugins={plugins}\n    ${name}={(${arg}) => <>\n${rows(jsx, 8)}\n    </>}\n/>`
             : `<EventCalendar\n    plugins={plugins}\n    ${name}={(${arg}) => <>${jsx}</>}\n/>`),
@@ -192,9 +192,11 @@ for (const sec of sections) {
 }
 
 // Subsections of the hand-written pages that are linked from the README
-anchors.set('content-snippets', {page: 'usage', frag: 'rendering-content'});
-for (const anchor of ['rendering-content-with-react', 'rendering-content-with-slots', 'rendering-content-with-templates']) {
+for (const anchor of ['rendering-content-with-snippets', 'rendering-content-with-react', 'rendering-content-with-slots', 'rendering-content-with-templates']) {
     anchors.set(anchor, {page: 'usage', frag: 'rendering-content'});
+}
+for (const name of ['svelte', 'react', 'vue', 'angular']) {
+    anchors.set('calling-methods-in-' + name, {page: 'usage', frag: 'calling-methods'});
 }
 
 // --- Link rewriting ---
@@ -326,14 +328,15 @@ ${lines(declare())}
 const ec = createCalendar(document.getElementById('ec'), [${plugins}], ${withContent(options('ec'), jsContent)});`;
 
     const svelte = `<script>
-    import {Calendar, ${plugins}} from '@event-calendar/core';
+    import {EventCalendar, ${plugins}} from '@event-calendar/svelte';
+    import '@event-calendar/svelte/index.css';
 
 ${lines(declare('let'), 4)}${usesEc ? '    let ec = $state();\n' : ''}    let options = $state(${indentBy(options('ec'), 4)});
 </script>
 
-<Calendar ${usesEc ? 'bind:this={ec} ' : ''}plugins={[${plugins}]} {options}${content.length ? '>\n'
+<EventCalendar ${usesEc ? 'bind:this={ec} ' : ''}plugins={[${plugins}]} {options}${content.length ? '>\n'
         + content.map(([name, spec]) => `    {#snippet ${name}(${arg(spec)})}\n${at(single(spec), 8)}\n    {/snippet}`).join('\n')
-        + '\n</Calendar>' : ' />'}`;
+        + '\n</EventCalendar>' : ' />'}`;
 
     const react = `import {${usesEc ? 'useRef' : ''}} from 'react';
 import {EventCalendar, ${plugins}} from '@event-calendar/react';

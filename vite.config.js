@@ -6,10 +6,8 @@ import pkg from './package.json' with {type: 'json'};
 // https://vite.dev/config/
 export default defineConfig(({command, mode, isSsrBuild, isPreview}) => {
     return {
-        // The adapters import the core by its package name, in development it is the source code
-        resolve: command === 'serve'
-            ? {alias: {'@event-calendar/core': import.meta.dirname + '/packages/core/src/index.es.js'}}
-            : undefined,
+        // The adapters and the standalone bundle import the core by its package name, which is its source code here
+        resolve: {alias: {'@event-calendar/core': import.meta.dirname + '/packages/core/src/index.js'}},
         plugins: [
             svelte(),
             banner('/*!\n * EventCalendar v' + pkg.version + '\n * https://github.com/vkurko/calendar\n */')
@@ -18,7 +16,7 @@ export default defineConfig(({command, mode, isSsrBuild, isPreview}) => {
             ? {
                 lib: {
                     name: 'EventCalendar',
-                    entry: ['packages/core/src/index.iife.js'],
+                    entry: ['packages/build/src/index.js'],
                     fileName: () => 'event-calendar.min.js',
                     formats: ['iife'],
                     cssFileName: 'event-calendar.min',
@@ -28,7 +26,7 @@ export default defineConfig(({command, mode, isSsrBuild, isPreview}) => {
             }
             : {
                 lib: {
-                    entry: ['packages/core/src/index.es.js'],
+                    entry: ['packages/core/src/index.js'],
                     fileName: 'index',
                     formats: ['es'],
                     cssFileName: 'index',
@@ -36,7 +34,7 @@ export default defineConfig(({command, mode, isSsrBuild, isPreview}) => {
                 minify: false,
                 outDir: 'packages/core/dist',
                 rollupOptions: {
-                    external: [/^svelte(?:\/.+)?/]
+                    external: [/^lowrender(?:\/.+)?/]
                 }
             }
     }

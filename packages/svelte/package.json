@@ -1,0 +1,47 @@
+{
+  "name": "@event-calendar/svelte",
+  "version": "6.0.0-beta.1",
+  "title": "Event Calendar Svelte component",
+  "description": "Svelte component of the full-sized drag & drop event calendar with resource & timeline views",
+  "keywords": [
+    "calendar",
+    "event",
+    "resource",
+    "timeline",
+    "full-sized",
+    "svelte"
+  ],
+  "homepage": "https://vkurko.github.io/calendar/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vkurko/calendar.git",
+    "directory": "packages/svelte"
+  },
+  "license": "MIT",
+  "files": [
+    "src",
+    "types",
+    "index.css"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "svelte": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "svelte": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./index.css": "./index.css",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@event-calendar/core": "~6.0.0-beta.1"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  }
+}
