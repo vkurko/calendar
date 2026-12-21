@@ -5,14 +5,14 @@ description: "The content of the link that replaces the events that do not fit i
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-import Example from '../../../components/Example.svelte';
+import Example from '../../../components/Demo.astro';
 import {Content as Body} from './_morelinkcontent.md';
 
 <Body />
 
 ## Demo
 
-<Example client:visible option="moreLinkContent" height="440px" />
+<Example option="moreLinkContent" height="440px" />
 
 ## Example
 

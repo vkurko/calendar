@@ -5,11 +5,11 @@ description: "Hides the events that do not belong to any of the resources in the
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-import Example from '../../../components/Example.svelte';
+import Example from '../../../components/Demo.astro';
 import {Content as Body} from './_filtereventswithresources.md';
 
 <Body />
 
 ## Demo
 
-<Example client:visible option="filterEventsWithResources" height="440px" />
+<Example option="filterEventsWithResources" height="440px" />

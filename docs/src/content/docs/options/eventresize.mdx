@@ -5,14 +5,14 @@ description: "Called when the user has finished resizing an event and the new si
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-import Example from '../../../components/Example.svelte';
+import Example from '../../../components/Demo.astro';
 import {Content as Body} from './_eventresize.md';
 
 <Body />
 
 ## Demo
 
-<Example client:visible option="eventResize" height="440px" />
+<Example option="eventResize" height="440px" />
 
 ## Live examples
 

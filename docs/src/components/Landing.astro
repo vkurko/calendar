@@ -1,8 +1,11 @@
 ---
 import { Code, Tabs, TabItem } from '@astrojs/starlight/components';
 import HeroCalendar from './HeroCalendar.svelte';
-import Example from './Example.svelte';
+import Example from './Demo.astro';
 import { examples } from '../examples/index.mjs';
+
+// The text version of the site for language models cannot render a live calendar
+const text = /llms/.test(Astro.url.pathname);
 
 // Links work wherever the site is deployed and whether or not the address ends with a slash
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -94,7 +97,7 @@ import '@event-calendar/vue/index.css';
         <div class="landing-window">
             <div class="landing-window-bar"><i></i><i></i><i></i><span>Try it: drag, resize, select, switch views</span></div>
             <div class="landing-window-body">
-                <HeroCalendar client:only="svelte" />
+                {!text && <HeroCalendar client:only="svelte" />}
             </div>
         </div>
     </section>
@@ -115,7 +118,7 @@ import '@event-calendar/vue/index.css';
             calendar with cards for the events and people for the columns.
         </p>
         <div class="landing-showcase-demo">
-            <Example client:visible slug="custom-event-content" />
+            <Example slug="custom-event-content" />
         </div>
         <a href={base + 'examples/custom-event-content/'}>See the code for your framework →</a>
     </section>
@@ -132,7 +135,7 @@ import '@event-calendar/vue/index.css';
             <a href={base + 'examples/drag-resize-select/'}>See the code →</a>
         </div>
         <div class="landing-feature-demo">
-            <Example client:visible slug="drag-resize-select" height="420px" />
+            <Example slug="drag-resize-select" height="420px" />
         </div>
     </section>
 
@@ -147,7 +150,7 @@ import '@event-calendar/vue/index.css';
             <a href={base + 'examples/drag-between-resources/'}>See the code →</a>
         </div>
         <div class="landing-feature-demo">
-            <Example client:visible slug="drag-between-resources" height="330px" />
+            <Example slug="drag-between-resources" height="330px" />
         </div>
     </section>
 
@@ -176,7 +179,7 @@ import '@event-calendar/vue/index.css';
         <div class="example-grid">
             {featured.map(example => (
                 <a class="example-card" href={base + 'examples/' + example.slug + '/'}>
-                    <div class="example-card-preview"><Example client:visible slug={example.slug} mini height="204px" /></div>
+                    <div class="example-card-preview"><Example slug={example.slug} mini height="204px" /></div>
                     <div class="example-card-text"><strong>{example.title}</strong><span>{short(example.description)}</span></div>
                 </a>
             ))}

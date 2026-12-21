@@ -5,11 +5,11 @@ description: "How many pixels the pointer has to move before an event starts to 
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-import Example from '../../../components/Example.svelte';
+import Example from '../../../components/Demo.astro';
 import {Content as Body} from './_eventdragmindistance.md';
 
 <Body />
 
 ## Demo
 
-<Example client:visible option="eventDragMinDistance" height="440px" />
+<Example option="eventDragMinDistance" height="440px" />

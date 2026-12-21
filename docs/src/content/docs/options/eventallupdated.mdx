@@ -5,11 +5,11 @@ description: "Called when the calendar has finished rendering the events after t
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-import Example from '../../../components/Example.svelte';
+import Example from '../../../components/Demo.astro';
 import {Content as Body} from './_eventallupdated.md';
 
 <Body />
 
 ## Demo
 
-<Example client:visible option="eventAllUpdated" height="440px" />
+<Example option="eventAllUpdated" height="440px" />
