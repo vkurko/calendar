@@ -22,7 +22,7 @@ export function prepareResize(event, fromStart, allDay, zeroDuration, snapDurati
         minResize = cloneDate(event.end);
         if (allDay) {
             copyTime(minResize, event.start);
-            if (minResize >= event.end) {
+            if (minResize >= event.end && !zeroDuration) {
                 subtractDay(minResize);
             }
         } else {
