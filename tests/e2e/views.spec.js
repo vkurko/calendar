@@ -43,6 +43,41 @@ for (let [view, plugin] of [...VIEWS, ['resourceTimelineMonth', 'ResourceTimelin
     });
 }
 
+for (let [view, plugin] of [['timeGridDay', 'TimeGrid'], ['resourceTimeGridDay', 'ResourceTimeGrid']]) {
+    test(`${view} places events without end next to the events they start with`, async ({page}) => {
+        await openPage(page);
+        await page.evaluate(([view, plugin]) => {
+            let {createCalendar} = EventCalendar;
+            window.ec = createCalendar(document.getElementById('ec'), [EventCalendar[plugin]], {
+                view,
+                date: '2026-10-08',
+                slotEventOverlap: false,
+                resources: [{id: 1, title: 'Resource A'}],
+                events: [
+                    {start: '2026-10-08T10:00:00', title: 'Reminder 1', resourceId: 1},
+                    {start: '2026-10-08T10:00:00', title: 'Reminder 2', resourceId: 1},
+                    {start: '2026-10-08T10:00:00', end: '2026-10-08T11:00:00', title: 'Meeting', resourceId: 1},
+                    {start: '2026-10-08T11:30:00', title: 'Reminder 3', resourceId: 1},
+                    {start: '2026-10-08T12:00:00', end: '2026-10-08T13:00:00', title: 'Lunch', resourceId: 1}
+                ]
+            });
+        }, [view, plugin]);
+
+        let box = title => page.locator('.ec-event', {hasText: title}).boundingBox();
+        let [first, second, meeting, third, lunch] = await Promise.all(
+            ['Reminder 1', 'Reminder 2', 'Meeting', 'Reminder 3', 'Lunch'].map(box)
+        );
+        expect(second.x).toBeGreaterThanOrEqual(first.x + first.width);
+        expect(meeting.x).toBeGreaterThanOrEqual(second.x + second.width);
+        expect(third.x).toBe(lunch.x);
+
+        // An event without end takes one slot, so with longer slots the last two events share the time
+        await page.evaluate(() => ec.setOption('slotDuration', '01:00'));
+        [third, lunch] = await Promise.all(['Reminder 3', 'Lunch'].map(box));
+        expect(lunch.x).toBeGreaterThanOrEqual(third.x + third.width);
+    });
+}
+
 test('flexibleSlotTimeLimits makes room for an event without end at midnight', async ({page}) => {
     await openPage(page);
     await page.evaluate(() => {

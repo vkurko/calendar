@@ -26,25 +26,26 @@ export function createChunks(event, days, withId = true) {
     return chunks;
 }
 
-export function groupChunks(chunks) {
+export function groupChunks(chunks, slotDuration) {
     let groups = {};
     for (let chunk of chunks) {
         let {gridColumn} = chunk;
+        let end = displayedEnd(chunk, slotDuration);
         let group = groups[gridColumn];
         let column = 0;
         if (group && chunk.start < group.end) {
             for (; column < group.columns.length; ++ column) {
-                if (group.columns[column].at(-1).end <= chunk.start) {
+                if (displayedEnd(group.columns[column].at(-1), slotDuration) <= chunk.start) {
                     break;
                 }
             }
-            if (chunk.end > group.end) {
-                group.end = chunk.end;
+            if (end > group.end) {
+                group.end = end;
             }
         } else {
             group = {
                 columns: [],
-                end: chunk.end
+                end
             };
         }
         if (group.columns.length < column + 1) {
@@ -56,6 +57,13 @@ export function groupChunks(chunks) {
         chunk.group = group;
         chunk.groupColumn = column;
     }
+}
+
+/**
+ * Get the end of the space the chunk takes on the screen: an event with no length is one slot high there
+ */
+function displayedEnd({end, zeroDuration}, slotDuration) {
+    return zeroDuration ? addDuration(cloneDate(end), slotDuration) : end;
 }
 
 export function createAllDayContent(allDayContent, snippet) {
