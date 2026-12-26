@@ -1,11 +1,11 @@
 import './styles/index.css';
-import {mount, swap, tags} from 'lowrender';
+import {mount} from 'lowrender';
 import {
     cloneDate, createDate, createEvents, getElementWithPayload, getPayload, isDate, keys, nextDate, prevDate,
     setMidnight, todayIn, toEventWithLocalDates, toLocalDate, toViewWithLocalDates
 } from '#lib';
 import {createState} from './storage/state.js';
-import {Toolbar} from './Toolbar.js';
+import {Calendar} from './Calendar.js';
 
 export {default as List} from './plugins/list/index.js';
 export {default as TimeGrid} from './plugins/time-grid/index.js';
@@ -31,28 +31,6 @@ export function createCalendar(target, plugins, options) {
 export function destroyCalendar(calendar) {
     unmount.get(calendar)?.();
     unmount.delete(calendar);
-}
-
-function Calendar({state}) {
-    let {options} = state;
-    // They prepare the state that the view reads
-    let aux = state.auxComponents.map(Component => Component({state}));
-
-    return tags.div(
-        {
-            class: () => [
-                options.theme.calendar,
-                options.theme.view,
-                state.iClass && options.theme[state.iClass],
-                options.customScrollbars && options.theme.customScrollbars
-            ],
-            style: () => ({height: options.height}),
-            role: () => state.features.includes('list') ? 'list' : 'table'
-        },
-        Toolbar({state}),
-        swap(() => state.viewComponent, View => View({state})),
-        aux
-    );
 }
 
 function createMethods(state) {

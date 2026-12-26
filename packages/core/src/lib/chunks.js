@@ -1,7 +1,7 @@
 import {addDay, addDuration, cloneDate, datesEqual} from './date.js';
 import {eventIntersects} from './events.js';
 import {outsideRange} from './range.js';
-import {assign, uid} from './utils.js';
+import {assign, length, uid} from './utils.js';
 
 /**
  * A chunk is the part of an event that belongs to one cell of the grid. Every view builds chunks
@@ -109,7 +109,7 @@ export function createAllDayChunks(event, days, withId = true) {
             }
         }
     }
-    if (dates.length) {
+    if (length(dates)) {
         let chunk = createEventChunk(event, dates[0], lastEnd);
         // Chunk layout
         assign(chunk, {gridColumn, gridRow, resource, dates});
@@ -132,7 +132,7 @@ export function prepareAllDayChunks(chunks) {
     for (let chunk of chunks) {
         let {gridColumn, gridRow} = chunk;
         // Prepare long chunks
-        for (let i = 1; i < chunk.dates.length; ++ i) {
+        for (let i = 1; i < length(chunk.dates); ++ i) {
             let key = `${gridRow}_${gridColumn + i}`;
             if (longChunks[key]) {
                 longChunks[key].chunks.push(chunk);

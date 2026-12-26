@@ -1,0 +1,9 @@
+---
+// A live calendar in a page. The text version of the site for language models (llms.txt) has no renderer
+// for Svelte components, there the demo is left out
+import Example from './Example.svelte';
+
+const text = /llms/.test(Astro.url.pathname);
+const {only, ...props} = Astro.props;
+---
+{!text && (only ? <Example client:only="svelte" {...props} /> : <Example client:visible {...props} />)}

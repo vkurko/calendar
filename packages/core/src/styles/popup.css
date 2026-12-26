@@ -18,6 +18,7 @@
         padding-inline: 0;
 
         a {
+            align-self: flex-start;
             cursor: pointer;
             font-size: 1.5em;
             line-height: .8;

@@ -2,7 +2,7 @@ import {
     addDay, cloneDate, createDate, datesEqual, noTimePart, setMidnight, toISOString, toLocalDate
 } from './date.js';
 import {createElement} from './dom.js';
-import {assign, createSource, isArray, isFunction} from './utils.js';
+import {assign, createSource, isArray, isFunction, length} from './utils.js';
 import {toViewWithLocalDates} from './view.js';
 
 let eventId = 1;
@@ -136,7 +136,7 @@ function _cloneEvent(event, dateFn) {
 let repositionPass = 0;
 
 export function runReposition(refs, data) {
-    refs.length = data.length;
+    refs.length = length(data);
     // Each run is a new pass, so that per-cell data can be prepared once per pass
     ++repositionPass;
     for (let ref of refs) {

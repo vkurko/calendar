@@ -5,14 +5,14 @@ description: "The content shown in place of the week number, which is W01 by def
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-import Example from '../../../components/Example.svelte';
+import Example from '../../../components/Demo.astro';
 import {Content as Body} from './_weeknumbercontent.md';
 
 <Body />
 
 ## Demo
 
-<Example client:visible option="weekNumberContent" height="440px" />
+<Example option="weekNumberContent" height="440px" />
 
 ## Example
 

@@ -5,11 +5,11 @@ description: "Whether the resources with nested children are expanded or collaps
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-import Example from '../../../components/Example.svelte';
+import Example from '../../../components/Demo.astro';
 import {Content as Body} from './_resourcesinitiallyexpanded.md';
 
 <Body />
 
 ## Demo
 
-<Example client:visible option="resourcesInitiallyExpanded" height="440px" />
+<Example option="resourcesInitiallyExpanded" height="440px" />

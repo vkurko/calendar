@@ -27,7 +27,7 @@ export function grid(mainState, viewState) {
 export function eventChunks(mainState, viewState) {
     return () => {
         // Dependencies
-        let {filteredEvents} = mainState;
+        let {filteredEvents, options: {slotDuration}} = mainState;
         let {grid} = viewState;
 
         let chunks = [];
@@ -52,7 +52,7 @@ export function eventChunks(mainState, viewState) {
                     }
                 }
             }
-            groupChunks(chunks);
+            groupChunks(chunks, slotDuration);
             prepareAllDayChunks(allDayChunks);
         });
 

@@ -1,5 +1,5 @@
 import {computed} from 'lowrender';
-import {intl} from '#lib';
+import {assign, intl} from '#lib';
 import {part, slotState} from '../time-grid/state.js';
 import {daySlots, dayTimeLimits, eventChunks, extraHeads, grid, iEventChunks, monthView} from './derived.js';
 
@@ -9,7 +9,7 @@ import {daySlots, dayTimeLimits, eventChunks, extraHeads, grid, iEventChunks, mo
  */
 export function timelineState(state, viewState = slotState(state), createGrid = grid) {
     let chunks = computed(eventChunks(state, viewState));
-    return Object.assign(viewState, {
+    return assign(viewState, {
         dayTimeLimits: computed(dayTimeLimits(state)),  // flexible time limits per day
         daySlots: computed(daySlots(state, viewState)),
         extraHeads: computed(extraHeads(state, viewState)),

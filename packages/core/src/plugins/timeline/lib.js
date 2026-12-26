@@ -1,5 +1,5 @@
 import {
-    assign, assignChunkId, createDay, createDuration, createEventChunk, eventIntersects, max, min, toTime
+    assign, assignChunkId, createDay, createDuration, createEventChunk, empty, eventIntersects, length, max, min, toTime
 } from '#lib';
 
 /**
@@ -9,7 +9,7 @@ import {
 function firstDayIndex(event, days) {
     // Binary search for the first day ending after the event starts
     let low = 0;
-    let high = days.length;
+    let high = length(days);
     while (low < high) {
         let mid = (low + high) >> 1;
         if (days[mid].dayEnd > event.start) {
@@ -44,7 +44,7 @@ export function createChunks(event, days, monthView, withId = true) {
     let resource;
     let left;
     let width = 0;
-    for (let i = firstDayIndex(event, days); i < days.length; ++i) {
+    for (let i = firstDayIndex(event, days); i < length(days); ++i) {
         let {gridColumn: column, gridRow: row, resource: dayResource, dayStart, dayEnd, start, end, disabled} = days[i];
         if (dayStart >= event.end && dayStart > event.start) {
             // Days are ordered, so no day after this one can intersect either
@@ -53,7 +53,7 @@ export function createChunks(event, days, monthView, withId = true) {
         if (!disabled) {
             if (monthView) {
                 if (eventIntersects(event, dayStart, dayEnd, dayResource)) {
-                    if (!dates.length) {
+                    if (empty(dates)) {
                         firstStart = dayStart;
                         gridColumn = column;
                         gridRow = row;
@@ -64,7 +64,7 @@ export function createChunks(event, days, monthView, withId = true) {
                 }
             } else {
                 if (eventIntersects(event, start, end, dayResource)) {
-                    if (!dates.length) {
+                    if (empty(dates)) {
                         firstStart = start;
                         gridColumn = column;
                         gridRow = row;
@@ -78,7 +78,7 @@ export function createChunks(event, days, monthView, withId = true) {
             }
         }
     }
-    if (dates.length) {
+    if (length(dates)) {
         let chunk = createEventChunk(event, firstStart, lastEnd);
         // Chunk layout
         assign(chunk, {gridColumn, gridRow, resource, dates, left, width});
@@ -124,7 +124,7 @@ export function prepareChunks(chunks, monthView) {
         // The part of the row the chunk takes, as [start, end): its columns when it fills its days,
         // and its time otherwise. The time matches the position on the screen, as the chunk is cut
         // to the visible part of its days and hidden hours between days are not shown
-        chunk.span = monthView ? [gridColumn, gridColumn + dates.length] : [+start, +end];
+        chunk.span = monthView ? [gridColumn, gridColumn + length(dates)] : [+start, +end];
         let unit;
         if (layoutGroup !== undefined) {
             let key = `${gridRow}_${layoutGroup}`;
@@ -141,7 +141,7 @@ export function prepareChunks(chunks, monthView) {
         unit.chunks.push(chunk);
         extendSpan(unit.span, chunk.span);
         unit.startColumn = min(unit.startColumn, gridColumn);
-        unit.endColumn = max(unit.endColumn, gridColumn + dates.length);
+        unit.endColumn = max(unit.endColumn, gridColumn + length(dates));
     }
     // A cell is one day (column) of one resource row. It lists the units spanning it and the units starting
     // in it, so that the units whose spans may intersect are found quickly. Each cell lists only the units

@@ -1,5 +1,5 @@
 import {computed, signal, store} from 'lowrender';
-import {intl} from '#lib';
+import {assign, intl} from '#lib';
 import {eventChunks, grid, iEventChunks, slotLabelPeriodicity, slots, slotTimeLimits, snap} from './derived.js';
 
 /** A part of a computed object */
@@ -9,7 +9,7 @@ export function part(all, name) {
 
 /** TimeGrid + ResourceTimeGrid + Timeline + ResourceTimeline */
 export function slotState(state, viewState = store({})) {
-    return Object.assign(viewState, {
+    return assign(viewState, {
         intlSlotLabel: computed(intl(state, 'slotLabelFormat')),
         slotLabelPeriodicity: computed(slotLabelPeriodicity(state)),
         sidebarWidth: signal(0),
@@ -24,7 +24,7 @@ export function slotState(state, viewState = store({})) {
 export function timeGridState(state, viewState, createGrid = grid) {
     let chunks = computed(eventChunks(state, viewState));
     let iChunks = computed(iEventChunks(state, viewState));
-    return Object.assign(viewState, {
+    return assign(viewState, {
         slotTimeLimits: computed(slotTimeLimits(state)),  // flexible limits
         slots: computed(slots(state, viewState)),
         grid: computed(createGrid(state, viewState)),

@@ -1,4 +1,4 @@
-import {assign, isDate, tzOffset} from './utils.js';
+import {assign, isDate, length, tzOffset} from './utils.js';
 import {createContent} from './content.js';
 import {zoneOffset, zoneWallOffset} from './time-zone.js';
 
@@ -337,7 +337,7 @@ function _applyOffset(date, offset) {
 }
 
 function _skipHiddenDays(date, hiddenDays, dateFn) {
-    if (hiddenDays.length && hiddenDays.length < 7) {
+    if (length(hiddenDays) && length(hiddenDays) < 7) {
         while (hiddenDays.includes(date.getUTCDay())) {
             dateFn(date);
         }

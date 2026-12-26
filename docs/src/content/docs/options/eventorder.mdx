@@ -5,11 +5,11 @@ description: "The order of the events that are shown at the same place: which on
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-import Example from '../../../components/Example.svelte';
+import Example from '../../../components/Demo.astro';
 import {Content as Body} from './_eventorder.md';
 
 <Body />
 
 ## Demo
 
-<Example client:visible option="eventOrder" height="440px" />
+<Example option="eventOrder" height="440px" />

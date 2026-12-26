@@ -1,5 +1,5 @@
 import {untrack} from 'lowrender';
-import {getPayload} from '#lib';
+import {getPayload, length} from '#lib';
 import {createDays} from '../timeline/lib.js';
 
 export function grid(mainState, viewState) {
@@ -29,7 +29,7 @@ export function nestedResources(mainState) {
         let nested;
 
         untrack(() => {
-            nested = resources.some(resource => getPayload(resource).children.length);
+            nested = resources.some(resource => length(getPayload(resource).children));
         });
 
         return nested;

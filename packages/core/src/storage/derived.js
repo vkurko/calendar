@@ -1,7 +1,7 @@
 import {tick, untrack} from 'lowrender';
 import {
-    addDay, addDuration, cloneDate, createView, datesEqual, isFunction, prevClosestDay, setMidnight, subtractDay,
-    toEventWithLocalDates, toViewWithLocalDates, parseTimeZoneOffset, isTimeZoneName
+    addDay, addDuration, cloneDate, createView, datesEqual, empty, isFunction, isTimeZoneName, length,
+    parseTimeZoneOffset, prevClosestDay, setMidnight, subtractDay, toEventWithLocalDates, toViewWithLocalDates
 } from '#lib';
 
 export function currentRange(mainState) {
@@ -139,7 +139,7 @@ export function viewDates(mainState) {
                 }
                 addDay(date);
             }
-            if (!dates.length && hiddenDays.length && hiddenDays.length < 7) {
+            if (empty(dates) && length(hiddenDays) && length(hiddenDays) < 7) {
                 // Try to move the date
                 while (hiddenDays.includes(date.getUTCDay())) {
                     addDay(date);

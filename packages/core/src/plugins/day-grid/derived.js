@@ -1,5 +1,5 @@
 import {untrack} from 'lowrender';
-import {bgEvent, createAllDayChunks, createDay, prepareAllDayChunks} from '#lib';
+import {bgEvent, createAllDayChunks, createDay, length, prepareAllDayChunks} from '#lib';
 
 export function colsCount(mainState) {
     return () => {
@@ -8,7 +8,7 @@ export function colsCount(mainState) {
 
         let count;
 
-        untrack(() => count = duration.months || duration.inWeeks ? 7 - hiddenDays.length : viewDates.length);
+        untrack(() => count = duration.months || duration.inWeeks ? 7 - length(hiddenDays) : length(viewDates));
 
         return count;
     };

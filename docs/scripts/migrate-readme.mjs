@@ -425,9 +425,9 @@ for (const example of examples) {
     for (const name of used) {
         examplesByOption.set(name, [...(examplesByOption.get(name) ?? []), example]);
     }
-    const body = TABS_IMPORT + `import Example from '../../../components/Example.svelte';\n\n`
+    const body = TABS_IMPORT + `import Example from '../../../components/Demo.astro';\n\n`
         + example.description + '\n\n'
-        + `<Example client:only="svelte" slug="${example.slug}" />\n\n`
+        + `<Example only slug="${example.slug}" />\n\n`
         + '## Code\n\n' + exampleCode(example) + '\n\n'
         + (example.css ? '## Styles\n\n' + code('css', example.css) + '\n\n' : '')
         + '## Options used\n\n' + used.map(name => `- [${name}](../../options/${name.toLowerCase()}/)`).join('\n');
@@ -438,12 +438,12 @@ for (const example of examples) {
 }
 // The gallery of all examples with live previews
 writePage('examples/index.mdx', 'Examples',
-    `import Example from '../../../components/Example.svelte';\n\n`
+    `import Example from '../../../components/Demo.astro';\n\n`
     + `${examples.length} live calendars with the code for every framework. Each one runs right on the page.\n\n`
     + exampleGroups.map(group => `## ${group}\n\n<div class="example-grid not-content">\n`
         + examples.filter(example => example.group === group).map(example =>
             `<a class="example-card" href="${example.slug}/">\n<div class="example-card-preview">`
-            + `<Example client:visible slug="${example.slug}" mini height="204px" /></div>\n`
+            + `<Example slug="${example.slug}" mini height="204px" /></div>\n`
             + `<div class="example-card-text"><strong>${example.title}</strong>`
             + `<span>${example.description.replace(/`/g, '').split(/(?<=\.)\s/)[0]}</span></div>\n</a>`
         ).join('\n') + '\n</div>').join('\n\n'),
@@ -478,7 +478,7 @@ for (const sec of sections) {
             let ext = 'md';
             const parts = [];
             if (optionDemos[s.title]) {
-                parts.push(`## Demo\n\n<Example client:visible option="${s.title}" height="440px" />`);
+                parts.push(`## Demo\n\n<Example option="${s.title}" height="440px" />`);
             }
             if (CONTENT_EXAMPLES[s.title]) {
                 parts.push('## Example\n\n' + contentExamples(s.title));
@@ -492,7 +492,7 @@ for (const sec of sections) {
                 ext = 'mdx';
                 fs.mkdirSync(path.join(OUT, 'options'), {recursive: true});
                 fs.writeFileSync(path.join(OUT, `options/_${slug}.md`), body.trim() + '\n');
-                body = TABS_IMPORT + `import Example from '../../../components/Example.svelte';\n`
+                body = TABS_IMPORT + `import Example from '../../../components/Demo.astro';\n`
                     + `import {Content as Body} from './_${slug}.md';\n\n<Body />\n\n` + parts.join('\n\n');
             }
             writePage(`options/${slug}.${ext}`, s.title, body, {description: extractDescription(s.lines.join('\n'))});
@@ -521,9 +521,9 @@ for (const sec of sections) {
                 ext = 'mdx';
                 fs.mkdirSync(path.join(OUT, 'methods'), {recursive: true});
                 fs.writeFileSync(path.join(OUT, `methods/_${slug}.md`), body.trim() + '\n');
-                body = `import Example from '../../../components/Example.svelte';\n`
+                body = `import Example from '../../../components/Demo.astro';\n`
                     + `import {Content as Body} from './_${slug}.md';\n\n<Body />\n\n`
-                    + `## Demo\n\n<Example client:visible method="${name}" height="400px" />`;
+                    + `## Demo\n\n<Example method="${name}" height="400px" />`;
             }
             writePage(`methods/${slug}.${ext}`, s.title, body, {
                 description: extractDescription(s.lines.join('\n')),

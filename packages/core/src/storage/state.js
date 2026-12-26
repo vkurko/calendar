@@ -1,5 +1,5 @@
 import {computed, effect, onCleanup, renderEffect, signal, store, untrack} from 'lowrender';
-import {cloneDate, identity, intl, intlRange, isArray, nowIn, setMidnight} from '#lib';
+import {assign, cloneDate, identity, intl, intlRange, isArray, nowIn, setMidnight} from '#lib';
 import {optionsState} from './options.js';
 import {
     createLoadingInvoker, handleTimeZoneChange, loadEvents, loadResources, runDatesSet, runEventAllUpdated,
@@ -21,7 +21,7 @@ export function createState(plugins, userOptions) {
         interaction: store({action: undefined, pointer: undefined, resizer: undefined, selectedId: undefined})
     }));
 
-    Object.assign(state, {
+    assign(state, {
         offset: computed(offset(state)),
         currentRange: computed(currentRange(state)),
         activeRange: computed(activeRange(state)),
@@ -45,7 +45,7 @@ export function createState(plugins, userOptions) {
 
     untrack(() => {
         let now = nowIn(state.offset);
-        Object.assign(state, {
+        assign(state, {
             events: signal(store(options.events)),
             resources: signal(store(isArray(options.resources) ? options.resources : [])),
             now: signal(now),

@@ -56,6 +56,23 @@
     z-index: 2;
 }
 
+/* Safari clips what is scrolled a device pixel off when the calendar is at a fractional position, and events are seen
+   over the border above the header. The header covers that pixel with a strip of the color of the border, which is
+   seen only when the calendar is in its own layer. In other browsers the strip is clipped away as a whole */
+@supports (font: -apple-system-body) {
+    .ec-main {
+        will-change: transform;
+    }
+
+    .ec-header::before {
+        content: '';
+        position: absolute;
+        inset: -1px 0 auto 0;
+        block-size: 1px;
+        background: var(--ec-border-color);
+    }
+}
+
 .ec-grid {
     grid-area: 1 / 1 / -1 / -1;
     display: grid;

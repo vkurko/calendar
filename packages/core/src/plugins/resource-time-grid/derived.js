@@ -1,7 +1,5 @@
 import {untrack} from 'lowrender';
-import {
-    assign, bgEvent, createDay, createResources, eventIntersects, toTime, uid
-} from '#lib';
+import {assign, bgEvent, createDay, createResources, empty, eventIntersects, toTime, uid} from '#lib';
 
 // Placeholder resource for views with no resources, created once to keep its identity stable
 let placeholderResources;
@@ -23,7 +21,7 @@ export function viewResources(mainState) {
                     )
                 );
             }
-            if (!result.length) {
+            if (empty(result)) {
                 result = placeholderResources ??= createResources([{}]);
             }
         });
