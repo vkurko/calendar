@@ -3,7 +3,7 @@
 See [demo](https://vkurko.github.io/calendar/) and [changelog](CHANGELOG.md).
 
 > [!NOTE]
-> **Version 6 is in beta.** It no longer uses Svelte inside, which makes the calendar 40% smaller and up to twice as fast, while the options and methods stay the same. See [what changes in version 6](https://vkurko.github.io/calendar/version-6/) and try the demo there.
+> **Version 6 is in beta.** It no longer uses Svelte inside, which makes the calendar 40% smaller and faster, while the options and methods stay the same. See [what changes in version 6](https://vkurko.github.io/calendar/version-6/) and try the demo there.
 
 Full-sized drag & drop JavaScript event calendar with resource & timeline views:
 
@@ -547,8 +547,8 @@ This bundle contains a version of the calendar that includes all plugins and is 
 
 The first step is to include the following lines of code in the `<head>` section of your page:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.3/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.3/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.4/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@5.24.4/dist/event-calendar.min.js"></script>
 ```
 
 <details>

@@ -2,6 +2,10 @@
 
 Version 6 is in beta. Its changes are listed in the [changelog of the v6 branch](https://github.com/vkurko/calendar/blob/v6/CHANGELOG.md), and the reasons behind it on the [Version 6](https://vkurko.github.io/calendar/version-6/) page.
 
+## 5.24.4
+December 27, 2026
+* Fixed the start of events without end jumping a day back when it is resized in month views ([704](https://github.com/vkurko/calendar/pull/704))
+
 ## 5.24.3
 December 26, 2026
 * Fixed events without end being drawn over events that start at the same time ([703](https://github.com/vkurko/calendar/pull/703))
