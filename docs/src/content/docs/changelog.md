@@ -3,6 +3,10 @@ title: "Changelog"
 description: "EventCalendar release history."
 ---
 
+## 6.0.0-beta.3
+December 27, 2026
+* Fixed the start of events without end jumping a day back when it is resized in month views ([704](https://github.com/vkurko/calendar/pull/704))
+
 ## 6.0.0-beta.2
 December 26, 2026
 * Updated lowrender to 0.4
@@ -20,6 +24,10 @@ This is a beta of the next major version. Version 5 remains the stable version a
 * Changed the Svelte component to require importing `@event-calendar/svelte/index.css`, to be rendered inside a wrapping element and to render nothing on the server
 * Changed the content options passed to the Svelte component as props to accept snippets only, other values are passed in the `options` prop
 * Changed `destroyCalendar()` to return nothing instead of a promise
+
+## 5.24.4
+December 27, 2026
+* Fixed the start of events without end jumping a day back when it is resized in month views ([704](https://github.com/vkurko/calendar/pull/704))
 
 ## 5.24.3
 December 26, 2026

@@ -25,7 +25,7 @@ Svelte served both of them well for years. It let a calendar of this size be wri
 
 Two things have changed since then.
 
-**The bundle started to grow, and not because of the calendar.** The code of the calendar in the standalone bundle has stayed at about 27 KB (here and below JavaScript, brotli compressed). The part that Svelte adds to it has grown from 9 KB with Svelte 5.35 to 16 KB with Svelte 5.61, a large part of it together with the support for asynchronous rendering, which the calendar does not use. That part is the runtime of the framework. It cannot be made smaller with a setting, and it cannot be cut out, because all the code of the calendar depends on it. Staying on an old version of Svelte is not a way out either: the same calendar with 800 events in the list view is created almost three times slower with Svelte 5.35 than with Svelte 5.61.
+**The bundle started to grow, and not because of the calendar.** The code of the calendar in the standalone bundle has stayed at about 27 KB (here and below JavaScript, brotli compressed). The part that Svelte adds to it has grown from 9 KB with Svelte 5.35 to 16 KB with Svelte 5.61, a large part of it together with the support for asynchronous rendering, which the calendar does not use. That part is the runtime of the framework. It cannot be made smaller with a setting, and it cannot be cut out, because all the code of the calendar depends on it. Staying on an old version of Svelte is not a way out either: the same calendar with 800 events in the list view takes one and a half times longer to create with Svelte 5.35 than with Svelte 5.61.
 
 **The code is now mostly written with AI agents.** The recent pull requests and many issues come from people who work with agents, and the author writes the latest changes with an agent too. What a framework gives to a person who writes the code by hand, a template language and a compiler that hides the updates, matters much less to an agent. An agent writes plain functions that create DOM elements just as easily. What matters more to it is that the code which runs is the code which is written, with nothing in between to keep in mind when something has to be debugged.
 
@@ -41,22 +41,16 @@ The size of the standalone bundle with all plugins, JavaScript, brotli compresse
 | The runtime | 16.4 KB (Svelte 5.61) | 3.8 KB (lowrender) |
 | Total | 43.6 KB | 26.2 KB |
 
-The speed with 800 events, in milliseconds. Each number is the time until the browser has laid out the result: the median of 24 runs in Chromium, the standalone bundles of both versions on the same computer.
+The speed with 800 events, in milliseconds:
 
-| Creating the calendar | Version 5.24 | Version 6 |
+| | Version 5.24 | Version 6 |
 |---|---|---|
-| `timeGridWeek` | 59 | 30 |
-| `dayGridMonth` | 49 | 25 |
-| `listMonth` | 31 | 21 |
-| `resourceTimelineWeek` | 60 | 26 |
+| Creating the month view | 106 | 71 |
+| Creating the week view | 63 | 50 |
+| Creating the timeline of a month | 131 | 91 |
+| Updating one event in the month view | 53 | 40 |
 
-| `timeGridWeek` | Version 5.24 | Version 6 |
-|---|---|---|
-| Updating one event | 27 | 25 |
-| Changing the color of all events | 7.8 | 6.0 |
-| Going to an empty week | 7.0 | 3.2 |
-| Going back to the week with the events | 40 | 26 |
-| Destroying the calendar | 4.3 | 1.3 |
+The time is from the click until the result is painted on the screen: the median of 10 runs in Chrome, the standalone bundles of both versions on the same computer. Creating is measured for the first calendar on the page.
 
 The calendar also no longer brings Svelte into a project that does not use it.
 

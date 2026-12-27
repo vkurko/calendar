@@ -80,6 +80,16 @@ describe('prepareResize', () => {
         expect(strs(prepareResize(event, true, true, false, undefined)).minResize).toBe('2026-11-04T10:00:00');
     });
 
+    it('keeps the start and end limits on the same day for a zero duration event in a grid of days', () => {
+        let event = createEvent({start: '2026-11-03T10:00:00'});
+        expect(strs(prepareResize(event, true, true, true, undefined))).toEqual({
+            date: '2026-11-03T00:00:00', minResize: '2026-11-03T10:00:00', extraDuration: undefined
+        });
+        expect(strs(prepareResize(event, false, true, true, undefined))).toEqual({
+            date: '2026-11-03T00:00:00', minResize: '2026-11-03T10:00:00', extraDuration: undefined
+        });
+    });
+
     it('does not change the event', () => {
         let event = timed();
         prepareResize(event, false, false, false, SNAP);
