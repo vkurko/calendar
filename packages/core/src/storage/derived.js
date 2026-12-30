@@ -1,7 +1,7 @@
 import {tick, untrack} from 'svelte';
 import {
-    addDay, addDuration, cloneDate, createView, datesEqual, isFunction, prevClosestDay, setMidnight, subtractDay,
-    toEventWithLocalDates, toViewWithLocalDates, parseTimeZoneOffset, isTimeZoneName
+    addDay, addDuration, cloneDate, createView, datesEqual, isFunction, setMidnight, subtractDay,
+    toEventWithLocalDates, toRangeStart, toViewWithLocalDates, parseTimeZoneOffset, isTimeZoneName
 } from '#lib';
 
 export function currentRange(mainState) {
@@ -13,16 +13,7 @@ export function currentRange(mainState) {
         let start, end;
 
         untrack(() => {
-            start = cloneDate(date);
-            if (duration.years) {
-                start.setUTCMonth(0);
-                start.setUTCDate(1);
-            } else if (duration.months) {
-                start.setUTCDate(1);
-            } else if (duration.inWeeks) {
-                // First day of week
-                prevClosestDay(start, firstDay);
-            }
+            start = toRangeStart(cloneDate(date), duration, firstDay);
             end = addDuration(cloneDate(start), duration);
         });
 

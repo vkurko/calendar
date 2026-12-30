@@ -5,6 +5,12 @@ description: "EventCalendar release history."
 
 Version 6 is in beta. Its changes are listed in the [changelog of the v6 branch](https://github.com/vkurko/calendar/blob/v6/CHANGELOG.md), and the reasons behind it on the [Version 6](https://vkurko.github.io/calendar/version-6/) page.
 
+## 5.25.0
+December 31, 2026
+* Changed dates with an offset in hours only, like `2026-11-03 09:00:00+00`, to be shifted to the calendar's time zone ([711](https://github.com/vkurko/calendar/pull/711))
+* :warning: Remove the offset from such dates to keep displaying them as is
+* Fixed the `prev` and `next` buttons skipping a week or a month that starts or ends with hidden days ([710](https://github.com/vkurko/calendar/pull/710))
+
 ## 5.24.5
 December 30, 2026
 * Fixed the now indicator not being shown after midnight when `slotMaxTime` is greater than 24:00 ([706](https://github.com/vkurko/calendar/issues/706), [709](https://github.com/vkurko/calendar/pull/709))

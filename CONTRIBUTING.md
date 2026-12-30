@@ -12,6 +12,16 @@
 
 * Ensure the PR description clearly describes the problem and solution. Include the relevant issue number if applicable.
 
+#### **Do you use an AI coding agent?**
+
+* Pull requests made with agents are welcome. Please say so in the description.
+
+* Read and understand the change yourself before you open the pull request. You are its author.
+
+* Keep it to one problem, and add a test that fails without the fix.
+
+* The instructions for agents are in [AGENTS.md](AGENTS.md).
+
 #### **Do you intend to add a new feature or change an existing one?**
 
 * Suggest your change in the [Issues](https://github.com/vkurko/calendar/issues).

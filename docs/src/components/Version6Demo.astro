@@ -1,7 +1,16 @@
 ---
 // The calendar of version 6 as it is published: the standalone bundle of the beta from the CDN.
 // The rest of the site renders the calendar from the source code of its own branch
-const cdn = 'https://cdn.jsdelivr.net/npm/@event-calendar/build@beta/dist/event-calendar.min';
+// The exact version is taken when the site is built: browsers keep the files of the `beta` tag for a week, so visitors
+// would see an old beta after a release
+let version = 'beta';
+try {
+    let response = await fetch('https://registry.npmjs.org/-/package/@event-calendar/build/dist-tags');
+    version = (await response.json()).beta ?? version;
+} catch {
+    // The tag works too
+}
+const cdn = `https://cdn.jsdelivr.net/npm/@event-calendar/build@${version}/dist/event-calendar.min`;
 ---
 <link rel="stylesheet" href={`${cdn}.css`}>
 <div id="version-6-demo" class="not-content"></div>

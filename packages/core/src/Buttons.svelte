@@ -6,7 +6,7 @@
 
     let mainState = getContext('state');
     let {currentRange, snippets, today, viewTitle, viewDates, options: {buttonText, customButtons, date, dateIncrement, duration,
-        hiddenDays, theme, validRange, view}} = $derived(mainState);
+        firstDay, hiddenDays, theme, validRange, view}} = $derived(mainState);
 
     let prevDisabled = $state(false);
     let nextDisabled = $state(false);
@@ -52,11 +52,11 @@
     }
 
     function prev() {
-        mainState.setOption('date', prevDate(cloneDate(date), dateIncrement ?? duration, hiddenDays));
+        mainState.setOption('date', prevDate(cloneDate(date), dateIncrement ?? duration, hiddenDays, duration, firstDay));
     }
 
     function next() {
-        mainState.setOption('date', nextDate(cloneDate(date), dateIncrement ?? duration, hiddenDays));
+        mainState.setOption('date', nextDate(cloneDate(date), dateIncrement ?? duration, hiddenDays, duration, firstDay));
     }
 
     function setToday() {

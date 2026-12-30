@@ -20,7 +20,7 @@
 
     let {
         auxComponents, features, events, interaction, iClass, offset, view, viewComponent: View,
-        options: {date, dateIncrement, duration, height, hiddenDays, customScrollbars, theme}
+        options: {date, dateIncrement, duration, firstDay, height, hiddenDays, customScrollbars, theme}
     } = $derived(mainState);
 
     // Reactively update options that did change
@@ -141,12 +141,12 @@
     }
 
     export function next() {
-        mainState.setOption('date', nextDate(cloneDate(date), dateIncrement ?? duration, hiddenDays));
+        mainState.setOption('date', nextDate(cloneDate(date), dateIncrement ?? duration, hiddenDays, duration, firstDay));
         return this;
     }
 
     export function prev() {
-        mainState.setOption('date', prevDate(cloneDate(date), dateIncrement ?? duration, hiddenDays));
+        mainState.setOption('date', prevDate(cloneDate(date), dateIncrement ?? duration, hiddenDays, duration, firstDay));
         return this;
     }
 </script>
