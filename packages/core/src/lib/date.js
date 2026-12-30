@@ -221,10 +221,11 @@ export function createWeekNumberContent(week, date, weekNumberContent, snippet) 
 }
 
 export function parseOffset(str, match = {}) {
-    let parts = str.match(/(?:Z|([+-])(\d{2}):?(\d{2}))$/);
-    if (parts) {
+    let parts = str.match(/(?:Z|([+-])(\d{2})(?::?(\d{2}))?)$/);
+    // Two digits at the end are an offset in hours only after a time, in 2026-11-03 they are the day
+    if (parts && (parts[3] || !parts[1] || str.includes(':'))) {
         assign(match, parts);
-        return parts[1] ? +(parts[1] + '1') * (+parts[2] * 60 + +parts[3]) : 0;
+        return parts[1] ? +(parts[1] + '1') * (+parts[2] * 60 + +(parts[3] || 0)) : 0;
     }
     return undefined;
 }

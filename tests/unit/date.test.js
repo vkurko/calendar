@@ -28,7 +28,9 @@ describe('createDate', () => {
             ['2026-11-03T10:00:00Z', 0],
             ['2026-11-03T10:00:00+01:00', 60],
             ['2026-11-03T10:00:00+0200', 120],
-            ['2026-11-03T10:00:00-05:30', -330]
+            ['2026-11-03T10:00:00-05:30', -330],
+            ['2026-11-03 10:00:00+02', 120],
+            ['2026-11-03 10:00:00.123456-05', -300]
         ]) {
             let date = createDate(input);
             expect(str(date)).toBe('2026-11-03T10:00:00');
@@ -100,8 +102,16 @@ describe('parseOffset', () => {
         expect(parseOffset('2026-11-03T10:00:00-05:30')).toBe(-330);
     });
 
+    it('parses offsets in hours only, as PostgreSQL writes them', () => {
+        expect(parseOffset('2026-11-03 10:00:00+00')).toBe(0);
+        expect(parseOffset('2026-11-03 10:00:00+02')).toBe(120);
+        expect(parseOffset('2026-11-03T10:00-05')).toBe(-300);
+    });
+
     it('returns undefined when there is no offset', () => {
         expect(parseOffset('2026-11-03T10:00:00')).toBeUndefined();
+        expect(parseOffset('2026-11-03')).toBeUndefined();
+        expect(parseOffset('2026-11')).toBeUndefined();
         expect(parseOffset('local')).toBeUndefined();
     });
 });
