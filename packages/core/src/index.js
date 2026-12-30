@@ -39,8 +39,8 @@ function createMethods(state) {
     let find = id => state.events.findIndex(event => event.id === String(id));
 
     function move(fn) {
-        let {date, dateIncrement, duration, hiddenDays} = options;
-        state.setOption('date', fn(cloneDate(date), dateIncrement ?? duration, hiddenDays));
+        let {date, dateIncrement, duration, firstDay, hiddenDays} = options;
+        state.setOption('date', fn(cloneDate(date), dateIncrement ?? duration, hiddenDays, duration, firstDay));
     }
 
     return {

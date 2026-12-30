@@ -18,8 +18,8 @@ export function Buttons({state, buttons}) {
     }
 
     function move(fn) {
-        let {date, dateIncrement, duration, hiddenDays} = options;
-        state.setOption('date', fn(cloneDate(date), dateIncrement ?? duration, hiddenDays));
+        let {date, dateIncrement, duration, firstDay, hiddenDays} = options;
+        state.setOption('date', fn(cloneDate(date), dateIncrement ?? duration, hiddenDays, duration, firstDay));
     }
 
     let prev = () => move(prevDate);

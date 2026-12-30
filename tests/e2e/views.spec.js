@@ -116,6 +116,31 @@ for (let [view, firstDay, hiddenDays, weeks] of [
     });
 }
 
+for (let [view, date, firstDay, button, title] of [
+    ['timeGridWeek', '2026-10-11', 1, 'next', /^Oct 12 – 18, 2026$/],
+    ['timeGridWeek', '2026-10-11', 0, 'prev', /^Oct 4 – 10, 2026$/],
+    ['dayGridMonth', '2026-09-01', 1, 'prev', /^August 2026$/],
+    ['dayGridMonth', '2025-10-31', 1, 'next', /^November 2025$/]
+]) {
+    test(`${view} does not skip a period with hidden weekends (${button} from ${date}, firstDay ${firstDay})`, async ({page}) => {
+        await openPage(page);
+        await page.evaluate(([view, date, firstDay]) => {
+            let {createCalendar, DayGrid, TimeGrid} = EventCalendar;
+            createCalendar(document.getElementById('ec'), [DayGrid, TimeGrid], {
+                view,
+                date,
+                firstDay,
+                hiddenDays: [0, 6],
+                locale: 'en-US'
+            });
+        }, [view, date, firstDay]);
+
+        await page.locator(`.ec-button.ec-${button}`).click();
+
+        await expect(page.locator('.ec-title')).toHaveText(title);
+    });
+}
+
 test('renders with empty toolbar sections', async ({page}) => {
     await openPage(page);
     await page.evaluate(() => {

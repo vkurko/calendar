@@ -158,23 +158,33 @@ export function toSeconds(duration) {
 }
 
 /**
- * Move the date forward (when pressing the next button)
+ * Move the date to the first day of the range that a view with the given duration shows
  */
-export function nextDate(date, duration, hiddenDays) {
-    addDuration(date, duration);
-    _skipHiddenDays(date, hiddenDays, addDay);
+export function toRangeStart(date, duration, firstDay) {
+    if (duration.years) {
+        date.setUTCMonth(0, 1);
+    } else if (duration.months) {
+        date.setUTCDate(1);
+    } else if (duration.inWeeks) {
+        // First day of week
+        prevClosestDay(date, firstDay);
+    }
 
     return date;
 }
 
 /**
+ * Move the date forward (when pressing the next button)
+ */
+export function nextDate(date, step, hiddenDays, duration = step, firstDay = 0) {
+    return _moveDate(date, step, hiddenDays, duration, firstDay, addDuration, addDay, subtractDay);
+}
+
+/**
  * Move the date backward (when pressing the prev button)
  */
-export function prevDate(date, duration, hiddenDays) {
-    subtractDuration(date, duration);
-    _skipHiddenDays(date, hiddenDays, subtractDay);
-
-    return date;
+export function prevDate(date, step, hiddenDays, duration = step, firstDay = 0) {
+    return _moveDate(date, step, hiddenDays, duration, firstDay, subtractDuration, subtractDay, addDay);
 }
 
 /**
@@ -221,10 +231,11 @@ export function createWeekNumberContent(week, date, weekNumberContent, snippet) 
 }
 
 export function parseOffset(str, match = {}) {
-    let parts = str.match(/(?:Z|([+-])(\d{2}):?(\d{2}))$/);
-    if (parts) {
+    let parts = str.match(/(?:Z|([+-])(\d{2})(?::?(\d{2}))?)$/);
+    // Two digits at the end are an offset in hours only after a time, in 2026-11-03 they are the day
+    if (parts && (parts[3] || !parts[1] || str.includes(':'))) {
         assign(match, parts);
-        return parts[1] ? +(parts[1] + '1') * (+parts[2] * 60 + +parts[3]) : 0;
+        return parts[1] ? +(parts[1] + '1') * (+parts[2] * 60 + +(parts[3] || 0)) : 0;
     }
     return undefined;
 }
@@ -334,6 +345,24 @@ function _fromISOString(str, offset = undefined) {
  */
 function _applyOffset(date, offset) {
     date.setUTCMinutes(date.getUTCMinutes() + offset);
+}
+
+function _moveDate(date, step, hiddenDays, duration, firstDay, moveFn, dayFn, oppositeDayFn) {
+    let rangeStart = () => setMidnight(toRangeStart(cloneDate(date), duration, firstDay));
+    let initialStart = rangeStart();
+    moveFn(date, step);
+    let start = rangeStart();
+    _skipHiddenDays(date, hiddenDays, dayFn);
+    // The step has already reached another year, month or week, so do not let the hidden days move the date past it
+    if (
+        (duration.years || duration.months || duration.inWeeks) &&
+        !datesEqual(start, initialStart) && !datesEqual(start, rangeStart())
+    ) {
+        oppositeDayFn(date);
+        _skipHiddenDays(date, hiddenDays, oppositeDayFn);
+    }
+
+    return date;
 }
 
 function _skipHiddenDays(date, hiddenDays, dateFn) {

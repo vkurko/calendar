@@ -1,15 +1,25 @@
 {
   "name": "@event-calendar/react",
-  "version": "6.0.0-beta.4",
+  "version": "6.0.0-beta.5",
   "title": "Event Calendar React component",
-  "description": "React component of the full-sized drag & drop event calendar with resource & timeline views",
+  "description": "React event calendar and scheduler with drag & drop, resource & timeline views",
   "keywords": [
     "calendar",
     "event",
+    "events",
+    "event-calendar",
+    "scheduler",
+    "schedule",
     "resource",
+    "resource-scheduler",
     "timeline",
+    "drag-and-drop",
     "full-sized",
-    "react"
+    "fullcalendar-alternative",
+    "react",
+    "react-component",
+    "react-calendar",
+    "react-scheduler"
   ],
   "homepage": "https://vkurko.github.io/calendar/",
   "repository": {
@@ -37,7 +47,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@event-calendar/core": "~6.0.0-beta.4"
+    "@event-calendar/core": "~6.0.0-beta.5"
   },
   "peerDependencies": {
     "react": ">=18",

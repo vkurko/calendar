@@ -16,7 +16,7 @@ Full-sized drag & drop JavaScript event calendar with resource & timeline views:
 * Zero-dependency (standalone bundle)
 * Used on over 70,000 websites with [Bookly](https://wordpress.org/plugins/bookly-responsive-appointment-booking-tool/)
 
-Inspired by [FullCalendar](https://fullcalendar.io/), it implements similar options.
+A lightweight alternative to [FullCalendar](https://fullcalendar.io/) with a similar API.
 
 ### Featured sponsors
 
@@ -36,6 +36,10 @@ Inspired by [FullCalendar](https://fullcalendar.io/), it implements similar opti
 </td>
 </tr>
 </table>
+
+If EventCalendar is useful in your project, please consider giving it a star on [GitHub](https://github.com/vkurko/calendar) or [becoming a sponsor](https://github.com/sponsors/vkurko?metadata_project=calendar).
+
+You can also [share your project](https://github.com/vkurko/calendar/discussions/712) with others who use EventCalendar.
 
 ## Table of contents
 - [Usage](#usage)
@@ -558,8 +562,8 @@ This bundle contains a version of the calendar that includes all plugins and is 
 
 The first step is to include the following lines of code in the `<head>` section of your page:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.4/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.4/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.5/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.5/dist/event-calendar.min.js"></script>
 ```
 
 <details>
@@ -3459,7 +3463,7 @@ The following values are accepted:
 - A UTC offset string in the form `'±HH:MM'`, e.g. `'+05:30'` or `'-06:00'`
 - An [IANA time zone name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), e.g. `'America/Los_Angeles'` — follows the rules of that zone, including daylight saving time (DST). An unknown name is treated as `'local'`
 
-Event dates that contain an explicit timezone offset in their ISO string (e.g. `'2028-06-01T10:00:00+02:00'` or `'2028-06-01T08:00:00Z'`) will be shifted to the calendar's timezone. Event dates without timezone info (e.g. `'2028-06-01T10:00:00'`) are treated as floating — they display their wall-clock time as-is and will be interpreted in the calendar's timezone from that point forward.
+Event dates that contain an explicit timezone offset in their ISO string (e.g. `'2028-06-01T10:00:00+02:00'`, `'2028-06-01 10:00:00+02'` or `'2028-06-01T08:00:00Z'`) will be shifted to the calendar's timezone. Event dates without timezone info (e.g. `'2028-06-01T10:00:00'`) are treated as floating — they display their wall-clock time as-is and will be interpreted in the calendar's timezone from that point forward.
 
 JavaScript Date objects in event dates are read as the wall-clock time of the calendar's timezone, the same way the calendar passes dates to callbacks and returns them from methods like [getEventById()](#geteventbyid-id-). So `new Date(2028, 5, 1, 10, 0)` is displayed as 10:00 in any timezone, and a date from a callback can be passed back to [addEvent()](#addevent-event-) or [updateEvent()](#updateevent-event-) as is. To pass an exact moment in time, use an ISO string with an offset, e.g. `date.toISOString()`.
 

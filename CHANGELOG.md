@@ -1,5 +1,11 @@
 # EventCalendar changelog
 
+## 6.0.0-beta.5
+December 31, 2026
+* Changed dates with an offset in hours only, like `2026-11-03 09:00:00+00`, to be shifted to the calendar's time zone ([711](https://github.com/vkurko/calendar/pull/711))
+* :warning: Remove the offset from such dates to keep displaying them as is
+* Fixed the `prev` and `next` buttons skipping a week or a month that starts or ends with hidden days ([710](https://github.com/vkurko/calendar/pull/710))
+
 ## 6.0.0-beta.4
 December 30, 2026
 * Fixed the now indicator not being shown after midnight when `slotMaxTime` is greater than 24:00 ([706](https://github.com/vkurko/calendar/issues/706), [709](https://github.com/vkurko/calendar/pull/709))
@@ -27,6 +33,12 @@ This is a beta of the next major version. Version 5 remains the stable version a
 * Changed the Svelte component to require importing `@event-calendar/svelte/index.css`, to be rendered inside a wrapping element and to render nothing on the server
 * Changed the content options passed to the Svelte component as props to accept snippets only, other values are passed in the `options` prop
 * Changed `destroyCalendar()` to return nothing instead of a promise
+
+## 5.25.0
+December 31, 2026
+* Changed dates with an offset in hours only, like `2026-11-03 09:00:00+00`, to be shifted to the calendar's time zone ([711](https://github.com/vkurko/calendar/pull/711))
+* :warning: Remove the offset from such dates to keep displaying them as is
+* Fixed the `prev` and `next` buttons skipping a week or a month that starts or ends with hidden days ([710](https://github.com/vkurko/calendar/pull/710))
 
 ## 5.24.5
 December 30, 2026
