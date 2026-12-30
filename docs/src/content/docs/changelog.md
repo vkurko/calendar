@@ -5,6 +5,12 @@ description: "EventCalendar release history."
 
 Version 6 is in beta. Its changes are listed in the [changelog of the v6 branch](https://github.com/vkurko/calendar/blob/v6/CHANGELOG.md), and the reasons behind it on the [Version 6](https://vkurko.github.io/calendar/version-6/) page.
 
+## 5.24.5
+December 30, 2026
+* Fixed the now indicator not being shown after midnight when `slotMaxTime` is greater than 24:00 ([706](https://github.com/vkurko/calendar/issues/706), [709](https://github.com/vkurko/calendar/pull/709))
+* Fixed events being recreated when the visible range moves by a part of its length ([707](https://github.com/vkurko/calendar/issues/707))
+* Fixed the event selected on a touch screen being shown under the events it overlaps ([708](https://github.com/vkurko/calendar/issues/708))
+
 ## 5.24.4
 December 27, 2026
 * Fixed the start of events without end jumping a day back when it is resized in month views ([704](https://github.com/vkurko/calendar/pull/704))
