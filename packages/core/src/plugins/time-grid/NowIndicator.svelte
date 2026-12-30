@@ -1,6 +1,6 @@
 <script>
     import {getContext} from 'svelte';
-    import {datesEqual, toSeconds, intersectionObserver, isRtl} from '#lib';
+    import {findNowDay, toSeconds, intersectionObserver, isRtl} from '#lib';
 
     let {days, span = 1} = $props();
 
@@ -8,21 +8,8 @@
     let {sidebarWidth} = $derived(getContext('view-state'));
 
     // Layout
-    let {gridColumn, start, end} = $derived.by(() => {
-        for (let day of days) {
-            if (datesEqual(day.dayStart, today)) {
-                return day;
-            }
-        }
-        return {};
-    });
-    let top = $derived.by(() => {
-        if (now < start || now > end) {
-            return null;
-        }
-        let step = toSeconds(slotDuration);
-        return (now - start) / 1000 / step * slotHeight;
-    });
+    let {gridColumn, start} = $derived(findNowDay(days, now, today) ?? {});
+    let top = $derived((now - start) / 1000 / toSeconds(slotDuration) * slotHeight);
 
     // Observe intersections
     let observerOptions = $derived({
@@ -35,7 +22,7 @@
     }
 </script>
 
-{#if gridColumn && top !== null}
+{#if gridColumn}
     <div {@attach intersectionObserver(onIntersect, observerOptions)}
         class="{theme.nowIndicator}"
         style:grid-column="{gridColumn + 1} / span {span}"

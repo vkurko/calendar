@@ -78,6 +78,15 @@ export function createDay(date, gridColumn, gridRow, resource, validRange, highl
     return day;
 }
 
+/**
+ * Find the day whose slots contain the current time. The slots of a day can go past midnight,
+ * so if today does not contain it, it can still be in the day before
+ */
+export function findNowDay(days, now, today) {
+    return days.find(day => datesEqual(day.dayStart, today) && now >= day.start && now <= day.end)
+        ?? days.find(day => now >= day.start && now < day.end);
+}
+
 export function createEventChunk(event, start, end) {
     start = event.start > start ? event.start : start;
     end = event.end < end ? event.end : end;
