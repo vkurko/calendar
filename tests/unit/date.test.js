@@ -344,6 +344,36 @@ describe('nextDate and prevDate', () => {
         let day = createDuration({days: 1});
         expect(str(nextDate(createDate('2026-11-06'), day, [0, 1, 2, 3, 4, 5, 6]))).toBe('2026-11-07T00:00:00');
     });
+
+    it('do not skip a week when the date is on a hidden day', () => {
+        let week = createDuration({weeks: 1});
+        // 2026-10-11 is Sunday, Saturday and Sunday are hidden
+        expect(str(nextDate(createDate('2026-10-11'), week, [0, 6], week, 1))).toBe('2026-10-16T00:00:00');
+        expect(str(prevDate(createDate('2026-10-11'), week, [0, 6], week, 0))).toBe('2026-10-05T00:00:00');
+    });
+
+    it('do not skip a month or a year when they start or end with hidden days', () => {
+        let month = createDuration({months: 1});
+        let year = createDuration({years: 1});
+        // 2026-08-01 is Saturday, 2025-11-30 is Sunday, 2028-01-01 is Saturday
+        expect(str(prevDate(createDate('2026-09-01'), month, [0, 6]))).toBe('2026-08-03T00:00:00');
+        expect(str(nextDate(createDate('2025-10-31'), month, [0, 6]))).toBe('2025-11-28T00:00:00');
+        expect(str(prevDate(createDate('2029-01-01'), year, [0, 6]))).toBe('2028-01-03T00:00:00');
+    });
+
+    it('leave the week over hidden days when the step is shorter than the week', () => {
+        let day = createDuration({days: 1});
+        let week = createDuration({weeks: 1});
+        expect(str(nextDate(createDate('2026-11-06'), day, [0, 6], week, 1))).toBe('2026-11-09T00:00:00');
+        expect(str(prevDate(createDate('2026-11-09'), day, [0, 6], week, 0))).toBe('2026-11-06T00:00:00');
+        expect(str(nextDate(createDate('2026-11-06T12:00:00'), createDuration('12:00'), [0, 6], week, 1))).toBe('2026-11-09T00:00:00');
+    });
+
+    it('skip hidden days in a day view that moves by a month', () => {
+        let day = createDuration({days: 1});
+        let month = createDuration({months: 1});
+        expect(str(prevDate(createDate('2026-09-01'), month, [0, 6], day, 1))).toBe('2026-07-31T00:00:00');
+    });
 });
 
 describe('getWeekNumber', () => {
