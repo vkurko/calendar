@@ -1,5 +1,11 @@
 # EventCalendar changelog
 
+## 6.0.0-beta.4
+December 30, 2026
+* Fixed the now indicator not being shown after midnight when `slotMaxTime` is greater than 24:00 ([706](https://github.com/vkurko/calendar/issues/706), [709](https://github.com/vkurko/calendar/pull/709))
+* Fixed events being recreated when the visible range moves by a part of its length ([707](https://github.com/vkurko/calendar/issues/707))
+* Fixed the event selected on a touch screen being shown under the events it overlaps ([708](https://github.com/vkurko/calendar/issues/708))
+
 ## 6.0.0-beta.3
 December 27, 2026
 * Fixed the start of events without end jumping a day back when it is resized in month views ([704](https://github.com/vkurko/calendar/pull/704))
@@ -21,6 +27,12 @@ This is a beta of the next major version. Version 5 remains the stable version a
 * Changed the Svelte component to require importing `@event-calendar/svelte/index.css`, to be rendered inside a wrapping element and to render nothing on the server
 * Changed the content options passed to the Svelte component as props to accept snippets only, other values are passed in the `options` prop
 * Changed `destroyCalendar()` to return nothing instead of a promise
+
+## 5.24.5
+December 30, 2026
+* Fixed the now indicator not being shown after midnight when `slotMaxTime` is greater than 24:00 ([706](https://github.com/vkurko/calendar/issues/706), [709](https://github.com/vkurko/calendar/pull/709))
+* Fixed events being recreated when the visible range moves by a part of its length ([707](https://github.com/vkurko/calendar/issues/707))
+* Fixed the event selected on a touch screen being shown under the events it overlaps ([708](https://github.com/vkurko/calendar/issues/708))
 
 ## 5.24.4
 December 27, 2026

@@ -1,5 +1,5 @@
 import {computed, tags, when} from 'lowrender';
-import {datesEqual, intersectionObserver, isRtl, toSeconds} from '#lib';
+import {findNowDay, intersectionObserver, isRtl, toSeconds} from '#lib';
 import {attach} from '#components';
 
 let {div} = tags;
@@ -7,16 +7,12 @@ let {div} = tags;
 /** days, span: functions */
 export function NowIndicator({state, viewState, days, span = () => 1}) {
     let {options} = state;
-    let day = computed(() => days().find(day => datesEqual(day.dayStart, state.today)));
-    let top = computed(() => {
-        let {now} = state;
-        let {start, end} = day.value ?? {};
-        return !start || now < start || now > end
-            ? null
-            : (now - start) / 1000 / toSeconds(options.slotDuration) * options.slotHeight;
-    });
+    let day = computed(() => findNowDay(days(), state.now, state.today));
+    let top = computed(
+        () => (state.now - day.value.start) / 1000 / toSeconds(options.slotDuration) * options.slotHeight
+    );
 
-    return when(() => top.value !== null, () => attach(
+    return when(() => !!day.value, () => attach(
         div({
             class: () => options.theme.nowIndicator,
             style: () => ({

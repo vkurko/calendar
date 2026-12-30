@@ -21,7 +21,7 @@ export function Event({state, viewState, chunk}) {
             let maxWidth = '100% - var(--ec-event-col-gap)';
             if (group) {
                 let groupColumns = length(group.columns);
-                style['z-index'] = `${groupColumn + 1}`;
+                style['--ec-event-z-index'] = `${groupColumn + 1}`;
                 style['inset-inline-start'] = `calc((${maxWidth}) / ${groupColumns} * ${groupColumn})`;
                 style['inline-size'] = `calc((${maxWidth}) / ${groupColumns} * ${(options.slotEventOverlap ? 0.5 * (1 + groupColumns - groupColumn) : 1)})`;
             }

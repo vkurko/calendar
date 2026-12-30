@@ -5,7 +5,7 @@ import {
 
 export function createChunks(event, days, withId = true) {
     let chunks = [];
-    for (let {gridColumn, gridRow, resource, start, end, disabled} of days) {
+    for (let {gridColumn, gridRow, resource, dayStart, start, end, disabled} of days) {
         if (!disabled && eventIntersects(event, start, end, resource)) {
             let chunk = createEventChunk(event, start, end);
             // Chunk layout
@@ -13,6 +13,7 @@ export function createChunks(event, days, withId = true) {
                 gridColumn,
                 gridRow,
                 resource,
+                dayStart,
                 top: (chunk.start - start) / 1000,
                 height: (chunk.end - chunk.start) / 1000,
                 maxHeight: (end - chunk.start) / 1000

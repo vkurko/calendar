@@ -30,6 +30,7 @@ import {assign, length, uid} from './utils.js';
  *
  * timeGrid, filled in by its createChunks() and groupChunks(). The values are in seconds and are
  * turned into pixels when the event is rendered
+ * @property {Date} [dayStart]      the day the chunk is in, which is not the day of its start when the slots go past midnight
  * @property {Number} [top]         offset from the start of the day
  * @property {Number} [height]
  * @property {Number} [maxHeight]
@@ -76,6 +77,15 @@ export function createDay(date, gridColumn, gridRow, resource, validRange, highl
         day.end = addDuration(cloneDate(date), limits.max);
     }
     return day;
+}
+
+/**
+ * Find the day whose slots contain the current time. The slots of a day can go past midnight,
+ * so if today does not contain it, it can still be in the day before
+ */
+export function findNowDay(days, now, today) {
+    return days.find(day => datesEqual(day.dayStart, today) && now >= day.start && now <= day.end)
+        ?? days.find(day => now >= day.start && now < day.end);
 }
 
 export function createEventChunk(event, start, end) {
@@ -175,7 +185,11 @@ export function repositionEvent(chunk, height, top = 1, gap = 1) {
     return top;
 }
 
+/**
+ * Assign the key of the chunk. It is made of the day and the resource rather than the position in the grid,
+ * so that the event keeps its element when the grid moves by a part of its range
+ */
 export function assignChunkId(chunk) {
-    let {event, gridColumn, gridRow} = chunk;
-    chunk.id = `${uid(event)}-${gridColumn}-${gridRow}`;
+    let {event, dates, dayStart, resource} = chunk;
+    chunk.id = `${uid(event)}-${+(dates?.[0] ?? dayStart)}-${resource ? uid(resource) : ''}`;
 }

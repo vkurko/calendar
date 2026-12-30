@@ -21,7 +21,7 @@
     border-radius: 3px;
     font-size: .85em;
     line-height: 1.5;
-    z-index: 1;
+    z-index: var(--ec-event-z-index, 1);
     pointer-events: all;
     inline-size: calc(100% - var(--ec-event-col-gap));
 
@@ -192,7 +192,7 @@
 
 /* The event selected with a long press on a touch screen */
 .ec-event.ec-selected {
-    z-index: 2;
+    z-index: 999;
     /* Inside the event: outside, it would be cut by the sidebar and the edges of the view */
     outline: 2px solid var(--ec-selected-color);
     outline-offset: -2px;

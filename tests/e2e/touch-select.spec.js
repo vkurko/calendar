@@ -170,3 +170,25 @@ test('the mouse does not select events', async ({page}) => {
     expect((await getCalls(page)).at(-1)).toBe('eventDrop 11:00-13:00');
     await expect(page.locator('.ec-selected')).toHaveCount(0);
 });
+
+// https://github.com/vkurko/calendar/issues/708
+test('the selected event is above the events it overlaps', async ({page}) => {
+    let client = await createCalendar(page);
+    await page.evaluate(() => {
+        ec.addEvent({id: '3', start: '2026-11-03T10:30:00', end: '2026-11-03T12:30:00', title: 'Three'});
+    });
+    await expect(page.locator('.ec-event')).toHaveCount(3);
+    let box = await event(page).boundingBox();
+    let other = await event(page, 'Three').boundingBox();
+    // A point that belongs to both events
+    let point = {x: other.x + 10, y: other.y + 20};
+    expect(point.x).toBeLessThan(box.x + box.width);
+    let titleAt = () => page.evaluate(
+        ({x, y}) => document.elementFromPoint(x, y).closest('.ec-event').querySelector('.ec-event-title').textContent, point
+    );
+    expect(await titleAt()).toBe('Three');
+
+    await longPress(page, client, {x: box.x + 20, y: box.y + 60});
+    await expect(event(page)).toHaveClass(/ec-selected/);
+    expect(await titleAt()).toBe('One');
+});
