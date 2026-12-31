@@ -1,4 +1,4 @@
-import {addDuration, cloneDate, createDuration, DAY_IN_SECONDS, toISOString, toSeconds} from './date.js';
+import {addDuration, cloneDate, createDuration, datesEqual, DAY_IN_SECONDS, toISOString, toSeconds} from './date.js';
 import {max as maxFn, min as minFn, isFunction, floor} from './utils.js';
 import {bgEvent, eventIntersects} from './events.js';
 
@@ -25,7 +25,9 @@ export function createSlots(date, slotDuration, slotLabelPeriodicity, slotTimeLi
     return slots;
 }
 
-export function createSlotTimeLimits(slotMinTime, slotMaxTime, flexibleSlotTimeLimits, viewDates, filteredEvents) {
+export function createSlotTimeLimits(
+    slotMinTime, slotMaxTime, flexibleSlotTimeLimits, viewDates, filteredEvents, slotDuration
+) {
     // Copy values
     let min = createDuration(slotMinTime);
     let max = createDuration(slotMaxTime);
@@ -50,8 +52,12 @@ export function createSlotTimeLimits(slotMinTime, slotMaxTime, flexibleSlotTimeL
                             min.seconds = seconds;
                         }
                     }
-                    if (event.end > end) {
-                        let seconds = minFn((event.end - date) / 1000, toSeconds(maxMax));
+                    // An event with no length takes one slot, without it the event would not be shown
+                    let eventEnd = datesEqual(event.start, event.end)
+                        ? addDuration(cloneDate(event.end), slotDuration)
+                        : event.end;
+                    if (eventEnd > end) {
+                        let seconds = minFn((eventEnd - date) / 1000, toSeconds(maxMax));
                         if (seconds > toSeconds(max)) {
                             max.seconds = seconds;
                         }

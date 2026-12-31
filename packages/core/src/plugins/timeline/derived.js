@@ -149,7 +149,9 @@ export function iEventChunks(mainState, viewState) {
 export function dayTimeLimits(mainState) {
     return () => {
         // Dependencies
-        let {filteredEvents, viewDates, options: {flexibleSlotTimeLimits, slotMinTime, slotMaxTime}} = mainState;
+        let {
+            filteredEvents, viewDates, options: {flexibleSlotTimeLimits, slotDuration, slotMinTime, slotMaxTime}
+        } = mainState;
 
         let dayTimeLimits = {};
 
@@ -160,7 +162,8 @@ export function dayTimeLimits(mainState) {
                     slotMaxTime,
                     flexibleSlotTimeLimits,
                     [date],
-                    filteredEvents
+                    filteredEvents,
+                    slotDuration
                 );
             }
         });
