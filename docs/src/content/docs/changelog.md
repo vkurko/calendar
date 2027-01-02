@@ -5,6 +5,12 @@ description: "EventCalendar release history."
 
 Version 6 is in beta. Its changes are listed in the [changelog of the v6 branch](https://github.com/vkurko/calendar/blob/v6/CHANGELOG.md), and the reasons behind it on the [Version 6](https://vkurko.github.io/calendar/version-6/) page.
 
+## 5.25.1
+January 2, 2027
+* Fixed events without end not being shown after `slotMaxTime` when `flexibleSlotTimeLimits` is enabled ([713](https://github.com/vkurko/calendar/pull/713))
+* Fixed weeks without visible days of the month being shown in `dayGridMonth` ([396](https://github.com/vkurko/calendar/issues/396), [714](https://github.com/vkurko/calendar/pull/714))
+* Fixed the `weeks` and `hours` keys missing in the `DurationInput` type ([715](https://github.com/vkurko/calendar/pull/715))
+
 ## 5.25.0
 December 31, 2026
 * Changed dates with an offset in hours only, like `2026-11-03 09:00:00+00`, to be shifted to the calendar's time zone ([711](https://github.com/vkurko/calendar/pull/711))

@@ -1,6 +1,6 @@
 {
   "name": "@event-calendar/react",
-  "version": "5.25.0",
+  "version": "5.25.1",
   "title": "Event Calendar React component",
   "description": "React event calendar and scheduler with drag & drop, resource & timeline views",
   "keywords": [
@@ -47,7 +47,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@event-calendar/core": "~5.25.0"
+    "@event-calendar/core": "~5.25.1"
   },
   "peerDependencies": {
     "react": ">=18",

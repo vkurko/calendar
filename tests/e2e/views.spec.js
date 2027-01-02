@@ -116,6 +116,31 @@ for (let [view, firstDay, hiddenDays, weeks] of [
     });
 }
 
+test('dayGridMonth skips weeks whose only days in the month are hidden', async ({page}) => {
+    await openPage(page);
+    await page.evaluate(() => {
+        let {createCalendar, DayGrid} = EventCalendar;
+        // November 2025 starts on Saturday and ends on Sunday
+        window.ec = createCalendar(document.getElementById('ec'), [DayGrid], {
+            view: 'dayGridMonth',
+            date: '2025-11-01',
+            firstDay: 0
+        });
+    });
+
+    let days = page.locator('.ec-day time');
+    await expect(days).toHaveCount(42);
+    await page.evaluate(() => ec.setOption('hiddenDays', [0, 6]));
+    await expect(days.first()).toHaveAttribute('datetime', '2025-11-03');
+    await expect(days.last()).toHaveAttribute('datetime', '2025-11-28');
+    await expect(days).toHaveCount(20);
+
+    // A partial last day is still in the range
+    await page.evaluate(() => ec.setOption('duration', {months: 1, minutes: 1}));
+    await expect(days.first()).toHaveAttribute('datetime', '2025-11-03');
+    await expect(page.locator('.ec-day time[datetime="2025-12-01"]')).toBeVisible();
+});
+
 for (let [view, date, firstDay, button, title] of [
     ['timeGridWeek', '2026-10-11', 1, 'next', /^Oct 12 – 18, 2026$/],
     ['timeGridWeek', '2026-10-11', 0, 'prev', /^Oct 4 – 10, 2026$/],
