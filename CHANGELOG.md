@@ -1,5 +1,11 @@
 # EventCalendar changelog
 
+## 6.0.0-beta.6
+January 2, 2027
+* Fixed events without end not being shown after `slotMaxTime` when `flexibleSlotTimeLimits` is enabled ([713](https://github.com/vkurko/calendar/pull/713))
+* Fixed weeks without visible days of the month being shown in `dayGridMonth` ([396](https://github.com/vkurko/calendar/issues/396), [714](https://github.com/vkurko/calendar/pull/714))
+* Fixed the `weeks` and `hours` keys missing in the `DurationInput` type ([715](https://github.com/vkurko/calendar/pull/715))
+
 ## 6.0.0-beta.5
 December 31, 2026
 * Changed dates with an offset in hours only, like `2026-11-03 09:00:00+00`, to be shifted to the calendar's time zone ([711](https://github.com/vkurko/calendar/pull/711))
@@ -33,6 +39,12 @@ This is a beta of the next major version. Version 5 remains the stable version a
 * Changed the Svelte component to require importing `@event-calendar/svelte/index.css`, to be rendered inside a wrapping element and to render nothing on the server
 * Changed the content options passed to the Svelte component as props to accept snippets only, other values are passed in the `options` prop
 * Changed `destroyCalendar()` to return nothing instead of a promise
+
+## 5.25.1
+January 2, 2027
+* Fixed events without end not being shown after `slotMaxTime` when `flexibleSlotTimeLimits` is enabled ([713](https://github.com/vkurko/calendar/pull/713))
+* Fixed weeks without visible days of the month being shown in `dayGridMonth` ([396](https://github.com/vkurko/calendar/issues/396), [714](https://github.com/vkurko/calendar/pull/714))
+* Fixed the `weeks` and `hours` keys missing in the `DurationInput` type ([715](https://github.com/vkurko/calendar/pull/715))
 
 ## 5.25.0
 December 31, 2026

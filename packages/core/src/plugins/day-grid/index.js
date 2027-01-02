@@ -1,4 +1,4 @@
-import {assign, btnTextDay, btnTextMonth, btnTextWeek, nextClosestDay, prevClosestDay, themeView} from '#lib';
+import {assign, btnTextDay, btnTextMonth, btnTextWeek, expandToWeeks, themeView} from '#lib';
 import {createWeekNumberOptions} from './options.js';
 import View from './View.js';
 
@@ -58,11 +58,8 @@ function initMonthViewComponent(mainState) {
     mainState.features = ['dayNumber'];
     mainState.extensions.activeRange = (start, end) => {
         // Dependencies
-        let {options: {firstDay}} = mainState;
-        return {
-            start: prevClosestDay(start, firstDay),
-            end: nextClosestDay(end, firstDay)
-        }
+        let {options: {firstDay, hiddenDays}} = mainState;
+        return expandToWeeks(start, end, firstDay, hiddenDays);
     };
     return View;
 }

@@ -127,8 +127,12 @@ export namespace Calendar {
         years?: number;
         month?: number;
         months?: number;
+        week?: number;
+        weeks?: number;
         day?: number;
         days?: number;
+        hour?: number;
+        hours?: number;
         minute?: number;
         minutes?: number;
         second?: number;

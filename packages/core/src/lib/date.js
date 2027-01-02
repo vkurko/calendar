@@ -174,6 +174,30 @@ export function toRangeStart(date, duration, firstDay) {
 }
 
 /**
+ * Expand [start, end) to whole weeks, ignoring hidden days at the edges
+ */
+export function expandToWeeks(start, end, firstDay, hiddenDays = []) {
+    let first = cloneDate(start);
+    let limit = cloneDate(end);
+    let midnight = setMidnight(cloneDate(end));
+
+    _skipHiddenDays(first, hiddenDays, addDay);
+    if (first >= midnight) {
+        // No visible full day in the range
+        first = cloneDate(start);
+    } else if (datesEqual(end, midnight) || hiddenDays.includes(end.getUTCDay())) {
+        // The end is exclusive, but a visible partial last day can still contain events
+        _skipHiddenDays(subtractDay(limit), hiddenDays, subtractDay);
+        addDay(limit);
+    }
+
+    return {
+        start: prevClosestDay(first, firstDay),
+        end: nextClosestDay(limit, firstDay)
+    };
+}
+
+/**
  * Move the date forward (when pressing the next button)
  */
 export function nextDate(date, step, hiddenDays, duration = step, firstDay = 0) {

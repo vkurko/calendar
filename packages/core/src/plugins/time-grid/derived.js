@@ -91,12 +91,21 @@ export function iEventChunks(mainState, viewState) {
 export function slotTimeLimits(mainState) {
     return () => {
         // Dependencies
-        let {filteredEvents, viewDates, options: {flexibleSlotTimeLimits, slotMinTime, slotMaxTime}} = mainState;
+        let {
+            filteredEvents, viewDates, options: {flexibleSlotTimeLimits, slotDuration, slotMinTime, slotMaxTime}
+        } = mainState;
 
         let limits;
 
         untrack(() => {
-            limits = createSlotTimeLimits(slotMinTime, slotMaxTime, flexibleSlotTimeLimits, viewDates, filteredEvents);
+            limits = createSlotTimeLimits(
+                slotMinTime,
+                slotMaxTime,
+                flexibleSlotTimeLimits,
+                viewDates,
+                filteredEvents,
+                slotDuration
+            );
         });
 
         return limits;

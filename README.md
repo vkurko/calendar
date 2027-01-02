@@ -562,8 +562,8 @@ This bundle contains a version of the calendar that includes all plugins and is 
 
 The first step is to include the following lines of code in the `<head>` section of your page:
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.5/dist/event-calendar.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.5/dist/event-calendar.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.6/dist/event-calendar.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@event-calendar/build@6.0.0-beta.6/dist/event-calendar.min.js"></script>
 ```
 
 <details>
@@ -4351,7 +4351,7 @@ Here are all properties that exist in Duration object:
 When EventCalendar receives a value for options like `duration`, `scrollTime`, `slotDuration` and others, it parses it into a proper Duration object.
 
 The admissible input value can be specified in one of three formats:
-- an object with any of the following keys: `year`, `years`, `month`, `months`, `day`, `days`, `minute`, `minutes`, `second`, `seconds`
+- an object with any of the following keys: `year`, `years`, `month`, `months`, `week`, `weeks`, `day`, `days`, `hour`, `hours`, `minute`, `minutes`, `second`, `seconds`
 - a string in the format `hh:mm:ss` or `hh:mm`. For example, `'05:00'` specifies 5 hours
 - an integer specifying the total number of seconds
 
